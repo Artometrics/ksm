@@ -13,6 +13,7 @@ const LINKS = [
   ["Artometrics about page", "https://artometrics.com/about"],
   ["Artometrics on GitHub", "https://github.com/Artometrics"],
   ["Kyle McAuliffe on GitHub", "https://github.com/kylesmcauliffe"],
+  ["Artometrics on YouTube", "https://www.youtube.com/@artometrics"],
 ] as const;
 
 const GROUPS: { label: string; ids: string[] }[] = [
@@ -35,49 +36,62 @@ export default function AboutScreen() {
         <title>About · Kyle McAuliffe</title>
         <meta name="robots" content="noindex, nofollow" />
       </Head>
-      <div className="ksm-page-sheet ksm-about">
-        <header className="ksm-about-intro">
-          <img
-            className="ksm-about-portrait"
-            src={ABOUT_PORTRAIT.src}
-            alt={ABOUT_PORTRAIT.alt}
-          />
-          <div className="ksm-about-intro-copy">
-            <h1 className="ksm-headline ksm-sheet-title">About</h1>
-            <h2 className="ksm-headline">Kyle McAuliffe</h2>
-            <p className="ksm-lede">
-              Founder and editor of Artometrics. This site is the notebook for that work
-              and the other public projects.
-            </p>
-            <p className="ksm-about-jump">
-              <a href="#work">Work on file</a>
-              <a href="#record">Record</a>
-              <a href="#reach">Reach</a>
-            </p>
+      <div className="ksm-page-sheet ksm-about v2-about">
+        <header className="v2-about-hero">
+          <img className="v2-about-blur" src={ABOUT_PORTRAIT.src} alt="" aria-hidden="true" />
+          <img className="v2-about-photo" src={ABOUT_PORTRAIT.src} alt={ABOUT_PORTRAIT.alt} />
+          <div className="v2-about-title">
+            <p className="v2-kicker">About</p>
+            <h1 className="v2-banner-title">Kyle McAuliffe</h1>
+            <p className="v2-banner-sub">Founder &amp; CEO, Artometrics</p>
           </div>
         </header>
 
-        <section className="ksm-about-life" aria-labelledby="about-pictures">
-          <h2 id="about-pictures" className="ksm-section">
-            Pictures on file
+        <section className="v2-box v2-about-bio" aria-labelledby="about-bio">
+          <h2 id="about-bio" className="v2-section-title">
+            The <em>short</em> version
           </h2>
+          {/* Placeholder bio built only from facts already on this site. Kyle is sending his own. */}
+          <p className="v2-lead">
+            I founded and edit Artometrics, an independent data-journalism studio on culture,
+            place, history, persona, and power.
+          </p>
+          <p>
+            This site is the notebook for that work and the other public projects: Cardinal, a
+            book on the Stanford corridor; Pantheon, a historical 3D fighter that runs in the
+            browser; Dawn, a pixel-art village of agents; and the lab reports that record how each
+            one was made.
+          </p>
+          <p className="v2-about-jump">
+            <a className="v2-chip v2-press" href="#work">Work on file</a>
+            <a className="v2-chip v2-press" href="#record">Record</a>
+            <a className="v2-chip v2-press" href="#reach">Reach</a>
+          </p>
+        </section>
+
+        <details className="v2-fold ksm-about-life">
+          <summary>
+            <span className="v2-section-title">Pictures <em>on file</em></span>
+          </summary>
           <div className="ksm-about-life-grid">
             {LIFE_GALLERY.map((photo) => (
               <figure key={photo.slug} className="ksm-about-figure">
-                <img src={photo.src} alt={photo.alt} />
+                <img src={photo.src} alt={photo.alt} loading="lazy" />
                 {photo.caption ? <figcaption>{photo.caption}</figcaption> : null}
               </figure>
             ))}
           </div>
-        </section>
+        </details>
 
-        <section id="work" className="ksm-about-work" aria-labelledby="about-work">
-          <h2 id="about-work" className="ksm-section">
-            Work on file
+        <section id="work" className="v2-box ksm-about-work" aria-labelledby="about-work">
+          <h2 id="about-work" className="v2-section-title">
+            Work <em>on file</em>
           </h2>
-          {GROUPS.map((group) => (
-            <div key={group.label} className="ksm-about-group">
-              <h3 className="ksm-about-group-title">{group.label}</h3>
+          {GROUPS.map((group, gi) => (
+            <details key={group.label} className="v2-fold ksm-about-group" open={gi === 0}>
+              <summary>
+                <h3 className="ksm-about-group-title">{group.label}</h3>
+              </summary>
               <div className="ksm-about-directory">
                 {rowsFor(group.ids).map((item) => {
                   const launch = publicLaunchHref(item);
@@ -106,13 +120,13 @@ export default function AboutScreen() {
                   );
                 })}
               </div>
-            </div>
+            </details>
           ))}
         </section>
 
-        <section id="record" className="ksm-about-record" aria-labelledby="about-record">
-          <h2 id="about-record" className="ksm-section">
-            Record
+        <section id="record" className="v2-box ksm-about-record" aria-labelledby="about-record">
+          <h2 id="about-record" className="v2-section-title">
+            The <em>record</em>
           </h2>
           <div className="ksm-about-record-grid">
             <article className="ksm-note">
@@ -135,9 +149,9 @@ export default function AboutScreen() {
           </div>
         </section>
 
-        <section id="reach" aria-labelledby="about-reach">
-          <h2 id="about-reach" className="ksm-section">
-            Reach
+        <section id="reach" className="v2-box" aria-labelledby="about-reach">
+          <h2 id="about-reach" className="v2-section-title">
+            Reach <em>out</em>
           </h2>
           <ul className="ksm-about-reach">
             {LINKS.map(([label, href]) => (

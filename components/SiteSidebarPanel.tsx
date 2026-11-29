@@ -3,7 +3,7 @@ import { Link, usePathname } from "expo-router";
 import { DeskSearch } from "@/components/DeskSearch";
 import { NavIcon } from "@/components/NavIcon";
 import { SITE_TABS, isTabActive } from "@/lib/nav";
-import { CollectionRail } from "@/components/CollectionRail";
+import { ExploreUniverse } from "@/components/ExploreUniverse";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 function SideLinks() {
@@ -38,7 +38,7 @@ export function SiteSidebarPanel() {
       <View className="ksm-side-links">
         <SideLinks />
       </View>
-      <CollectionRail variant="sidebar" />
+      <ExploreUniverse compact />
       <View className="ksm-side-foot">
         <ThemeToggle />
         <DeskSearch placeholder="Search" />

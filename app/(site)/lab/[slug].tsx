@@ -3,6 +3,7 @@ import Head from "expo-router/head";
 import { ArticleBody } from "@/components/ArticleBody";
 import { ImageCarousel } from "@/components/ImageCarousel";
 import { formatAuthorName, formatDate, getLabReport, getLabReports } from "@/lib/content";
+import { V2Banner } from "@/components/V2Banner";
 import { labCoverSrc, labShots } from "@/lib/labMedia";
 import { paramString } from "@/lib/params";
 
@@ -48,20 +49,21 @@ export default function LabReportScreen() {
         <meta property="og:type" content="article" />
       </Head>
       <div className="ksm-page-sheet ksm-journal">
-        <header className="ksm-journal-head">
-          <p className="ksm-note-meta">
-            <Link href="/lab">Lab</Link>
-            {report.disposition ? ` · ${report.disposition}` : ""}
-            {report.pubDate ? ` · ${formatDate(report.pubDate)}` : ""}
-            {` · ${author}`}
-          </p>
-          <h1 className="ksm-headline ksm-sheet-title ksm-article-title">{report.title}</h1>
-        </header>
-        <img
-          className="ksm-ticket-hero"
+        <V2Banner
           src={labCoverSrc(report.slug)}
-          alt=""
+          kicker={`Lab report${report.disposition ? ` · ${report.disposition}` : ""}`}
+          title={report.title}
+          subtitle={report.description}
+          size="hero"
+          as="h1"
         />
+        <p className="v2-byline">
+          <span>
+            By <strong>{author}</strong>
+          </span>
+          {report.pubDate ? <span>{formatDate(report.pubDate)}</span> : null}
+          <Link href="/lab">All lab reports</Link>
+        </p>
         {shots.length ? <ImageCarousel slides={shots} /> : null}
         <ArticleBody html={report.body} />
         <p className="ksm-lede">

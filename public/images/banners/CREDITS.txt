@@ -1,0 +1,40 @@
+KSM banner and search-idle art. No text is baked into any banner.
+Public-domain works via Wikimedia Commons, plus KSM original art.
+
+weekend-work-nov-27-29-2026 (/images/banners/weekend-work-nov-27-29-2026.jpg): Johannes Vermeer, The Art of Painting (c. 1667). Public domain. https://commons.wikimedia.org/wiki/File:Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg
+weekend-work-sample-posts (/images/banners/weekend-work-sample-posts.jpg): Vincent van Gogh, Café Terrace at Night (1888). Public domain. https://commons.wikimedia.org/wiki/File:Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg
+weekend-work-trinity-look (/images/banners/weekend-work-trinity-look.jpg): Utagawa Hiroshige, Plum Park in Kameido (1857). Public domain. https://commons.wikimedia.org/wiki/File:Plum_garden_at_Kameido_(Kameido_umeyashiki)_(CBL_J_2693).jpg
+weekend-work-cardinal (/images/collectibles/cardinal-oil.jpg): KSM, Northern Cardinal (original oil-style painting for this site) (2026). Original. 
+the-economics-of-finally-making-a-video (/images/banners/the-economics-of-finally-making-a-video.jpg): Pieter Bruegel the Elder, The Tower of Babel (1563). Public domain. https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg
+moodboard-2025-01 (/images/banners/moodboard-2025-01.jpg): Pieter Bruegel the Elder, Hunters in the Snow (1565). Public domain. https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg
+moodboard-2025-04 (/images/banners/moodboard-2025-04.jpg): Vincent van Gogh, Almond Blossom (1890). Public domain. https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Almond_blossom_-_Google_Art_Project.jpg
+moodboard-2025-05 (/images/banners/moodboard-2025-05.jpg): Claude Monet, Poppy Field (1873). Public domain. https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Poppy_Field_-_Google_Art_Project.jpg
+moodboard-2025-07 (/images/banners/moodboard-2025-07.jpg): Vincent van Gogh, Wheat Field with Cypresses (1889). Public domain. https://commons.wikimedia.org/wiki/File:Wheat-Field-with-Cypresses-(1889)-Vincent-van-Gogh-Met.jpg
+moodboard-2025-08 (/images/banners/moodboard-2025-08.jpg): J. M. W. Turner, The Fighting Temeraire (1839). Public domain. https://commons.wikimedia.org/wiki/File:The_Fighting_Temeraire,_JMW_Turner,_National_Gallery.jpg
+moodboard-2025-12 (/images/banners/moodboard-2025-12.jpg): Claude Monet, The Magpie (1869). Public domain. https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg
+search-idle-1 (/images/search-idle/search-idle-1.jpg): Katsushika Hokusai, The Great Wave off Kanagawa (c. 1831). Public domain. https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg
+search-idle-2 (/images/search-idle/search-idle-2.jpg): Wassily Kandinsky, Composition VIII (1923). Public domain. https://commons.wikimedia.org/wiki/File:Kandinsky_-_Composition_8,_July_1923.jpg
+search-idle-3 (/images/search-idle/search-idle-3.jpg): Hilma af Klint, The Ten Largest, No. 2, Childhood (1907). Public domain. https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_The_Ten_Largest_No._2_-_Childhood_-_1907.jpg
+hoops (/images/banners/projects/hoops.jpg): Katsushika Hokusai, Fine Wind, Clear Morning (Red Fuji) (c. 1830). Public domain. https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai,_published_by_Nishimuraya_Yohachi_(Eijud%C5%8D)_-_Fine_Wind,_Clear_Weather_(Gaif%C5%AB_kaisei),_also_known_as_Red_Fuji,_from_the_series_Thirty-six_Views_o..._-_Google_Art_Project_-_Cropped.jpg
+twilda (/images/banners/projects/twilda.jpg): Antonello da Messina, Saint Jerome in His Study (c. 1475). Public domain. https://commons.wikimedia.org/wiki/File:Antonello_da_Messina_-_St_Jerome_in_his_study_-_National_Gallery_London.jpg
+artometrics (/images/banners/projects/artometrics.jpg): Georges Seurat, A Sunday on La Grande Jatte (1884). Public domain. https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg
+games (/images/banners/projects/games.jpg): Sofonisba Anguissola, The Chess Game (1555). Public domain. https://commons.wikimedia.org/wiki/File:The_Chess_Game_(Sofonisba_Anguissola)_1555_(4096x3236px).jpg
+lab-log (/images/banners/projects/lab-log.jpg): Joseph Wright of Derby, The Alchemist Discovering Phosphorus (1771). Public domain. https://commons.wikimedia.org/wiki/File:Joseph_Wright_of_Derby_The_Alchemist.jpg
+academy (/images/banners/projects/academy.jpg): Raphael, The School of Athens (1511). Public domain. https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg
+glossary (/images/banners/projects/glossary.jpg): Pieter Bruegel the Elder, Netherlandish Proverbs (1559). Public domain. https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_the_Elder_-_The_Dutch_Proverbs_-_Google_Art_Project.jpg
+dwts (/images/banners/projects/dwts.jpg): Edgar Degas, The Dance Class (1874). Public domain. https://commons.wikimedia.org/wiki/File:Edgar_Degas_The_Dance_Class.jpg
+ballpark (/images/banners/projects/ballpark.jpg): Winslow Homer, Snap the Whip (1872). Public domain. https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Snap_the_Whip_(1872).jpg
+osv (/images/banners/projects/osv.jpg): Arnold Böcklin, Isle of the Dead (1883). Public domain. https://commons.wikimedia.org/wiki/File:Arnold_Boecklin_-_Island_of_the_Dead,_Third_Version.JPG
+fernbound (/images/banners/projects/fernbound.jpg): Asher Brown Durand, Kindred Spirits (1849). Public domain. https://commons.wikimedia.org/wiki/File:Asher_Durand_Kindred_Spirits.jpg
+hum-to-suno (/images/banners/projects/hum-to-suno.jpg): Johannes Vermeer, The Music Lesson (c. 1662). Public domain. https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Lady_at_the_Virginal_with_a_Gentleman,_%27The_Music_Lesson%27_-_Google_Art_Project.jpg
+intern-to-impact (/images/banners/projects/intern-to-impact.jpg): Jean-François Millet, The Gleaners (1857). Public domain. https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project_2.jpg
+ksm (/images/banners/projects/ksm.jpg): Caspar David Friedrich, Wanderer above the Sea of Fog (c. 1818). Public domain. https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg
+pantheon (/images/banners/projects/pantheon.jpg): Giovanni Paolo Panini, Interior of the Pantheon, Rome (c. 1734). Public domain. https://commons.wikimedia.org/wiki/File:Giovanni_Paolo_Panini_-_Interior_of_the_Pantheon,_Rome_-_Google_Art_Project.jpg
+cardinal (/images/collectibles/cardinal-oil.jpg): KSM, Northern Cardinal (original oil-style painting for this site) (2026). Original. 
+gotha (/images/collectibles/gotha-hall.jpg): KSM, Genealogical hall (original oil-style painting for this site) (2026). Original. 
+books (/images/collectibles/books-still-life.jpg): KSM, Books still life (original oil-style painting for this site) (2026). Original. 
+dawn (/images/collectibles/dawn-landscape.jpg): KSM, Dawn landscape (original oil-style painting for this site) (2026). Original. 
+
+search-idle/pp-dore.jpg, pp-cyanotype.jpg, pp-halftone.jpg: Prism & Pollen covers, Kyle McAuliffe (own work). Suggestive covers left out on purpose.
+textures/v2/*: KSM original (generated with code on the box).
+Fonts: Fraunces, SIL Open Font License (public/fonts/fraunces/OFL.txt).

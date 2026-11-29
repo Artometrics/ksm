@@ -70,10 +70,18 @@ function applyDomTheme(mode: ThemeMode, colors: ThemeColors) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [preference, setPreferenceState] = useState<Preference>(
-    () => readStored() ?? "light",
-  );
-  const [system, setSystem] = useState<ThemeMode>(() => systemMode());
+  // First render must match the static HTML (light), or React throws a
+  // hydration error (#418). The stored choice is read right after mount;
+  // an inline script in +html.tsx already set data-theme before paint.
+  const [preference, setPreferenceState] = useState<Preference>("light");
+  const [hydrated, setHydrated] = useState(Platform.OS !== "web");
+  const [system, setSystem] = useState<ThemeMode>("light");
+
+  useEffect(() => {
+    const stored = readStored();
+    if (stored) setPreferenceState(stored);
+    setHydrated(true);
+  }, []);
 
   useEffect(() => {
     setSystem(systemMode());
@@ -103,9 +111,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const colors = useMemo(() => resolveThemeColors(mode), [mode]);
 
   useEffect(() => {
+    if (!hydrated) return;
     Uniwind.setTheme(preference === "system" ? "system" : preference);
     applyDomTheme(mode, colors);
-  }, [preference, mode, colors]);
+  }, [preference, mode, colors, hydrated]);
 
   const value = useMemo(
     () => ({

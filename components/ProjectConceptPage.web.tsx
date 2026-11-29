@@ -4,6 +4,8 @@ import type { ProjectPage } from "@/data/project-pages";
 import { getProjectEssay, type ProjectEssay } from "@/data/projectEssays";
 import { ImageCarousel } from "@/components/ImageCarousel";
 import { isPublicLaunchUrl } from "@/lib/projects";
+import { V2Banner } from "@/components/V2Banner";
+import { creditLine, projectBanner } from "@/lib/banners";
 
 function Links({
   cta,
@@ -41,10 +43,15 @@ function Links({
 function EssayView({ essay }: { essay: ProjectEssay }) {
   return (
     <article className="ksm-essay">
-      <header className="ksm-essay-head">
-        <p className="ksm-kicker">Project</p>
-        <h1 className="ksm-headline ksm-article-title">{essay.title}</h1>
-        <p className="ksm-lede">{essay.tagline}</p>
+      <V2Banner
+        src={projectBanner(essay.slug).src}
+        kicker="Project"
+        title={essay.title}
+        subtitle={essay.tagline}
+        size="hero"
+        as="h1"
+      />
+      <header className="ksm-essay-head v2-essay-head">
         {essay.primaryCta && isPublicLaunchUrl(essay.primaryCta.href) ? (
           <a
             className="ksm-essay-cta"
@@ -110,6 +117,9 @@ function EssayView({ essay }: { essay: ProjectEssay }) {
           <Text className="ksm-nav">← All projects</Text>
         </Link>
       </p>
+      {creditLine(projectBanner(essay.slug).credit) ? (
+        <p className="v2-credit">{creditLine(projectBanner(essay.slug).credit)}</p>
+      ) : null}
     </article>
   );
 }
