@@ -9,6 +9,11 @@ export const NOW_STATUS =
 
 export const NOW_UPDATES: NowUpdate[] = [
   {
+    date: "2026-11-29",
+    text: "Weekend work from November 27–29 is in the journal: Cardinal samples, visualizers, and a short roundup.",
+    href: "/blog/posts/weekend-work-nov-27-29-2026",
+  },
+  {
     date: "2026-10-30",
     text: "Cardinal's reading room is on Firebase Hosting. A commit the same day edits the episode 7 chapter file ep7-02-pong-patents.md.",
     href: "https://github.com/kylesmcauliffe/cardinal/commit/8d267256882110f5f1d5313678ae593954c989f9",

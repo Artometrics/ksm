@@ -419,5 +419,164 @@
     "isLocked": false,
     "body": "<p>This note is a draft. It is a pointer to the report, not a new dataset.</p>\n<p><code>articles/pantheon/README.md</code> in Artometrics/artometrics titles the piece &quot;Power, Art, and Science Dominate Global Memory&quot; and says the live page is <a href=\"https://artometrics.com/pantheon/\">https://artometrics.com/pantheon/</a>. The same README says the desk is humanities and that the piece uses MIT&#39;s Pantheon dataset. It states &quot;85,000+ biographies&quot;. The layout it lists is <code>_quarto.yml</code>, <code>pantheon.qmd</code>, <code>data/</code>, <code>charts/</code>, and <code>figures/</code>. The render command it prints is <code>quarto render</code> from <code>articles/pantheon</code>, then <code>npm run sync:article -- --slug pantheon</code>.</p>\n<p>The public URL <a href=\"https://artometrics.com/pantheon\">https://artometrics.com/pantheon</a> answered with that report&#39;s title on 30 October 2026. There is no separate Artometrics/pantheon repository. The article lives inside Artometrics/artometrics.</p>\n<h2>Sources</h2>\n<ul>\n<li>README: <a href=\"https://github.com/Artometrics/artometrics/blob/main/articles/pantheon/README.md\">https://github.com/Artometrics/artometrics/blob/main/articles/pantheon/README.md</a></li>\n<li>Live page: <a href=\"https://artometrics.com/pantheon\">https://artometrics.com/pantheon</a></li>\n</ul>\n",
     "bodyFormat": "html"
+  },
+  {
+    "id": "weekend-work-cardinal",
+    "title": "Cardinal: trailer v0.1, 1-minute recap, Promontory, and plot grid",
+    "slug": "weekend-work-cardinal",
+    "pubDate": "2026-11-28T00:00:00.000Z",
+    "description": "Weekend samples for Cardinal: a 1080p trailer draft, a one-minute Book 1 recap, a one-minute Promontory scene, and Plot Grid v3.",
+    "heroImage": "/media/weekend-2026-11-29/cardinal-trailer-v0.1.jpg",
+    "image": {
+      "url": "/media/weekend-2026-11-29/cardinal-trailer-v0.1.jpg",
+      "alt": "Poster frame from the Cardinal trailer v0.1"
+    },
+    "tags": [
+      "Weekend work",
+      "Cardinal",
+      "Writing"
+    ],
+    "author": "kyle-mcauliffe",
+    "draft": false,
+    "isRecent": false,
+    "isPopular": false,
+    "isLocked": false,
+    "body": "<p>These are the Cardinal picture-and-video pieces finished on November 28, 2026. They are samples and a first trailer, not a finished season. All of this is for review on this noindex page, not a public release.</p>\n<h2>Trailer v0.1</h2>\n<p>The trailer (v0.1, 1080p landscape) is the cut Kyle reviewed on a monitor and TV. A contact sheet sits with it; a script-with-sources file stays with the master.</p>\n<figure>\n  <video controls playsinline preload=\"metadata\" poster=\"/media/weekend-2026-11-29/cardinal-trailer-v0.1.jpg\" width=\"1920\">\n    <source src=\"/media/weekend-2026-11-29/cardinal-trailer-v0.1-1080p-web.mp4\" type=\"video/mp4\" />\n  </video>\n  <figcaption>Cardinal trailer v0.1, 1080p landscape.</figcaption>\n</figure>\n\n<p><img src=\"/media/weekend-2026-11-29/cardinal/cardinal-trailer-contact-sheet.jpg\" alt=\"Trailer contact sheet\"></p>\n<h2>One-minute recap, v2</h2>\n<p>The one-minute recap (v2) is a Book 1, season-one sample in strict chronology. There is a 1080p landscape version, a 9:16 mobile version, and a three-page storyboard. This is the demo for a longer recap, which is saved until after the December 5 usage reset.</p>\n<figure>\n  <video controls playsinline preload=\"metadata\" poster=\"/media/weekend-2026-11-29/cardinal-recap-v2.jpg\" width=\"1920\">\n    <source src=\"/media/weekend-2026-11-29/cardinal-recap-v2-1min-1080p-web.mp4\" type=\"video/mp4\" />\n  </video>\n  <figcaption>Recap v2, 1080p landscape.</figcaption>\n</figure>\n\n<figure>\n  <video controls playsinline preload=\"metadata\" poster=\"/media/weekend-2026-11-29/cardinal-recap-v2-mobile.jpg\" width=\"1080\">\n    <source src=\"/media/weekend-2026-11-29/cardinal-recap-v2-1min-mobile-web.mp4\" type=\"video/mp4\" />\n  </video>\n  <figcaption>Recap v2, 9:16 mobile.</figcaption>\n</figure>\n\n<p><img src=\"/media/weekend-2026-11-29/cardinal/cardinal-recap-v2-storyboard-1.jpg\" alt=\"Recap storyboard, page 1\"></p>\n<p><img src=\"/media/weekend-2026-11-29/cardinal/cardinal-recap-v2-storyboard-2.jpg\" alt=\"Recap storyboard, page 2\"></p>\n<p><img src=\"/media/weekend-2026-11-29/cardinal/cardinal-recap-v2-storyboard-3.jpg\" alt=\"Recap storyboard, page 3\"></p>\n<h2>Promontory</h2>\n<p>The Promontory piece is a one-minute animated scene of the Golden Spike, May 10, 1869, also in 1080p and 9:16, with key art.</p>\n<figure>\n  <video controls playsinline preload=\"metadata\" poster=\"/media/weekend-2026-11-29/cardinal-promontory.jpg\" width=\"1920\">\n    <source src=\"/media/weekend-2026-11-29/cardinal-promontory-anime-1min-1080p-web.mp4\" type=\"video/mp4\" />\n  </video>\n  <figcaption>Promontory, 1080p landscape.</figcaption>\n</figure>\n\n<figure>\n  <video controls playsinline preload=\"metadata\" poster=\"/media/weekend-2026-11-29/cardinal-promontory-mobile.jpg\" width=\"1080\">\n    <source src=\"/media/weekend-2026-11-29/cardinal-promontory-anime-1min-mobile-web.mp4\" type=\"video/mp4\" />\n  </video>\n  <figcaption>Promontory, 9:16 mobile.</figcaption>\n</figure>\n\n<p><img src=\"/media/weekend-2026-11-29/cardinal/promontory-miss-key-art.jpg\" alt=\"Promontory key art\"></p>\n<h2>Plot Grid v3</h2>\n<p>Plot Grid v3 is the latest character-thread grid (the first page is below). v1 (“Clean Cut”) and v2 were not overwritten.</p>\n<p><img src=\"/media/weekend-2026-11-29/cardinal/plot-grid-v3-page1.png\" alt=\"Plot Grid v3, page 1\"></p>\n",
+    "bodyFormat": "html"
+  },
+  {
+    "id": "weekend-work-deloitte-draft",
+    "title": "Draft: Deloitte review cut (placeholder voice, not for publication)",
+    "slug": "weekend-work-deloitte-draft",
+    "pubDate": "2026-11-28T00:00:00.000Z",
+    "description": "A 16:9 and 9:16 review cut of the Economic Artist Deloitte piece. Placeholder voice. Not for publication.",
+    "heroImage": "/media/weekend-2026-11-29/deloitte-draft-16x9.jpg",
+    "image": {
+      "url": "/media/weekend-2026-11-29/deloitte-draft-16x9.jpg",
+      "alt": "Poster frame from the Deloitte 16:9 review cut"
+    },
+    "tags": [
+      "Weekend work",
+      "Economic Artist"
+    ],
+    "author": "kyle-mcauliffe",
+    "draft": true,
+    "isRecent": false,
+    "isPopular": false,
+    "isLocked": false,
+    "body": "<p>This is a draft review cut of the Economic Artist piece on Deloitte AI citations, exported on November 28, 2026, in 16:9 (about 10 minutes 36 seconds) and 9:16.</p>\n<p>The voice is a local placeholder (Kokoro TTS), not a finished narration, and it is not a clone of anyone’s voice. This cut is not for publication.</p>\n<figure>\n  <video controls playsinline preload=\"metadata\" poster=\"/media/weekend-2026-11-29/deloitte-draft-16x9.jpg\" width=\"1920\">\n    <source src=\"/media/weekend-2026-11-29/deloitte-draft-review-v1-16x9-web.mp4\" type=\"video/mp4\" />\n  </video>\n  <figcaption>16:9 review cut. Placeholder voice. Not for publication.</figcaption>\n</figure>\n\n<figure>\n  <video controls playsinline preload=\"metadata\" poster=\"/media/weekend-2026-11-29/deloitte-draft-9x16.jpg\" width=\"1080\">\n    <source src=\"/media/weekend-2026-11-29/deloitte-draft-review-v1-9x16-web.mp4\" type=\"video/mp4\" />\n  </video>\n  <figcaption>9:16 review cut. Placeholder voice. Not for publication.</figcaption>\n</figure>\n\n<p>Still frames that show a Botero painting are left off this page. Other mockup frames from the review folder are included only where they do not show that image.</p>\n<p><img src=\"/media/weekend-2026-11-29/deloitte/01_cold_open.jpg\" alt=\"Cold open\"></p>\n<p><img src=\"/media/weekend-2026-11-29/deloitte/02_refund_reveal.jpg\" alt=\"Refund reveal\"></p>\n<p><img src=\"/media/weekend-2026-11-29/deloitte/03_fake_citations_math.jpg\" alt=\"Fake citations math\"></p>\n<p><img src=\"/media/weekend-2026-11-29/deloitte/04_senate_clip.jpg\" alt=\"Senate clip\"></p>\n<p><img src=\"/media/weekend-2026-11-29/deloitte/05_is_it_hurting_them.jpg\" alt=\"Is it hurting them\"></p>\n<p><img src=\"/media/weekend-2026-11-29/deloitte/07_mobile_9x16_sample.jpg\" alt=\"Mobile 9:16 sample\"></p>\n<p><img src=\"/media/weekend-2026-11-29/deloitte/contact_sheet_mockups.jpg\" alt=\"Mockup contact sheet\"></p>\n",
+    "bodyFormat": "html"
+  },
+  {
+    "id": "weekend-work-hair-visualizer",
+    "title": "Hair visualizer: locked-off slow motion in B&W and a blue stack",
+    "slug": "weekend-work-hair-visualizer",
+    "pubDate": "2026-11-28T00:00:00.000Z",
+    "description": "A 7.52-second locked-off hair clip, slowed, in black-and-white and as a blue-over-B&W stack, in 9:16.",
+    "heroImage": "/media/weekend-2026-11-29/hair-bw-9x16.jpg",
+    "image": {
+      "url": "/media/weekend-2026-11-29/hair-bw-9x16.jpg",
+      "alt": "Poster frame from the black-and-white hair visualizer"
+    },
+    "tags": [
+      "Weekend work",
+      "Trinity Look"
+    ],
+    "author": "kyle-mcauliffe",
+    "draft": false,
+    "isRecent": false,
+    "isPopular": false,
+    "isLocked": false,
+    "body": "<p>This is the TRI-71 hair-pair clip from November 28, 2026. The shot is locked off. The clip runs 7.52 seconds, slowed with frame interpolation, with no letterboxing.</p>\n<p>The versions here are the black-and-white cut and the blue-over-black-and-white stack, in 9:16. 1080×2340 (iPhone 14 Pro Max) masters also exist in the review folder; the files below are the web encodes. A contact sheet is included. Standalone blue cuts also exist in the review folder; they are not the main versions on this page.</p>\n<figure>\n  <video controls playsinline preload=\"metadata\" poster=\"/media/weekend-2026-11-29/hair-bw-9x16.jpg\" width=\"1080\">\n    <source src=\"/media/weekend-2026-11-29/hair-bw-9x16-web.mp4\" type=\"video/mp4\" />\n  </video>\n  <figcaption>Black-and-white cut, 9:16.</figcaption>\n</figure>\n\n<figure>\n  <video controls playsinline preload=\"metadata\" poster=\"/media/weekend-2026-11-29/hair-stack-9x16.jpg\" width=\"1080\">\n    <source src=\"/media/weekend-2026-11-29/hair-stack-9x16-web.mp4\" type=\"video/mp4\" />\n  </video>\n  <figcaption>Blue-over-black-and-white stack, 9:16.</figcaption>\n</figure>\n\n<p><img src=\"/media/weekend-2026-11-29/hair/contact_sheet.jpg\" alt=\"Hair visualizer contact sheet\"></p>\n<p>Nothing was posted. Instagram stays read-only.</p>\n",
+    "bodyFormat": "html"
+  },
+  {
+    "id": "weekend-work-magazine-covers",
+    "title": "Prism & Pollen covers and spreads (on hold)",
+    "slug": "weekend-work-magazine-covers",
+    "pubDate": "2026-11-28T00:00:00.000Z",
+    "description": "A text record of cover and spread mockups made on November 28. The cover batch is on hold, and the images are not posted.",
+    "heroImage": "",
+    "tags": [
+      "Weekend work",
+      "Prism & Pollen"
+    ],
+    "author": "kyle-mcauliffe",
+    "draft": false,
+    "isRecent": false,
+    "isPopular": false,
+    "isLocked": false,
+    "body": "<p>Cover and interior spread mockups were made on November 28, 2026: twelve style covers, a set of photo covers (01–12 plus a second batch, 13–18), and four interior spreads.</p>\n<p>Later that evening Kyle said not to continue the Prism &amp; Pollen covers. The Eden cover batch (TRI-72) is on hold. The files already made were kept, not deleted. This page is a text record only; the cover and spread images are not posted. This is not a release, and nothing was posted.</p>\n<p>Third-party Pinterest and Welcome JPEG screens used as layout reference are not on this page.</p>\n",
+    "bodyFormat": "html"
+  },
+  {
+    "id": "weekend-work-nov-27-29-2026",
+    "title": "Weekend Work: Cardinal Trailer, Aesthetic Visualizers & Magazine Covers",
+    "slug": "weekend-work-nov-27-29-2026",
+    "pubDate": "2026-11-29T00:00:00.000Z",
+    "description": "A noindex roundup of work from November 27–29, 2026, with a short article for each project.",
+    "heroImage": "/media/weekend-2026-11-29/cardinal-trailer-v0.1.jpg",
+    "image": {
+      "url": "/media/weekend-2026-11-29/cardinal-trailer-v0.1.jpg",
+      "alt": "Poster frame from the Cardinal trailer v0.1"
+    },
+    "tags": [
+      "Weekend work",
+      "Cardinal",
+      "Artometrics"
+    ],
+    "author": "kyle-mcauliffe",
+    "draft": false,
+    "isRecent": false,
+    "isPopular": false,
+    "isLocked": false,
+    "body": "<p>This is a private, noindex record of work from Friday through Sunday, November 27–29, 2026. It is not a launch post. Some of the pieces below are drafts or are on hold; those labels are on the individual entries.</p>\n<p>The weekend covered more than the title. Besides the Cardinal trailer and two one-minute samples, there are plot-grid stills, a Deloitte review cut with a placeholder voice, a slow-motion hair visualizer, the approved Artometrics post style, a Trinity Look style-guide set, and a Prism &amp; Pollen cover batch that is on hold (the cover images are not posted here).</p>\n<p>Each project has its own short journal entry:</p>\n<ul>\n<li><a href=\"/blog/posts/weekend-work-cardinal\">Cardinal trailer, recap, Promontory, and plot grid</a></li>\n<li><a href=\"/blog/posts/weekend-work-hair-visualizer\">Hair visualizer</a></li>\n<li><a href=\"/blog/posts/weekend-work-sample-posts\">Artometrics sample posts</a></li>\n<li><a href=\"/blog/posts/weekend-work-trinity-look\">Trinity Look style guide</a></li>\n<li><a href=\"/blog/posts/weekend-work-magazine-covers\">Magazine covers and spreads (on hold)</a></li>\n<li><a href=\"/blog/posts/weekend-work-deloitte-draft\">Deloitte review cut (draft, not for publication)</a></li>\n</ul>\n<p>A plan document for a later “war breakdowns” series was also filed on November 29. There is no media for that yet; the reading and dataset work is queued until after the December 5, 2026 usage reset.</p>\n<p>Nothing here was posted to Instagram or Pinterest. Both stay read-only.</p>\n",
+    "bodyFormat": "html"
+  },
+  {
+    "id": "weekend-work-sample-posts",
+    "title": "Artometrics sample posts, revision 2",
+    "slug": "weekend-work-sample-posts",
+    "pubDate": "2026-11-28T00:00:00.000Z",
+    "description": "The approved starting post style: Beethoven news cards and a six-slide full-bleed carousel, plus credits.",
+    "heroImage": "/media/weekend-2026-11-29/posts/contact-sheet-revision-2.jpg",
+    "image": {
+      "url": "/media/weekend-2026-11-29/posts/contact-sheet-revision-2.jpg",
+      "alt": "Contact sheet for Artometrics sample posts, revision 2"
+    },
+    "tags": [
+      "Weekend work",
+      "Artometrics"
+    ],
+    "author": "kyle-mcauliffe",
+    "draft": false,
+    "isRecent": false,
+    "isPopular": false,
+    "isLocked": false,
+    "body": "<p>On November 28, 2026, Kyle approved this as the starting style for Artometrics posts: a news card with a larger round inset and a larger centered headline, and a carousel that is full-bleed with text on the image and no leftover margin. Beethoven replaced Van Gogh in the sample.</p>\n<p>The set is three news cards (Beethoven lead hair, Caravaggio, Salvator Mundi) and a six-slide carousel on the Beethoven hair study (B1–B6). A <a href=\"/media/weekend-2026-11-29/posts/credits.csv\">credits file</a> lists the sources, including the ABC7 Bay Area report of May 10, 2024, the Clinical Chemistry paper of May 6, 2024, and Begg et al. 2023 in Current Biology.</p>\n<p><img src=\"/media/weekend-2026-11-29/posts/contact-sheet-revision-2.jpg\" alt=\"Revision 2 contact sheet\"></p>\n<p><img src=\"/media/weekend-2026-11-29/posts/A1-beethoven-lead-hair.jpg\" alt=\"A1, Beethoven lead hair\"></p>\n<p><img src=\"/media/weekend-2026-11-29/posts/A2-caravaggio-crimes.jpg\" alt=\"A2, Caravaggio\"></p>\n<p><img src=\"/media/weekend-2026-11-29/posts/A3-salvator-mundi.jpg\" alt=\"A3, Salvator Mundi\"></p>\n<p><img src=\"/media/weekend-2026-11-29/posts/B1-the-wish.jpg\" alt=\"B1, The wish\"></p>\n<p><img src=\"/media/weekend-2026-11-29/posts/B2-the-request.jpg\" alt=\"B2, The request\"></p>\n<p><img src=\"/media/weekend-2026-11-29/posts/B3-san-jose-mayo.jpg\" alt=\"B3, San Jose Mayo\"></p>\n<p><img src=\"/media/weekend-2026-11-29/posts/B4-the-lead-levels.jpg\" alt=\"B4, The lead levels\"></p>\n<p><img src=\"/media/weekend-2026-11-29/posts/B5-what-it-may-explain.jpg\" alt=\"B5, What it may explain\"></p>\n<p><img src=\"/media/weekend-2026-11-29/posts/B6-not-the-sole-cause.jpg\" alt=\"B6, Not the sole cause\"></p>\n<p>Nothing was posted.</p>\n",
+    "bodyFormat": "html"
+  },
+  {
+    "id": "weekend-work-trinity-look",
+    "title": "Trinity Look style guide and six sample ads",
+    "slug": "weekend-work-trinity-look",
+    "pubDate": "2026-11-28T00:00:00.000Z",
+    "description": "A short luxury style-guide set and six sample stills made on November 28, 2026.",
+    "heroImage": "/media/weekend-2026-11-29/trinity/trinity-look-contact.jpg",
+    "image": {
+      "url": "/media/weekend-2026-11-29/trinity/trinity-look-contact.jpg",
+      "alt": "Contact sheet for the Trinity Look sample ads"
+    },
+    "tags": [
+      "Weekend work",
+      "Trinity Look"
+    ],
+    "author": "kyle-mcauliffe",
+    "draft": false,
+    "isRecent": false,
+    "isPopular": false,
+    "isLocked": false,
+    "body": "<p>This is the Trinity Look style-guide pass from the evening of November 28, 2026: a written guide plus six sample ads (perfume, night car interior, fashion editorial, a Trinity cover, a champagne penthouse, and a jewelry close-up) and a contact sheet.</p>\n<p>These are style tests, not a campaign.</p>\n<p><img src=\"/media/weekend-2026-11-29/trinity/trinity-look-contact.jpg\" alt=\"Trinity Look contact sheet\"></p>\n<p><img src=\"/media/weekend-2026-11-29/trinity/01-perfume-ad.jpg\" alt=\"Perfume ad\"></p>\n<p><img src=\"/media/weekend-2026-11-29/trinity/02-night-car-interior.jpg\" alt=\"Night car interior\"></p>\n<p><img src=\"/media/weekend-2026-11-29/trinity/03-fashion-editorial.jpg\" alt=\"Fashion editorial\"></p>\n<p><img src=\"/media/weekend-2026-11-29/trinity/04-trinity-cover.jpg\" alt=\"Trinity cover\"></p>\n<p><img src=\"/media/weekend-2026-11-29/trinity/05-champagne-penthouse.jpg\" alt=\"Champagne penthouse\"></p>\n<p><img src=\"/media/weekend-2026-11-29/trinity/06-jewelry-closeup.jpg\" alt=\"Jewelry close-up\"></p>\n",
+    "bodyFormat": "html"
   }
 ]

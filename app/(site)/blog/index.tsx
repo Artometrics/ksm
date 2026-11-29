@@ -1,6 +1,6 @@
 import { Link } from "expo-router";
 import Head from "expo-router/head";
-import { formatDate, getAllBlogPosts, getBlogPosts } from "@/lib/content";
+import { formatDate, getBlogPosts, getDraftBlogPosts } from "@/lib/content";
 
 function postThumb(post: {
   heroImage?: string;
@@ -15,12 +15,7 @@ function postThumb(post: {
 
 export default function BlogIndex() {
   const published = getBlogPosts();
-  const drafts = getAllBlogPosts()
-    .filter((post) => post.draft && post.pubDate)
-    .sort(
-      (a, b) =>
-        new Date(b.pubDate!).getTime() - new Date(a.pubDate!).getTime(),
-    );
+  const drafts = getDraftBlogPosts();
 
   return (
     <>

@@ -17,3 +17,6 @@ public/fonts/cabinet-grotesk/faces.css
 
 # @generated expo-cli
 expo-env.d.ts
+
+# Weekend work web videos are copied into dist at deploy time (too large for git).
+public/media/weekend-2026-11-29/*.mp4

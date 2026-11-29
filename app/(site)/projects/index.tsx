@@ -3,6 +3,7 @@ import Head from "expo-router/head";
 import { Wrapper } from "@/components/Wrapper";
 import { ProjectDeck } from "@/components/ProjectDeck";
 import projects from "@/data/projects.json";
+import { publicLaunchHref, projectDetailPath } from "@/lib/projects";
 
 const FILTERS = [
   { id: "filter-all", label: "All" },
@@ -59,15 +60,30 @@ export default function ProjectsScreen() {
           <Text accessibilityRole="header" className="ksm-section">
             Working papers
           </Text>
-          {papers.map((item) => (
-            <a key={item.id} className="ksm-ticket ksm-ticket--paper" href={item.href}>
-              <span className="ksm-ticket-body">
-                <span className="ksm-card-year">Working paper</span>
-                <span className="ksm-card-title">{item.title}</span>
-                <span className="ksm-card-line">{item.line}</span>
-              </span>
-            </a>
-          ))}
+          {papers.map((item) => {
+            const live = publicLaunchHref(item);
+            return (
+              <article key={item.id} className="ksm-ticket ksm-ticket--paper">
+                <a className="ksm-ticket-body" href={projectDetailPath(item.id)}>
+                  <span className="ksm-card-year">Working paper</span>
+                  <span className="ksm-card-title">{item.title}</span>
+                  <span className="ksm-card-line">{item.line}</span>
+                </a>
+                {live ? (
+                  <p className="ksm-collectible-actions">
+                    <a
+                      className="ksm-nav"
+                      href={live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open the live page
+                    </a>
+                  </p>
+                ) : null}
+              </article>
+            );
+          })}
         </View>
       </Wrapper>
     </>

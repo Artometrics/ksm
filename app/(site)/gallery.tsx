@@ -1,7 +1,24 @@
+import { useEffect, useState } from "react";
 import Head from "expo-router/head";
-import { galleryItems } from "@/data/gallery";
+import { galleryItems, type GalleryItem } from "@/data/gallery";
 
 export default function GalleryScreen() {
+  const [open, setOpen] = useState<GalleryItem | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(null);
+    };
+    window.addEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
   return (
     <>
       <Head>
@@ -20,9 +37,16 @@ export default function GalleryScreen() {
         <div className="ksm-ticket-grid ksm-ticket-grid--3">
           {galleryItems.map((item) => (
             <figure key={item.id} className="ksm-ticket">
-              <span className="ksm-ticket-plate">
-                <img src={item.src} alt={item.title} />
-              </span>
+              <button
+                type="button"
+                className="ksm-gallery-open"
+                onClick={() => setOpen(item)}
+                aria-label={`Open ${item.title}`}
+              >
+                <span className="ksm-ticket-plate">
+                  <img src={item.src} alt={item.title} />
+                </span>
+              </button>
               <figcaption className="ksm-ticket-body">
                 <span className="ksm-card-title">{item.title}</span>
               </figcaption>
@@ -30,6 +54,32 @@ export default function GalleryScreen() {
           ))}
         </div>
       </div>
+      {open ? (
+        <>
+          <button
+            type="button"
+            className="ksm-lightbox-back"
+            aria-label="Close image"
+            onClick={() => setOpen(null)}
+          />
+          <div
+            className="ksm-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={open.title}
+          >
+            <img src={open.src} alt={open.title} />
+            <p className="ksm-card-title">{open.title}</p>
+            <button
+              type="button"
+              className="ksm-pixel-btn"
+              onClick={() => setOpen(null)}
+            >
+              Close
+            </button>
+          </div>
+        </>
+      ) : null}
     </>
   );
 }

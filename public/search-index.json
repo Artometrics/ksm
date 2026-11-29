@@ -101,7 +101,7 @@
   {
     "title": "Artometrics",
     "line": "Independent data journalism on culture, place, history, persona, and power.",
-    "href": "https://artometrics.com",
+    "href": "/projects/artometrics",
     "tags": [
       "Research",
       "Writing"
@@ -111,7 +111,7 @@
   {
     "title": "Cardinal",
     "line": "The Stanford corridor, as a book and a public reading room.",
-    "href": "https://cardinal-510519.web.app",
+    "href": "/projects/cardinal",
     "tags": [
       "Writing",
       "Books"
@@ -121,7 +121,7 @@
   {
     "title": "Pantheon",
     "line": "A historical 3D fighter you can play in the browser.",
-    "href": "https://pantheon-game-ksm.web.app",
+    "href": "/projects/pantheon",
     "tags": [
       "Games"
     ],
@@ -130,7 +130,7 @@
   {
     "title": "Games",
     "line": "A public report on board-game ratings and popularity.",
-    "href": "https://artometrics.com/games",
+    "href": "/projects/games",
     "tags": [
       "Research",
       "Games"
@@ -140,7 +140,7 @@
   {
     "title": "Lab log",
     "line": "How Artometrics is made, plus a dated log.",
-    "href": "https://artometrics.com/lab-log",
+    "href": "/projects/lab-log",
     "tags": [
       "Research"
     ],
@@ -149,7 +149,7 @@
   {
     "title": "Dawn",
     "line": "A pixel-art village of agents, plus a studio for the Artometrics tools.",
-    "href": "https://dawn-510519.web.app",
+    "href": "/projects/dawn",
     "tags": [
       "Tools"
     ],
@@ -158,7 +158,7 @@
   {
     "title": "Gotha",
     "line": "Biographies of artifacts — a poem, a book, an object — and the real-world actions they connect to.",
-    "href": "https://gotha.artometrics.com",
+    "href": "/projects/gotha",
     "tags": [
       "Research",
       "Writing",
@@ -169,7 +169,7 @@
   {
     "title": "Artometrics Academy",
     "line": "Beginner guides to where art and science meet.",
-    "href": "https://academy.artometrics.com",
+    "href": "/projects/academy",
     "tags": [
       "Research",
       "Writing"
@@ -179,7 +179,7 @@
   {
     "title": "Artometrics Glossary",
     "line": "An encyclopedia and a style board: people, events and visual languages.",
-    "href": "https://glossary.artometrics.com",
+    "href": "/projects/glossary",
     "tags": [
       "Research",
       "Writing"
@@ -189,7 +189,7 @@
   {
     "title": "Data with the Stars",
     "line": "Unofficial Dancing with the Stars fan stats: seasons, couples, scores, songs and judges.",
-    "href": "https://dwts-510519.web.app",
+    "href": "/projects/dwts",
     "tags": [
       "Research"
     ],
@@ -198,7 +198,7 @@
   {
     "title": "Ballpark",
     "line": "Teams, venues, players and iconic moments across the major leagues, on one map.",
-    "href": "https://ballpark-510519.web.app",
+    "href": "/projects/ballpark",
     "tags": [
       "Research"
     ],
@@ -207,7 +207,7 @@
   {
     "title": "OSV",
     "line": "Dark gothic magazine — essays, interviews, and cultural signal.",
-    "href": "https://osv-510519.web.app",
+    "href": "/projects/osv",
     "tags": [
       "Writing"
     ],
@@ -216,7 +216,7 @@
   {
     "title": "Fernbound",
     "line": "A wildkin-binding game on The Fern Marches. Retired from Dawn on 17 Nov 2026; the lab report keeps the record.",
-    "href": "/lab/fernbound",
+    "href": "/projects/fernbound",
     "tags": [
       "Games",
       "Retired"
@@ -226,7 +226,7 @@
   {
     "title": "Hoops",
     "line": "A toss game you can play in the browser.",
-    "href": "https://storm-toss.vercel.app",
+    "href": "/projects/hoops",
     "tags": [
       "Games"
     ],
@@ -235,7 +235,7 @@
   {
     "title": "Hum to Suno",
     "line": "Hum a melody and get a prompt for Suno.",
-    "href": "https://hum-to-suno.vercel.app",
+    "href": "/projects/hum-to-suno",
     "tags": [
       "Tools"
     ],
@@ -244,7 +244,7 @@
   {
     "title": "Twilda",
     "line": "A writing-first, Git-friendly CMS for Astro websites.",
-    "href": "https://twilda.com",
+    "href": "/projects/twilda",
     "tags": [
       "Tools"
     ],
@@ -253,7 +253,7 @@
   {
     "title": "Intern to Impact",
     "line": "Career resources from Ariana Cirkelis — practical guides, real stories, and curated opportunities for young professionals.",
-    "href": "https://interntoimpact-510519.web.app",
+    "href": "/projects/intern-to-impact",
     "tags": [
       "Writing"
     ],
@@ -262,7 +262,7 @@
   {
     "title": "KSM",
     "line": "This studio notebook — projects, writing, and lab reports.",
-    "href": "https://ksm-510519.web.app",
+    "href": "/projects/ksm",
     "tags": [
       "Tools"
     ],
@@ -271,7 +271,7 @@
   {
     "title": "Books",
     "line": "PageMatch and the Books desk, now on Dawn.",
-    "href": "https://dawn.artometrics.com/books",
+    "href": "/projects/books",
     "tags": [
       "Writing",
       "Books"
@@ -329,6 +329,68 @@
     "href": "/blog/posts/moodboard-2025-12",
     "tags": [
       "Moodboard"
+    ],
+    "kind": "journal"
+  },
+  {
+    "title": "Cardinal: trailer v0.1, 1-minute recap, Promontory, and plot grid",
+    "line": "Weekend samples for Cardinal: a 1080p trailer draft, a one-minute Book 1 recap, a one-minute Promontory scene, and Plot Grid v3.",
+    "href": "/blog/posts/weekend-work-cardinal",
+    "tags": [
+      "Weekend work",
+      "Cardinal",
+      "Writing"
+    ],
+    "kind": "journal"
+  },
+  {
+    "title": "Hair visualizer: locked-off slow motion in B&W and a blue stack",
+    "line": "A 7.52-second locked-off hair clip, slowed, in black-and-white and as a blue-over-B&W stack, in 9:16.",
+    "href": "/blog/posts/weekend-work-hair-visualizer",
+    "tags": [
+      "Weekend work",
+      "Trinity Look"
+    ],
+    "kind": "journal"
+  },
+  {
+    "title": "Prism & Pollen covers and spreads (on hold)",
+    "line": "A text record of cover and spread mockups made on November 28. The cover batch is on hold, and the images are not posted.",
+    "href": "/blog/posts/weekend-work-magazine-covers",
+    "tags": [
+      "Weekend work",
+      "Prism & Pollen"
+    ],
+    "kind": "journal"
+  },
+  {
+    "title": "Weekend Work: Cardinal Trailer, Aesthetic Visualizers & Magazine Covers",
+    "line": "A noindex roundup of work from November 27–29, 2026, with a short article for each project.",
+    "href": "/blog/posts/weekend-work-nov-27-29-2026",
+    "tags": [
+      "Weekend work",
+      "Cardinal",
+      "Artometrics"
+    ],
+    "kind": "journal"
+  },
+  {
+    "title": "Artometrics sample posts, revision 2",
+    "line": "The approved starting post style: Beethoven news cards and a six-slide full-bleed carousel, plus credits.",
+    "href": "/blog/posts/weekend-work-sample-posts",
+    "tags": [
+      "Weekend work",
+      "Artometrics"
+    ],
+    "kind": "journal"
+  },
+  {
+    "title": "Trinity Look style guide and six sample ads",
+    "line": "A short luxury style-guide set and six sample stills made on November 28, 2026.",
+    "href": "/blog/posts/weekend-work-trinity-look",
+    "tags": [
+      "Weekend work",
+      "Trinity Look"
     ],
     "kind": "journal"
   },

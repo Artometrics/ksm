@@ -9,11 +9,14 @@ import {
   getAdjacentPosts,
   getAllBlogPosts,
   getBlogPost,
+  isHiddenPlaceholder,
 } from "@/lib/content";
 import { paramString } from "@/lib/params";
 
 export async function generateStaticParams() {
-  return getAllBlogPosts().map((post) => ({ slug: post.slug }));
+  return getAllBlogPosts()
+    .filter((post) => !isHiddenPlaceholder(post))
+    .map((post) => ({ slug: post.slug }));
 }
 
 export default function BlogPostScreen() {

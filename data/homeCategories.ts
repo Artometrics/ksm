@@ -14,7 +14,7 @@ export const HOME_CATEGORIES: HomeCategory[] = [
   {
     id: "games",
     label: "Games",
-    href: "/projects",
+    href: "/projects/games",
     cover: "/images/projects/hoops/banner.jpg",
     icon: "games",
     tone: "games",

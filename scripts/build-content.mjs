@@ -258,7 +258,7 @@ const searchIndex = [
   ...projects.map((item) => ({
     title: item.title,
     line: item.line,
-    href: item.href,
+    href: `/projects/${item.id}`,
     tags: item.tags,
     kind: item.kind,
   })),
