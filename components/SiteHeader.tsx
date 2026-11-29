@@ -3,6 +3,7 @@ import { Link } from "expo-router";
 import { Wrapper } from "@/components/Wrapper";
 import { DeskSearch } from "@/components/DeskSearch";
 import { useChrome } from "@/lib/chrome";
+import { isHiddenPath } from "@/lib/visibility";
 
 const NAV = [
   { href: "/projects", label: "Projects" },

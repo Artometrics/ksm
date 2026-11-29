@@ -1,8 +1,12 @@
 import Head from "expo-router/head";
 import { Wrapper } from "@/components/Wrapper";
 import { HomeLauncher } from "@/components/HomeLauncher";
+import { HomeEditorial } from "@/components/HomeEditorial";
+import { siteFlags } from "@/lib/visibility";
 
 export default function HomeScreen() {
+  const editorial = siteFlags.homeLayout === "editorial";
+
   return (
     <>
       <Head>
@@ -14,7 +18,18 @@ export default function HomeScreen() {
         <meta name="robots" content="noindex, nofollow" />
       </Head>
       <Wrapper variant="bleed" className="ksm-home-wrap">
-        <HomeLauncher />
+        {editorial ? (
+          <>
+            <div className="ksm-home-editorial-only">
+              <HomeEditorial />
+            </div>
+            <div className="ksm-home-launcher-only">
+              <HomeLauncher />
+            </div>
+          </>
+        ) : (
+          <HomeLauncher />
+        )}
       </Wrapper>
     </>
   );

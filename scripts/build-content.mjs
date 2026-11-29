@@ -196,8 +196,32 @@ const site =
   process.env.PUBLIC_SITE_URL ||
   "https://kylesmcauliffe.com";
 const hiddenPostIds = new Set(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]);
+const siteFlags = JSON.parse(readFileSync(join(ROOT, "data/siteFlags.json"), "utf8"));
+const hiddenPostSlugs = new Set(siteFlags.showUnfinished ? [] : siteFlags.hiddenPostSlugs || []);
+const hiddenPathPrefixes = siteFlags.showUnfinished ? [] : siteFlags.hiddenPathPrefixes || [];
+function isHiddenHref(href) {
+  if (!href || typeof href !== "string") return false;
+  let path = href;
+  try {
+    if (/^[a-z]+:/i.test(href)) {
+      const url = new URL(href);
+      const host = url.host;
+      if (!/(^|\.)kylesmcauliffe\.com$/i.test(host) && !/(^|\.)ksm-510519(\.|$)/i.test(host)) {
+        return false;
+      }
+      path = url.pathname;
+    }
+  } catch {
+    return false;
+  }
+  const clean = path.split("?")[0].split("#")[0] || "/";
+  return hiddenPathPrefixes.some((prefix) => clean === prefix || clean.startsWith(prefix + "/"));
+}
+function isListedPost(p) {
+  return !p.draft && p.pubDate && !hiddenPostIds.has(p.id) && !hiddenPostSlugs.has(p.id) && !hiddenPostSlugs.has(p.slug);
+}
 const rssItems = blog
-  .filter((p) => !p.draft && p.pubDate && !hiddenPostIds.has(p.id))
+  .filter((p) => isListedPost(p))
   .sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime())
   .map(
     (p) => `    <item>
@@ -263,7 +287,7 @@ const searchIndex = [
     kind: item.kind,
   })),
   ...blog
-    .filter((p) => !p.draft && p.pubDate && !hiddenPostIds.has(p.id))
+    .filter((p) => isListedPost(p))
     .map((p) => ({
       title: p.title,
       line: p.description,
@@ -286,9 +310,10 @@ const searchIndex = [
     kind: "lab",
   })),
 ];
+const visibleSearchIndex = searchIndex.filter((item) => !isHiddenHref(item.href));
 writeFileSync(
   join(ROOT, "public/search-index.json"),
-  JSON.stringify(searchIndex, null, 2),
+  JSON.stringify(visibleSearchIndex, null, 2),
 );
 
 console.log(

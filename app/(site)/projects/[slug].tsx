@@ -13,6 +13,7 @@ import { allEssaySlugs, getProjectEssay } from "@/data/projectEssays";
 import { archivePathForSiteProject } from "@/lib/archive";
 import { getProjectById, isDisplayArt, isPublicLaunchUrl } from "@/lib/projects";
 import { paramString } from "@/lib/params";
+import { isHiddenPath } from "@/lib/visibility";
 
 export async function generateStaticParams() {
   const concept = Array.from(new Set([...CONCEPT_PAGE_SLUGS, ...allEssaySlugs()])).map((slug) => ({ slug }));
@@ -36,7 +37,9 @@ function MinimalProjectDetail({
   if (project.source && project.source !== live && project.source !== internal) {
     links.push({ label: "Source", href: project.source });
   }
-  links.push({ label: "Files in the archive", href: archiveHref });
+  if (!isHiddenPath(archiveHref)) {
+    links.push({ label: "Files in the archive", href: archiveHref });
+  }
 
   return (
     <>

@@ -1,4 +1,6 @@
 /** Primary site navigation — five tabs on mobile, sidebar on desktop. */
+import { isHiddenPath } from "@/lib/visibility";
+
 
 export type SiteTab = {
   href: string;
@@ -10,7 +12,7 @@ export type SiteTab = {
   center?: boolean;
 };
 
-export const SITE_TABS: SiteTab[] = [
+const SITE_TABS_ALL: SiteTab[] = [
   { href: "/projects", label: "Projects", icon: "projects" },
   { href: "/about", label: "About", icon: "about" },
   { href: "/", label: "Home", icon: "home" },
@@ -20,14 +22,18 @@ export const SITE_TABS: SiteTab[] = [
   { href: "/archive", label: "Archive", icon: "archive" },
 ];
 
+export const SITE_TABS: SiteTab[] = SITE_TABS_ALL.filter((tab) => !isHiddenPath(tab.href));
+
 /** Mobile tab bar is five equal blocks so labels fit a 390px phone. About stays in the desktop sidebar. */
-export const MOBILE_TABS: SiteTab[] = [
+const MOBILE_TABS_ALL: SiteTab[] = [
   { href: "/projects", label: "Projects", icon: "projects" },
   { href: "/blog", label: "Journal", icon: "journal" },
   { href: "/", label: "Home", icon: "home", short: "Home", center: true },
   { href: "/lab", label: "Lab reports", short: "Lab", icon: "lab" },
-  { href: "/archive", label: "Archive", icon: "archive" },
+  { href: "/about", label: "About", icon: "about" },
 ];
+
+export const MOBILE_TABS: SiteTab[] = MOBILE_TABS_ALL.filter((tab) => !isHiddenPath(tab.href));
 
 export function sectionLabel(pathname: string) {
   if (pathname === "/" || pathname === "/index") return "Home";

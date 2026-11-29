@@ -1,23 +1,5 @@
 [
   {
-    "title": "Archive",
-    "line": "Searchable library of notes and on-site assets.",
-    "href": "/archive",
-    "tags": [
-      "Archive"
-    ],
-    "kind": "page"
-  },
-  {
-    "title": "Desk",
-    "line": "Working project and doc links.",
-    "href": "/desk",
-    "tags": [
-      "Desk"
-    ],
-    "kind": "page"
-  },
-  {
     "title": "Artometrics",
     "line": "Public magazine.",
     "href": "https://artometrics.com",
@@ -350,16 +332,6 @@
     "tags": [
       "Weekend work",
       "Trinity Look"
-    ],
-    "kind": "journal"
-  },
-  {
-    "title": "Prism & Pollen covers and spreads (on hold)",
-    "line": "A text record of cover and spread mockups made on November 28. The cover batch is on hold, and the images are not posted.",
-    "href": "/blog/posts/weekend-work-magazine-covers",
-    "tags": [
-      "Weekend work",
-      "Prism & Pollen"
     ],
     "kind": "journal"
   },

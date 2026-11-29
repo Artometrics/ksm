@@ -1,4 +1,5 @@
 import projectsJson from "@/data/projects.json";
+import { isHiddenPath } from "@/lib/visibility";
 
 export type ProjectRecord = (typeof projectsJson)[number] & {
   cover?: string;
@@ -87,7 +88,7 @@ export function isRetiredPublicUrl(href: string | null | undefined): boolean {
 }
 
 export function liveCatalogUrl(href: string | null | undefined): string | null {
-  if (!href || isRetiredPublicUrl(href)) return null;
+  if (!href || isRetiredPublicUrl(href) || isHiddenPath(href)) return null;
   return href;
 }
 

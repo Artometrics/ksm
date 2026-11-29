@@ -1,0 +1,20 @@
+{
+  "homeLayout": "editorial",
+  "showUnfinished": false,
+  "hiddenPathPrefixes": [
+    "/archive",
+    "/contact",
+    "/bio",
+    "/now",
+    "/desk",
+    "/sources",
+    "/legal"
+  ],
+  "hiddenPostSlugs": [
+    "fact-checking-cardinal-ep-7",
+    "how-i-build-with-ai-agents",
+    "pantheon-dev-log",
+    "weekend-work-deloitte-draft",
+    "weekend-work-magazine-covers"
+  ]
+}
