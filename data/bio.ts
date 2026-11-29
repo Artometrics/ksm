@@ -33,7 +33,7 @@ export const bio = {
     { id: "x", label: "X", href: "https://x.com" },
     { id: "tiktok", label: "TikTok", href: "https://tiktok.com" },
     { id: "youtube", label: "YouTube", href: "https://youtube.com" },
-    { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" },
+    { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/kylesmcauliffe" },
   ] satisfies BioSocial[],
   ctas: [
     { label: "Read the journal", href: "/blog" },

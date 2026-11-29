@@ -18,6 +18,17 @@ const LINKS = [
   ["/legal/privacy", "Privacy"],
 ] as const;
 
+/** Off-site profiles; open in a new tab. */
+const SOCIAL = [
+  ["https://artometrics.com", "Artometrics"],
+  ["https://www.youtube.com/@artometrics", "YouTube"],
+  ["https://www.linkedin.com/in/kylesmcauliffe", "LinkedIn"],
+] as const;
+
+/** react-native-web renders Text with href as <a>; these props are web-only. */
+const webLink = (href: string) =>
+  ({ href, hrefAttrs: { target: "_blank", rel: "noopener noreferrer" } }) as object;
+
 export function SiteFooter() {
   return (
     <View className="ksm-footer">
@@ -27,6 +38,13 @@ export function SiteFooter() {
             <Link key={href} href={href as "/"}>
               <Text className="ksm-nav">{label}</Text>
             </Link>
+          ))}
+        </View>
+        <View className="ksm-footer-social flex-row flex-wrap gap-4">
+          {SOCIAL.map(([href, label]) => (
+            <Text key={href} className="ksm-nav" role="link" {...webLink(href)}>
+              {label}
+            </Text>
           ))}
         </View>
         <Text className="ksm-fine">
