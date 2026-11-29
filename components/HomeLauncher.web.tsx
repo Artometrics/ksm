@@ -29,6 +29,7 @@ import {
   publicLaunchHref,
   type ProjectRecord,
 } from "@/lib/projects";
+import { siteFlags } from "@/lib/visibility";
 
 
 const CAT_ICONS: Record<HomeCategory["icon"], LucideIcon> = {
@@ -277,7 +278,7 @@ export function HomeLauncher() {
         </section>
       ) : null}
 
-      {playNow.length > 0 ? (
+      {siteFlags.showUnfinished && playNow.length > 0 ? (
         <section className="ksm-home-section">
           <h2 className="ksm-home-section-title">Play now</h2>
           <div className="ksm-home-play-grid">

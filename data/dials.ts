@@ -1,4 +1,6 @@
 /** Fast-dial and menu-overlay destinations. */
+import { visibleHref } from "@/lib/visibility";
+
 
 export type Dial = {
   id: string;
@@ -79,4 +81,4 @@ export const PROJECT_DIALS: Dial[] = [
   },
 ];
 
-export const ALL_DIALS: Dial[] = [...SITE_DIALS, ...PROJECT_DIALS];
+export const ALL_DIALS: Dial[] = visibleHref([...SITE_DIALS, ...PROJECT_DIALS]);

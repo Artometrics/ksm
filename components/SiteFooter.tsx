@@ -1,6 +1,7 @@
 import { Text, View } from "react-native";
 import { Link } from "expo-router";
 import { Wrapper } from "@/components/Wrapper";
+import { isHiddenPath } from "@/lib/visibility";
 
 const LINKS = [
   ["/projects", "Projects"],
@@ -22,7 +23,7 @@ export function SiteFooter() {
     <View className="ksm-footer">
       <Wrapper className="gap-4 py-8">
         <View className="flex-row flex-wrap gap-4">
-          {LINKS.map(([href, label]) => (
+          {LINKS.filter(([href]) => !isHiddenPath(href)).map(([href, label]) => (
             <Link key={href} href={href as "/"}>
               <Text className="ksm-nav">{label}</Text>
             </Link>

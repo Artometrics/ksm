@@ -2,6 +2,7 @@ import { Pressable, Text, View } from "react-native";
 import { Link } from "expo-router";
 import { Wrapper } from "@/components/Wrapper";
 import { useChrome } from "@/lib/chrome";
+import { isHiddenPath } from "@/lib/visibility";
 
 const LINKS = [
   { href: "/projects", label: "Projects" },
@@ -21,7 +22,7 @@ export function SiteNavOverlay() {
   return (
     <View className="ksm-menu">
       <Wrapper className="gap-0 pt-6">
-        {LINKS.map((item) => (
+        {LINKS.filter((item) => !isHiddenPath(item.href)).map((item) => (
           <Link
             key={item.href}
             href={item.href}

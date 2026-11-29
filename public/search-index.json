@@ -1,23 +1,5 @@
 [
   {
-    "title": "Archive",
-    "line": "Searchable library of notes and on-site assets.",
-    "href": "/archive",
-    "tags": [
-      "Archive"
-    ],
-    "kind": "page"
-  },
-  {
-    "title": "Desk",
-    "line": "Working project and doc links.",
-    "href": "/desk",
-    "tags": [
-      "Desk"
-    ],
-    "kind": "page"
-  },
-  {
     "title": "Artometrics",
     "line": "Public magazine.",
     "href": "https://artometrics.com",
@@ -333,6 +315,15 @@
     "kind": "journal"
   },
   {
+    "title": "The Economics of Finally Making a Video",
+    "line": "Why the unfinished project is always the expensive one",
+    "href": "/blog/posts/the-economics-of-finally-making-a-video",
+    "tags": [
+      "Cardinal"
+    ],
+    "kind": "journal"
+  },
+  {
     "title": "Cardinal: trailer v0.1, 1-minute recap, Promontory, and plot grid",
     "line": "Weekend samples for Cardinal: a 1080p trailer draft, a one-minute Book 1 recap, a one-minute Promontory scene, and Plot Grid v3.",
     "href": "/blog/posts/weekend-work-cardinal",
@@ -350,16 +341,6 @@
     "tags": [
       "Weekend work",
       "Trinity Look"
-    ],
-    "kind": "journal"
-  },
-  {
-    "title": "Prism & Pollen covers and spreads (on hold)",
-    "line": "A text record of cover and spread mockups made on November 28. The cover batch is on hold, and the images are not posted.",
-    "href": "/blog/posts/weekend-work-magazine-covers",
-    "tags": [
-      "Weekend work",
-      "Prism & Pollen"
     ],
     "kind": "journal"
   },

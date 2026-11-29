@@ -1,4 +1,5 @@
 import { hiddenBlogIds } from "@/data/hidden-listings";
+import { isHiddenPostSlug, siteFlags } from "@/lib/visibility";
 import blogData from "@/src/generated/blog.json";
 import labData from "@/src/generated/lab.json";
 import podcastData from "@/src/generated/podcast.json";
@@ -12,6 +13,7 @@ export type Author = (typeof authorsData)[number];
 export type LegalPage = (typeof legalData)[number];
 
 export function formatAuthorName(slug: string) {
+  if (slug === "kyle-mcauliffe") return "Kyle McAuliffe";
   return slug
     .replace(/-/g, " ")
     .split(" ")
@@ -39,6 +41,7 @@ export function isHiddenPlaceholder(post: BlogPost) {
 }
 
 export function getDraftBlogPosts(): BlogPost[] {
+  if (!siteFlags.showUnfinished) return [];
   return getAllBlogPosts()
     .filter((post) => post.draft && post.pubDate && !isHiddenPlaceholder(post))
     .sort(
@@ -53,7 +56,7 @@ export function getAllBlogPosts(): BlogPost[] {
 
 export function getBlogPosts(): BlogPost[] {
   return getAllBlogPosts()
-    .filter((post) => !post.draft && !isHiddenPlaceholder(post) && post.pubDate)
+    .filter((post) => !post.draft && !isHiddenPlaceholder(post) && post.pubDate && !isHiddenPostSlug(post.slug) && !isHiddenPostSlug(post.id))
     .sort(
       (a, b) =>
         new Date(b.pubDate!).getTime() - new Date(a.pubDate!).getTime(),

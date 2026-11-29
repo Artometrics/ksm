@@ -1,6 +1,7 @@
 import Head from "expo-router/head";
 import { Link } from "expo-router";
 import { ABOUT_PORTRAIT, LIFE_GALLERY } from "@/data/lifePhotos";
+import { isHiddenPath } from "@/lib/visibility";
 import {
   getProjectById,
   isDisplayArt,
@@ -124,11 +125,13 @@ export default function AboutScreen() {
               <p>Published notes, and drafts that are still drafts.</p>
               <Link href="/blog">Open the journal</Link>
             </article>
-            <article className="ksm-note">
-              <h3>Now</h3>
-              <p>Dated notes from Cardinal, Dawn, and Artometrics.</p>
-              <Link href="/now">Open the dated notes</Link>
-            </article>
+            {isHiddenPath("/now") ? null : (
+              <article className="ksm-note">
+                <h3>Now</h3>
+                <p>Dated notes from Cardinal, Dawn, and Artometrics.</p>
+                <Link href="/now">Open the dated notes</Link>
+              </article>
+            )}
           </div>
         </section>
 

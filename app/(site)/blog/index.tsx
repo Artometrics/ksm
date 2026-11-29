@@ -66,6 +66,7 @@ export default function BlogIndex() {
           </section>
         ) : null}
 
+        {drafts.length > 0 ? (
         <section aria-labelledby="drafts">
           <h2 id="drafts" className="ksm-section">
             Drafts
@@ -100,6 +101,7 @@ export default function BlogIndex() {
             })}
           </div>
         </section>
+        ) : null}
       </div>
     </>
   );

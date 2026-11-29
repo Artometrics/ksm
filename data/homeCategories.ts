@@ -1,4 +1,6 @@
 /** Home dashboard browse categories. */
+import { visibleHref } from "@/lib/visibility";
+
 
 export type HomeCategory = {
   id: string;
@@ -10,7 +12,7 @@ export type HomeCategory = {
   tone: "games" | "books" | "magazine" | "apps" | "art" | "archive";
 };
 
-export const HOME_CATEGORIES: HomeCategory[] = [
+const HOME_CATEGORIES_ALL: HomeCategory[] = [
   {
     id: "games",
     label: "Games",
@@ -58,3 +60,5 @@ export const HOME_CATEGORIES: HomeCategory[] = [
     tone: "archive",
   },
 ];
+
+export const HOME_CATEGORIES: HomeCategory[] = visibleHref(HOME_CATEGORIES_ALL);
