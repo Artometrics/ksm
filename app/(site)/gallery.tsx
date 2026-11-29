@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Head from "expo-router/head";
 import { galleryItems, type GalleryItem } from "@/data/gallery";
 
@@ -143,7 +144,8 @@ export default function GalleryScreen() {
           ))}
         </div>
       </div>
-      {open && openIndex >= 0 ? (
+      {open && openIndex >= 0 && typeof document !== "undefined"
+        ? createPortal(
         <>
           <button
             type="button"
@@ -196,8 +198,10 @@ export default function GalleryScreen() {
               </div>
             </div>
           </div>
-        </>
-      ) : null}
+        </>,
+          document.body,
+        )
+        : null}
     </>
   );
 }

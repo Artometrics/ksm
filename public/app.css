@@ -2276,6 +2276,12 @@ button.ksm-gallery-open {
 .ksm-lightbox-back {
   position: fixed;
   inset: 0;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100dvh;
   z-index: 90;
   border: 0;
   background: rgba(17, 17, 17, 0.72);
