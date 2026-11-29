@@ -2260,7 +2260,7 @@ html[data-theme="dark"] .ksm-mood .ksm-filter-chip:focus-within {
   margin-top: 1.5rem;
 }
 
-/* Gallery lightbox — same black-and-white chrome as the rest of the site */
+/* Gallery lightbox — option C pager (prev/next + counter + close) */
 button.ksm-gallery-open {
   display: block;
   width: 100%;
@@ -2276,37 +2276,120 @@ button.ksm-gallery-open {
 .ksm-lightbox-back {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: 90;
   border: 0;
   background: rgba(17, 17, 17, 0.72);
   cursor: pointer;
 }
 .ksm-lightbox {
   position: fixed;
-  z-index: 81;
+  z-index: 91;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: min(960px, calc(100vw - 2rem));
-  max-height: calc(100vh - 2rem);
-  overflow: auto;
-  padding: 1rem 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  width: min(1100px, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: hidden;
+  padding: 0;
   background: #ffffff;
   border: 1px solid #111111;
   box-shadow: 4px 4px 0 #111111;
   box-sizing: border-box;
 }
-.ksm-lightbox img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: calc(100vh - 8rem);
-  object-fit: contain;
-  background: #111;
+.ksm-lightbox-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111111;
 }
-.ksm-lightbox .ksm-card-title {
+.ksm-lightbox-frame img {
   display: block;
-  margin: 0.75rem 0 0.5rem;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(70vh, calc(100dvh - 2rem - 64px));
+  object-fit: contain;
+  background: #111111;
+}
+.ksm-lightbox-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid #111111;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+.ksm-lightbox-caption {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #111111;
+}
+.ksm-lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.ksm-lightbox-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 8px 12px;
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #111111;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ksm-lightbox-btn--close {
+  background: #111111;
+  color: #ffffff;
+}
+
+@media (max-width: 639px) {
+  .ksm-lightbox {
+    width: calc(100vw - 1rem);
+    max-width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1rem);
+  }
+  .ksm-lightbox-frame img {
+    max-height: min(70vh, calc(100dvh - 1rem - 108px));
+  }
+  .ksm-lightbox-bar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px 8px;
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .ksm-lightbox-caption {
+    grid-column: 1 / -1;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .ksm-lightbox-actions {
+    grid-column: 2 / -1;
+    justify-self: end;
+  }
 }
 
 /* Editorial home: mobile first screen is carousel + dials; desktop keeps the launcher. */
