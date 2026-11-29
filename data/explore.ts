@@ -30,8 +30,7 @@ export const EXPLORE_LINKS: ExploreLink[] = [
     id: "linkedin",
     title: "LinkedIn",
     line: "Work history",
-    // Kyle's LinkedIn profile URL is not on file yet. Add it here.
-    href: null,
+    href: "https://www.linkedin.com/in/kylesmcauliffe",
     art: "/images/banners/projects/intern-to-impact.jpg",
     external: true,
   },

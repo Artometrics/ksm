@@ -14,6 +14,7 @@ const LINKS = [
   ["Artometrics on GitHub", "https://github.com/Artometrics"],
   ["Kyle McAuliffe on GitHub", "https://github.com/kylesmcauliffe"],
   ["Artometrics on YouTube", "https://www.youtube.com/@artometrics"],
+  ["Kyle McAuliffe on LinkedIn", "https://www.linkedin.com/in/kylesmcauliffe"],
 ] as const;
 
 const GROUPS: { label: string; ids: string[] }[] = [
@@ -156,7 +157,7 @@ export default function AboutScreen() {
           <ul className="ksm-about-reach">
             {LINKS.map(([label, href]) => (
               <li key={href}>
-                <a href={href}>{label}</a>
+                <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
               </li>
             ))}
           </ul>
