@@ -421,6 +421,24 @@
     "bodyFormat": "html"
   },
   {
+    "id": "the-economics-of-finally-making-a-video",
+    "title": "The Economics of Finally Making a Video",
+    "slug": "the-economics-of-finally-making-a-video",
+    "pubDate": "2026-11-29T00:00:00.000Z",
+    "description": "Why the unfinished project is always the expensive one",
+    "heroImage": "",
+    "tags": [
+      "Cardinal"
+    ],
+    "author": "kyle-mcauliffe",
+    "draft": false,
+    "isRecent": false,
+    "isPopular": false,
+    "isLocked": false,
+    "body": "<p>I did the math on my dream project, and the answer was two and a half years.</p>\n<p>The project is Cardinal, a documentary series about one piece of land and one fortune, told in strict chronological order. In my head it&#39;s eight hours of animation. In my head it&#39;s <em>O.J.: Made in America</em> with drawn characters walking through photo-real California. In my head it&#39;s done.</p>\n<p>On paper, here&#39;s what it costs. The tools I use to make video run on a weekly allowance, and animation burns about half a unit per minute of finished footage. Eight hours is 480 minutes, so that&#39;s 240 units. At my allowance, that&#39;s 120 weeks. Two and a half years of every unit I get, spent on one thing, before a single person watches episode one.</p>\n<p>That number made me stop and do the other math, the math nobody does.</p>\n<h2>The cost of waiting</h2>\n<p>When you hold a project until it&#39;s perfect, the bill doesn&#39;t arrive as an invoice. It shows up in other ways.</p>\n<p>The first cost is time that doesn&#39;t compound. A finished video starts working the day it goes up. It gets watched, shared and argued with, and it teaches you what works. An unfinished one sits in a folder and does nothing. It doesn&#39;t even teach you, because you don&#39;t learn what an audience thinks from a draft only you have seen.</p>\n<p>The second cost is drift. The longer a project sits, the more it changes in your head. You read another book. You find another reference. The scope grows, and the 240-unit project quietly becomes a 400-unit project. The work never got harder. You just kept adding to it.</p>\n<p>The third cost is the one I didn&#39;t see coming: storage. Every unfinished thing lives somewhere. A hard drive I pay for monthly. Folders of renders, scripts, research notes and half-cut trailers. I&#39;m paying rent on ideas I haven&#39;t let out of the house.</p>\n<p>Add those up and the expensive project isn&#39;t the one you ship. It&#39;s the one you don&#39;t.</p>\n<h2>The cost of shipping</h2>\n<p>Shipping early has real costs too. A one-minute demo means people see the seams. A trailer means committing to a tone before you&#39;re sure.</p>\n<p>But look at what you actually get. This past weekend I made a Cardinal trailer, a one-minute recap and a one-minute animated sample. That&#39;s three finished things, any of which can go in front of someone today. Each one answered a question the eight-hour plan never could: does this style hold up? Is the pacing right? Does anyone care?</p>\n<p>That&#39;s the engineering argument. You don&#39;t build the whole bridge and then test it. You test a beam. A short finished video is a load test. It tells you whether the big thing should exist and what it should look like when it does.</p>\n<h2>Short and finished beats long and perfect</h2>\n<p>Here&#39;s the trade, plainly. The perfect long version costs everything up front and pays nothing until the end, <em>if</em> there&#39;s an end. The short finished version costs a fraction, pays immediately, and makes the next piece cheaper, because now you know what works.</p>\n<p>And the long version doesn&#39;t go away. It just gets built in pieces that each stand on their own. Episode one ships. Then two. Each one funds the next with attention, feedback and proof, instead of eating two and a half years of allowance in silence.</p>\n<p>The mistake I kept making was treating &quot;finished&quot; as the finish line. It&#39;s the starting line. Nothing counts until it&#39;s out.</p>\n<h2>What I&#39;m doing about it</h2>\n<p>So here&#39;s the rule now. Make the smallest version that&#39;s actually done. A one-minute cut before a ten-minute cut. A ten-minute cut before an episode. An episode before a season. Narration over still frames before full animation, if that&#39;s what gets it out the door.</p>\n<p>Two and a half years is the price of waiting for perfect. A minute of finished video is the price of starting. I know which one I can afford.</p>\n",
+    "bodyFormat": "html"
+  },
+  {
     "id": "weekend-work-cardinal",
     "title": "Cardinal: trailer v0.1, 1-minute recap, Promontory, and plot grid",
     "slug": "weekend-work-cardinal",

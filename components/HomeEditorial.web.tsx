@@ -24,8 +24,12 @@ function postThumb(post: BlogPost): string | undefined {
 
 export function HomeEditorial() {
   const posts = getBlogPosts();
-  const slides = posts.slice(0, 5);
-  const related = posts.slice(0, 6);
+  const headlineSlug = "the-economics-of-finally-making-a-video";
+  const headline = posts.filter((post) => post.slug === headlineSlug);
+  const remainder = posts.filter((post) => post.slug !== headlineSlug);
+  const ordered = [...headline, ...remainder];
+  const slides = ordered.slice(0, 5);
+  const related = ordered.slice(0, 6);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 

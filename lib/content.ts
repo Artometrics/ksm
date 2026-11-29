@@ -13,6 +13,7 @@ export type Author = (typeof authorsData)[number];
 export type LegalPage = (typeof legalData)[number];
 
 export function formatAuthorName(slug: string) {
+  if (slug === "kyle-mcauliffe") return "Kyle McAuliffe";
   return slug
     .replace(/-/g, " ")
     .split(" ")
