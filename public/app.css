@@ -724,11 +724,11 @@ html body .ksm-filters label span {
   border-color: #111111 !important;
 }
 
-.ksm-filters:has(#filter-games:checked) ~ .ksm-project-grid .ksm-project-card:not([data-tags~="games"]),
-.ksm-filters:has(#filter-writing:checked) ~ .ksm-project-grid .ksm-project-card:not([data-tags~="writing"]):not([data-tags~="books"]),
-.ksm-filters:has(#filter-research:checked) ~ .ksm-project-grid .ksm-project-card:not([data-tags~="research"]),
-.ksm-filters:has(#filter-tools:checked) ~ .ksm-project-grid .ksm-project-card:not([data-tags~="tools"]):not([data-tags~="apps"]),
-.ksm-filters:has(#filter-art:checked) ~ .ksm-project-grid .ksm-project-card:not([data-tags~="art"]) {
+.ksm-filters:has(#filter-games:checked) ~ * .ksm-project-grid .ksm-project-card:not([data-tags~="games"]),
+.ksm-filters:has(#filter-writing:checked) ~ * .ksm-project-grid .ksm-project-card:not([data-tags~="writing"]):not([data-tags~="books"]),
+.ksm-filters:has(#filter-research:checked) ~ * .ksm-project-grid .ksm-project-card:not([data-tags~="research"]),
+.ksm-filters:has(#filter-tools:checked) ~ * .ksm-project-grid .ksm-project-card:not([data-tags~="tools"]):not([data-tags~="apps"]),
+.ksm-filters:has(#filter-art:checked) ~ * .ksm-project-grid .ksm-project-card:not([data-tags~="art"]) {
   display: none !important;
 }
 
@@ -2238,4 +2238,73 @@ html[data-theme="dark"] .ksm-mood .ksm-filter-chip:focus-within {
     transition: none !important;
     animation: none !important;
   }
+}
+
+
+/* Project card story link + secondary live button */
+.ksm-collectible-story {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+.ksm-collectible-actions {
+  display: flex;
+  gap: 12px;
+  padding: 0 14px 14px;
+}
+.ksm-project-group {
+  margin: 0;
+}
+.ksm-project-group + .ksm-project-group {
+  margin-top: 1.5rem;
+}
+
+/* Gallery lightbox — same black-and-white chrome as the rest of the site */
+button.ksm-gallery-open {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ksm-lightbox-back {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  border: 0;
+  background: rgba(17, 17, 17, 0.72);
+  cursor: pointer;
+}
+.ksm-lightbox {
+  position: fixed;
+  z-index: 81;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(960px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 1rem 1rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+  box-sizing: border-box;
+}
+.ksm-lightbox img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 8rem);
+  object-fit: contain;
+  background: #111;
+}
+.ksm-lightbox .ksm-card-title {
+  display: block;
+  margin: 0.75rem 0 0.5rem;
 }

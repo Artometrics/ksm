@@ -34,8 +34,17 @@ export function formatDate(iso: string | null) {
 
 const hiddenIds = new Set<string>(hiddenBlogIds);
 
-function isHiddenPlaceholder(post: BlogPost) {
+export function isHiddenPlaceholder(post: BlogPost) {
   return hiddenIds.has(post.id) || hiddenIds.has(post.slug);
+}
+
+export function getDraftBlogPosts(): BlogPost[] {
+  return getAllBlogPosts()
+    .filter((post) => post.draft && post.pubDate && !isHiddenPlaceholder(post))
+    .sort(
+      (a, b) =>
+        new Date(b.pubDate!).getTime() - new Date(a.pubDate!).getTime(),
+    );
 }
 
 export function getAllBlogPosts(): BlogPost[] {

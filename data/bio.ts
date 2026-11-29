@@ -36,9 +36,7 @@ export const bio = {
     { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" },
   ] satisfies BioSocial[],
   ctas: [
-    { label: "Read the magazine", href: "/blog" },
-    { label: "Listen to the podcast", href: "/podcast" },
-    { label: "Become a member", href: "/pricing" },
+    { label: "Read the journal", href: "/blog" },
     { label: "Visit the full site", href: "/" },
   ] satisfies BioCta[],
 } as const;

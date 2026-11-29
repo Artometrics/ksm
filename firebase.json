@@ -60,8 +60,124 @@
             "value": "max-age=31536000, immutable"
           }
         ]
+      },
+      {
+        "source": "**/*.@(mp4|webm)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "max-age=31536000, immutable"
+          }
+        ]
       }
     ],
-    "site": "ksm-510519"
+    "site": "ksm-510519",
+    "redirects": [
+      {
+        "source": "/journal",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/journal/**",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/art",
+        "destination": "/gallery",
+        "type": 301
+      },
+      {
+        "source": "/art/**",
+        "destination": "/gallery",
+        "type": 301
+      },
+      {
+        "source": "/podcast",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/podcast/**",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/authors",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/authors/**",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/pricing",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/login",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/signup",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/blog/posts/1",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/blog/posts/2",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/blog/posts/3",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/blog/posts/4",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/blog/posts/5",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/blog/posts/6",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/blog/posts/7",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/blog/posts/8",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/blog/posts/9",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/blog/posts/10",
+        "destination": "/blog",
+        "type": 301
+      }
+    ]
   }
 }
