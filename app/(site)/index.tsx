@@ -19,14 +19,7 @@ export default function HomeScreen() {
       </Head>
       <Wrapper variant="bleed" className="ksm-home-wrap">
         {editorial ? (
-          <>
-            <div className="ksm-home-editorial-only">
-              <HomeEditorial />
-            </div>
-            <div className="ksm-home-launcher-only">
-              <HomeLauncher />
-            </div>
-          </>
+          <HomeEditorial />
         ) : (
           <HomeLauncher />
         )}

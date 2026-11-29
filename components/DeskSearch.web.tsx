@@ -9,8 +9,18 @@ type Row = {
   kind: string;
 };
 
-export function DeskSearch({ placeholder = "Search" }: { placeholder?: string }) {
+export function DeskSearch({
+  placeholder = "Search",
+  inline = false,
+  onQueryChange,
+}: {
+  placeholder?: string;
+  /** Results flow in the page (menu overlay) instead of a dropdown. */
+  inline?: boolean;
+  onQueryChange?: (query: string) => void;
+}) {
   const inputRef = useRef<TextInput>(null);
+  const htmlRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [rows, setRows] = useState<Row[]>([]);
   const [ready, setReady] = useState(false);
@@ -47,7 +57,7 @@ export function DeskSearch({ placeholder = "Search" }: { placeholder?: string })
         (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
       if (!slash && !chord) return;
       event.preventDefault();
-      inputRef.current?.focus();
+      (htmlRef.current ?? inputRef.current)?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -66,12 +76,51 @@ export function DeskSearch({ placeholder = "Search" }: { placeholder?: string })
       .slice(0, 8);
   }, [query, rows]);
 
+  if (inline) {
+    return (
+      <div className="v2-search">
+        <input
+          ref={htmlRef}
+          className="v2-search-input"
+          type="search"
+          value={query}
+          placeholder={placeholder}
+          aria-label="Search projects, articles, and tags"
+          autoCapitalize="none"
+          autoCorrect="off"
+          onChange={(event) => {
+            setQuery(event.target.value);
+            onQueryChange?.(event.target.value);
+          }}
+        />
+        {query.trim().length > 0 ? (
+          <div className="v2-search-results" role="listbox" aria-label="Search results">
+            {!ready ? <p className="v2-search-empty">Loading the index.</p> : null}
+            {ready && matches.length === 0 ? (
+              <p className="v2-search-empty">No matches for “{query.trim()}”.</p>
+            ) : null}
+            {matches.map((row) => (
+              <a key={row.href + row.title} className="v2-search-row v2-press" href={row.href}>
+                <span className="v2-kicker v2-kicker--red">{row.kind}</span>
+                <span className="v2-search-title">{row.title}</span>
+                <span className="v2-search-line">{row.line}</span>
+              </a>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <View style={{ position: "relative", flexGrow: 1, maxWidth: 420 }}>
       <TextInput
         ref={inputRef}
         value={query}
-        onChangeText={setQuery}
+        onChangeText={(next) => {
+          setQuery(next);
+          onQueryChange?.(next);
+        }}
         placeholder={placeholder}
         placeholderTextColor="#7A7166"
         accessibilityLabel="Search projects, papers, and tags"
@@ -97,7 +146,7 @@ export function DeskSearch({ placeholder = "Search" }: { placeholder?: string })
             top: "100%",
             left: 0,
             right: 0,
-            zIndex: 40,
+            zIndex: 60,
             backgroundColor: "var(--card)",
             borderWidth: 1,
             borderColor: "var(--rule)",

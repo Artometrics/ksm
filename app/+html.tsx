@@ -50,9 +50,22 @@ export default function Root({ children }: PropsWithChildren) {
           type="font/otf"
           crossOrigin="anonymous"
         />
+        <link
+          rel="preload"
+          href="/fonts/fraunces/fraunces-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <link rel="stylesheet" href={css("/layout.css")} />
         <link rel="stylesheet" href={css("/pixel.css")} />
         <link rel="stylesheet" href={css("/app.css")} />
+        <link rel="stylesheet" href={css("/v2.css")} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("ksm-theme");if(t==="system"||!t){t=t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}`,
+          }}
+        />
         <link rel="icon" href="/images/brand/sun-cross.svg" type="image/svg+xml" />
         <link rel="icon" href="/favicon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/images/brand/sun-cross.png" />

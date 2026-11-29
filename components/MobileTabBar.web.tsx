@@ -12,13 +12,11 @@ export function MobileTabBar() {
         const active = isTabActive(pathname, item.href);
         const className = [
           "ksm-tab",
-          item.center ? "ksm-tab--center" : "",
+          item.center ? "ksm-tab--home" : "",
           active ? "is-active" : "",
         ]
           .filter(Boolean)
           .join(" ");
-        const light = Boolean(active || item.center);
-        const ink = light ? "#ffffff" : "#111111";
         return (
           <Link key={item.href} href={item.href} asChild>
             <Pressable
@@ -26,8 +24,8 @@ export function MobileTabBar() {
               accessibilityRole="link"
               accessibilityState={{ selected: active }}
             >
-              <NavIcon name={item.icon} size={18} color={ink} />
-              <Text style={{ color: ink }}>{item.short ?? item.label}</Text>
+              <NavIcon name={item.icon} size={18} color="currentColor" />
+              <Text className="ksm-tab-label">{item.short ?? item.label}</Text>
             </Pressable>
           </Link>
         );

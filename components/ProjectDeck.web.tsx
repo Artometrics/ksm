@@ -1,5 +1,6 @@
 import { RasterImage } from "@/components/RasterImage";
 import { COLLECTION } from "@/data/collection";
+import { PROJECT_BANNERS } from "@/data/banners";
 import {
   projects as enriched,
   publicLaunchHref,
@@ -22,10 +23,10 @@ function ProjectCard({ item }: { item: ProjectRecord }) {
       <a className="ksm-collectible-story" href={`/projects/${item.id}`}>
         <span className="ksm-collectible-plate">
           <RasterImage
-            src={ART[item.id]?.art ?? item.cover}
+            src={PROJECT_BANNERS[item.id]?.src ?? ART[item.id]?.art ?? item.cover}
             className="ksm-collectible-art"
           />
-          {ART[item.id]?.shot && ART[item.id].shot !== ART[item.id].art ? (
+          {!PROJECT_BANNERS[item.id] && ART[item.id]?.shot && ART[item.id].shot !== ART[item.id].art ? (
             <RasterImage src={ART[item.id].shot} className="ksm-collectible-shot" />
           ) : null}
         </span>
