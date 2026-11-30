@@ -19,30 +19,18 @@ export function CategoryPage({
   const items = useMemo(() => getCatalog().filter((c) => kinds.includes(c.kind)).sort(byRecent), [kinds]);
   const [kind, setKind] = useState<Kind | "all">("all");
   const rows = items.filter((c) => kind === "all" || c.kind === kind);
-  const collage = items.filter((c) => c.art).slice(0, 4);
   const chips = KIND_FILTERS.filter((f) => f.id === "all" || kinds.includes(f.id as Kind));
   return (
     <div className="v3-page">
-      <header className="v3-dash">
-        <div className="v3-collage" aria-hidden="true">
-          {collage.length >= 4 ? (
-            collage.map((c) => <img key={c.id} src={c.art} alt="" />)
-          ) : (
-            <span className="v3-collage-icon">
-              <V3Icon name={icon} size={40} />
-            </span>
-          )}
-        </div>
-        <div className="v3-dash-copy">
-          <h1 className="v3-h1">
-            <V3Icon name={icon} size={22} /> {title}
-          </h1>
-          <p className="v3-owner">
-            Kyle McAuliffe · {items.length} {items.length === 1 ? "piece" : "pieces"}
-            {line ? ` · ${line}` : ""}
-          </p>
-          <ShareRow compact title={`${title} · Kyle McAuliffe`} path={path} />
-        </div>
+      <header className="v3-dash v3-dash--plain">
+        <h1 className="v3-h1">
+          <V3Icon name={icon} size={22} /> {title}
+        </h1>
+        <p className="v3-owner">
+          Kyle McAuliffe · {items.length} {items.length === 1 ? "piece" : "pieces"}
+          {line ? ` · ${line}` : ""}
+        </p>
+        <ShareRow compact title={`${title} · Kyle McAuliffe`} path={path} />
       </header>
       {chips.length > 2 ? (
         <div className="v3-chips" role="radiogroup" aria-label={`Filter ${title}`}>

@@ -287,3 +287,61 @@ export function ViewToggle({ grid, setGrid }: { grid: boolean; setGrid: (v: bool
     </div>
   );
 }
+
+/** Hero art with the title straight over it (soft bottom gradient only, no box, no kicker). */
+export function CoverHero({ src, title, sub }: { src: string; title: string; sub?: string }) {
+  return (
+    <header className="v3-cover">
+      <img className="v3-cover-img" src={src} alt="" />
+      <span className="v3-cover-scrim" aria-hidden="true" />
+      <div className="v3-cover-copy">
+        <h1 className="v3-cover-title">{title}</h1>
+        {sub ? <p className="v3-cover-sub">{sub}</p> : null}
+      </div>
+    </header>
+  );
+}
+
+/** Files and links as a grid of tiles: kind, label, short host. */
+export function LinkGrid({ links, title = "Files and links" }: { links: { label: string; href: string }[]; title?: string }) {
+  if (!links.length) return null;
+  const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
+  const kind = (u: string) =>
+    /drive\.google|docs\.google/.test(u) ? "Drive" : /github\.com/.test(u) ? "GitHub" : u.startsWith("/") ? "Page" : "Site";
+  return (
+    <section className="v3-files" aria-label={title}>
+      <h2 className="v3-section-h">{title}</h2>
+      <div className="v3-linkgrid">
+        {links.map((l) => {
+          const ext = /^[a-z]+:/i.test(l.href);
+          return (
+            <a key={l.href} className="v3-linktile" href={l.href} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+              <span className="v3-linktile-k">{kind(l.href)}</span>
+              <span className="v3-linktile-t">{l.label}</span>
+              <span className="v3-linktile-v">{ext ? host(l.href) : l.href}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/** Project grid: 3 columns on phones and desktop, works for any count. */
+export function ProjectGrid({ items, label }: { items: RowItem[]; label: string }) {
+  return (
+    <ul className="v3-pgrid" aria-label={label}>
+      {items.map((item) => (
+        <li key={item.id}>
+          <a className="v3-pcard" href={item.href}>
+            <span className="v3-pcard-art" aria-hidden="true">
+              {item.art ? <img src={item.art} alt="" loading="lazy" /> : <V3Icon name={item.icon} size={22} />}
+            </span>
+            <span className="v3-pcard-title">{item.title}</span>
+            <span className="v3-pcard-meta">{item.meta.split(" · ").slice(-1)[0]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}

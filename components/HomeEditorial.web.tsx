@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { getBlogPosts, formatDate } from "@/lib/content";
 import { postBanner, projectBanner } from "@/lib/banners";
 import { ChevronLeft, ChevronRight } from "lucide-react-native";
-import { RowList, SpeedDial, V3Icon, type DialItem } from "@/components/V3";
+import { ProjectGrid, RowList, SpeedDial, V3Icon, type DialItem } from "@/components/V3";
 import { byRecent, getCatalog } from "@/lib/catalog";
 
-const FEATURED_PROJECTS = ["cardinal", "artometrics", "pantheon", "dawn", "gotha", "dwts"];
+const FEATURED_PROJECTS = ["cardinal", "artometrics", "pantheon", "dawn", "gotha", "dwts", "twilda", "books", "hoops"];
 
 /** Speed dial right under the banner: one tap to each section. */
 const FRONT_DIALS: DialItem[] = [
@@ -28,11 +28,13 @@ export function HomeEditorial() {
   ];
   const slides = ordered.slice(0, 5);
   const catalog = getCatalog();
-  const latest = catalog.filter((c) => c.kind !== "project" && c.kind !== "art").sort(byRecent).slice(0, 6);
+  const latest = catalog.filter((c) => c.kind !== "project" && c.kind !== "art").sort(byRecent).slice(0, 4);
   const work = FEATURED_PROJECTS.map((id) => catalog.find((c) => c.id === `project-${id}`)).filter(Boolean) as typeof catalog;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touch = useRef<number | null>(null);
+  const [drag, setDrag] = useState(0);
+  const dragRef = useRef(0);
 
   useEffect(() => {
     if (slides.length < 2 || paused) return;
@@ -60,30 +62,62 @@ export function HomeEditorial() {
           onMouseEnter={() => setPaused(true)}
           onFocus={() => setPaused(true)}
           onTouchStart={(e) => {
-            touch.current = e.changedTouches[0]?.clientX ?? null;
+            touch.current = e.touches[0]?.clientX ?? null;
+            setPaused(true);
           }}
-          onTouchEnd={(e) => {
+          onTouchMove={(e) => {
             const start = touch.current;
-            const end = e.changedTouches[0]?.clientX;
+            const now = e.touches[0]?.clientX;
+            if (start == null || now == null) return;
+            dragRef.current = now - start;
+            setDrag(now - start);
+          }}
+          onTouchCancel={() => {
+            dragRef.current = 0;
             touch.current = null;
-            if (start == null || end == null || Math.abs(end - start) < 48) return;
-            go(index + (end < start ? 1 : -1));
+            setDrag(0);
+          }}
+          onTouchEnd={() => {
+            const dx = dragRef.current;
+            dragRef.current = 0;
+            touch.current = null;
+            setDrag(0);
+            if (Math.abs(dx) < 48) return;
+            go(index + (dx < 0 ? 1 : -1));
           }}
         >
-          <a key={slide.slug} className="v3-hero" href={`/blog/posts/${slide.slug}`}>
-            <img className="v3-hero-img" src={postBanner(slide).src} alt="" />
-            <span className="v3-hero-scrim" />
-            <span className="v3-hero-kicker">
-              <V3Icon name="article" size={12} />
-              {slide.tags?.[0] ?? "Journal"}
-              {slide.pubDate ? ` · ${formatDate(slide.pubDate)}` : ""}
-            </span>
-            <h1 className="v3-hero-title">{slide.title}</h1>
-          </a>
+          <div className="v3-hero-viewport">
+            <div
+              className={drag ? "v3-hero-track is-dragging" : "v3-hero-track"}
+              style={{ transform: `translate3d(calc(${-index * 100}% + ${drag}px), 0, 0)` }}
+            >
+              {slides.map((item, i) => (
+                <a
+                  key={item.slug}
+                  className="v3-hero"
+                  href={`/blog/posts/${item.slug}`}
+                  aria-hidden={i !== index}
+                  tabIndex={i === index ? 0 : -1}
+                  onClick={(e) => {
+                    if (Math.abs(drag) > 8) e.preventDefault();
+                  }}
+                >
+                  <img className="v3-hero-img" src={postBanner(item).src} alt="" draggable={false} />
+                  <span className="v3-hero-scrim" />
+                  <span className="v3-hero-kicker">
+                    <V3Icon name="article" size={12} />
+                    {item.tags?.[0] ?? "Journal"}
+                    {item.pubDate ? ` · ${formatDate(item.pubDate)}` : ""}
+                  </span>
+                  <h2 className="v3-hero-title">{item.title}</h2>
+                </a>
+              ))}
+            </div>
+          </div>
           {slides.length > 1 ? (
             <div className="v3-hero-controls">
               <button type="button" className="v3-mini-arrow" aria-label="Previous article" onClick={() => go(index - 1)}>
-                <ChevronLeft size={14} color="currentColor" strokeWidth={2} />
+                <ChevronLeft size={18} color="currentColor" strokeWidth={2} />
               </button>
               {slides.map((item, i) => (
                 <button
@@ -96,7 +130,7 @@ export function HomeEditorial() {
                 />
               ))}
               <button type="button" className="v3-mini-arrow" aria-label="Next article" onClick={() => go(index + 1)}>
-                <ChevronRight size={14} color="currentColor" strokeWidth={2} />
+                <ChevronRight size={18} color="currentColor" strokeWidth={2} />
               </button>
             </div>
           ) : null}
@@ -122,7 +156,7 @@ export function HomeEditorial() {
           </h2>
           <a className="v3-chip" href="/projects">All projects</a>
         </header>
-        <RowList items={work} label="Projects" />
+        <ProjectGrid items={work} label="Projects" />
       </section>
     </div>
   );

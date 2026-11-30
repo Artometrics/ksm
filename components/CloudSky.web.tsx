@@ -11,7 +11,8 @@ declare global {
 /**
  * Slow WebGL cloud field behind every page. A static poster shows first and stays
  * for reduced motion, data saver, low-memory devices, or no WebGL. The canvas renders
- * at half CSS resolution (pixel ratio capped), ~24fps, and pauses when the tab is hidden.
+ * near device resolution (pixel ratio capped at 2 on phones, 1.5 on desktop), ~24fps,
+ * and pauses when the tab is hidden.
  */
 export function CloudSky() {
   const { mode } = useTheme();
@@ -33,7 +34,7 @@ export function CloudSky() {
         const small = window.innerWidth < 700;
         sky.current = window.KSMSky.mount(c, {
           dark: document.documentElement.dataset.theme === "dark",
-          scale: Math.min(window.devicePixelRatio || 1, 1) * (small ? 0.45 : 0.5),
+          scale: small ? Math.min(window.devicePixelRatio || 1, 2) * 0.7 : Math.min(window.devicePixelRatio || 1, 1.5) * 0.85,
           loopSeconds: 240,
         });
         if (sky.current) c.dataset.live = "1";
@@ -44,7 +45,7 @@ export function CloudSky() {
     if (window.KSMSky) start();
     else {
       const s = document.createElement("script");
-      s.src = "/sky/clouds.js?v=3";
+      s.src = "/sky/clouds.js?v=4";
       s.async = true;
       s.onload = start;
       document.head.appendChild(s);

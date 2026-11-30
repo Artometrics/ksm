@@ -13,9 +13,9 @@ import {
 } from "@/lib/content";
 import { paramString } from "@/lib/params";
 import { ArrowDown, ChevronRight } from "lucide-react-native";
-import { RowList, ShareRow, V3Icon } from "@/components/V3";
+import { CoverHero, RowList, ShareRow, V3Icon } from "@/components/V3";
 import { getCatalog } from "@/lib/catalog";
-import { withAnchors } from "@/lib/anchors";
+import { prepareBody } from "@/lib/anchors";
 import { creditLine, postBanner, readingMinutes } from "@/lib/banners";
 
 export async function generateStaticParams() {
@@ -54,7 +54,7 @@ export default function BlogPostScreen() {
   const banner = postBanner(post);
   const og = post.heroImage || (banner.src.endsWith(".jpg") ? banner.src : `/images/og/${post.slug}.svg`);
   const minutes = readingMinutes(post.body);
-  const body = withAnchors(post.body);
+  const body = prepareBody(post.body);
   const hasVideo = post.body.includes("<video");
   const credit = creditLine(banner.credit);
   const others = getBlogPosts().filter((p) => p.slug !== post.slug);
@@ -82,30 +82,26 @@ export default function BlogPostScreen() {
         type="article"
       />
       <div className="ksm-page-sheet ksm-journal v2-article v3-article">
-        <header className="v3-piece">
-          <img className="v3-piece-art" src={banner.src} alt="" />
-          <div className="v3-piece-copy">
-            <a href="/blog" className="v3-parent">
-              <V3Icon name="journal" size={14} />
-              {tag ?? "Journal"}
-              <ChevronRight size={14} color="currentColor" strokeWidth={1.8} />
+        <CoverHero src={banner.src} title={post.title} sub={post.description} />
+        <div className="v3-piece-meta">
+          <a href="/blog" className="v3-parent">
+            <V3Icon name="journal" size={14} />
+            {tag ?? "Journal"}
+            <ChevronRight size={14} color="currentColor" strokeWidth={1.8} />
+          </a>
+          <p className="v3-byline">
+            {author === "Staff" ? "Kyle McAuliffe" : author}
+            {post.pubDate ? <time dateTime={post.pubDate}> · {formatDate(post.pubDate)}</time> : null}
+            <span> · {minutes} min read</span>
+          </p>
+          {post.draft ? <p className="ksm-lede">Draft. Not published.</p> : null}
+          {hasVideo ? (
+            <a className="v3-pill v3-pill--solid" href="#first-video">
+              <ArrowDown size={16} color="currentColor" strokeWidth={1.8} /> Jump to the video
             </a>
-            <h1 className="v3-piece-title">{post.title}</h1>
-            {post.description ? <p className="v3-piece-sub">{post.description}</p> : null}
-            <p className="v3-byline">
-              {author === "Staff" ? "Kyle McAuliffe" : author}
-              {post.pubDate ? <time dateTime={post.pubDate}> · {formatDate(post.pubDate)}</time> : null}
-              <span> · {minutes} min read</span>
-            </p>
-            {post.draft ? <p className="ksm-lede">Draft. Not published.</p> : null}
-            {hasVideo ? (
-              <a className="v3-pill v3-pill--solid v3-pill--wide" href="#first-video">
-                <ArrowDown size={16} color="currentColor" strokeWidth={1.8} /> Jump to the video
-              </a>
-            ) : null}
-            <ShareRow title={post.title} path={`/blog/posts/${post.slug}`} />
-          </div>
-        </header>
+          ) : null}
+          <ShareRow title={post.title} path={`/blog/posts/${post.slug}`} />
+        </div>
         <ArticleBody html={body} />
         {credit ? (
           <p className="v2-credit">

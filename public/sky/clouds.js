@@ -19,10 +19,10 @@
     " return d-.08*(q.y-1.);}",
 "void main(){",
     " vec2 uv=gl_FragCoord.xy/uRes; float asp=uRes.x/uRes.y;",
-    " vec2 q=vec2((uv.x-.5)*max(asp,.75),uv.y)*1.9;",
+    " vec2 q=vec2((uv.x-.5)*max(asp,.75),uv.y)*3.3;",
     " float a=6.2831853*uPhase;",
     " float r=field(q,a);",
-    " float ru=field(q+vec2(-.025,.06),a);",
+    " float ru=field(q+vec2(-.02,.045),a);",
     " float d=smoothstep(.50,.76,r);",
     " float lit=clamp(.5+(r-ru)*7.0,0.,1.);",
     " float th=smoothstep(.6,1.05,r);",
@@ -39,7 +39,7 @@
     " cl=mix(cl,peach,smoothstep(.55,1.,lit));",
     " cl=mix(cl,peach,rim*.35);",
 " vec3 col=mix(sky,cl,d);",
-    " col+=.035*(h(vec3(gl_FragCoord.xy,uPhase*50.))-.5);",
+    " col+=.006*(h(vec3(gl_FragCoord.xy,uPhase*50.))-.5);",
     " gl_FragColor=vec4(col,1.);}"
   ].join("\n");
   var VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";

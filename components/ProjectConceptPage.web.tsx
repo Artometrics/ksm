@@ -1,12 +1,9 @@
-import { Text, View } from "react-native";
-import { Link } from "expo-router";
 import type { ProjectPage } from "@/data/project-pages";
 import { getProjectEssay, type ProjectEssay } from "@/data/projectEssays";
 import { ImageCarousel } from "@/components/ImageCarousel";
 import { isPublicLaunchUrl } from "@/lib/projects";
-import { V2Banner } from "@/components/V2Banner";
 import { creditLine, projectBanner } from "@/lib/banners";
-import { BackChip, ShareRow, SpeedDial, type DialItem } from "@/components/V3";
+import { CoverHero, LinkGrid, ShareRow, SpeedDial, type DialItem } from "@/components/V3";
 
 /** Cardinal's own speed dial: each update opens its spot on the weekend page. */
 const UPDATE_DIALS: Record<string, DialItem[]> = {
@@ -33,41 +30,14 @@ function Links({
     cta && isPublicLaunchUrl(cta.href) ? cta : null,
     ...(links ?? []),
   ].filter(Boolean) as { label: string; href: string }[];
-  if (!all.length) return null;
-  return (
-    <div className="ksm-files">
-      <h2 className="ksm-section">Files and links</h2>
-      <ul>
-        {all.map((link) => (
-          <li key={link.href}>
-            <a
-              href={link.href}
-              {...(/^[a-z]+:/i.test(link.href)
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+  return <LinkGrid links={all} />;
 }
 
 function EssayView({ essay }: { essay: ProjectEssay }) {
   return (
     <article className="ksm-essay">
-      <V2Banner
-        src={projectBanner(essay.slug).src}
-        kicker="Project"
-        title={essay.title}
-        subtitle={essay.tagline}
-        size="hero"
-        as="h1"
-      />
+      <CoverHero src={projectBanner(essay.slug).src} title={essay.title} sub={essay.tagline} />
       <div className="v3-essay-tools">
-        <BackChip href="/projects" label="Projects" />
         <ShareRow title={essay.title} path={`/projects/${essay.slug}`} />
       </div>
       {UPDATE_DIALS[essay.slug] ? (
@@ -93,7 +63,7 @@ function EssayView({ essay }: { essay: ProjectEssay }) {
 
       {essay.sections.map((section) => (
         <section key={section.title} className="ksm-essay-section">
-          <h2 className="ksm-section">{section.title}</h2>
+          <h2 className="v3-section-h">{section.title}</h2>
           {section.gallery?.length ? <ImageCarousel slides={section.gallery} /> : null}
           {section.paragraphs.map((paragraph, i) => (
             <p key={`${section.title}-${i}`} className="ksm-essay-p">
@@ -119,7 +89,7 @@ function EssayView({ essay }: { essay: ProjectEssay }) {
 
       {essay.sources.length ? (
         <section className="ksm-essay-section">
-          <h2 className="ksm-section">Sources</h2>
+          <h2 className="v3-section-h">Sources</h2>
           <ul className="ksm-essay-sources">
             {essay.sources.map((source) => (
               <li key={source.label}>
@@ -137,11 +107,6 @@ function EssayView({ essay }: { essay: ProjectEssay }) {
         </section>
       ) : null}
 
-      <p className="ksm-essay-back">
-        <Link href="/projects">
-          <Text className="ksm-nav">← All projects</Text>
-        </Link>
-      </p>
       {creditLine(projectBanner(essay.slug).credit) ? (
         <p className="v2-credit">{creditLine(projectBanner(essay.slug).credit)}</p>
       ) : null}
@@ -161,24 +126,19 @@ export function ProjectConceptPage({
   if (!page) return null;
 
   return (
-    <View className="ksm-copy gap-4 py-8" style={{ maxWidth: 720, alignSelf: "center", width: "100%", paddingHorizontal: 20 }}>
-      {page.heroImage ? (
-        <img className="ksm-banner" src={page.heroImage} alt={`Picture from ${page.title}`} />
-      ) : null}
-      <Text className="ksm-kicker">Project</Text>
-      <Text accessibilityRole="header" className="ksm-headline ksm-article-title">
-        {page.title}
-      </Text>
-      <Text className="ksm-lede">{page.tagline}</Text>
-      {page.overview.map((paragraph) => (
-        <Text key={paragraph.slice(0, 40)} className="ksm-essay-p">
-          {paragraph}
-        </Text>
-      ))}
+    <article className="ksm-essay">
+      <CoverHero src={page.heroImage || projectBanner(page.slug).src} title={page.title} sub={page.tagline} />
+      <div className="v3-essay-tools">
+        <ShareRow title={page.title} path={`/projects/${page.slug}`} />
+      </div>
+      <section className="ksm-essay-section">
+        {page.overview.map((paragraph) => (
+          <p key={paragraph.slice(0, 40)} className="ksm-essay-p">
+            {paragraph}
+          </p>
+        ))}
+      </section>
       <Links cta={page.primaryCta} links={page.secondaryLinks} />
-      <Link href="/projects">
-        <Text className="ksm-nav">← All projects</Text>
-      </Link>
-    </View>
+    </article>
   );
 }
