@@ -1,17 +1,10 @@
 #!/usr/bin/env bash
-# Copy gitignored weekend web encodes into public/ (and dist/ if present)
-# before a ksm-510519 hosting deploy. Masters are not copied.
+# Weekend work web encodes used to be copied into public/ and dist/ before a
+# ksm-510519 hosting deploy. They now live in the public GitHub release
+# media-2026-11-30 and are linked from the journal posts, so this script no
+# longer copies MP4s into the hosting tree (that was blowing the Spark
+# daily bandwidth cap).
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SRC="${WEEKEND_MEDIA_SRC:-/workspace/weekend-work-publish/media}"
-DEST="$ROOT/public/media/weekend-2026-11-29"
-mkdir -p "$DEST"
-if [ ! -d "$SRC" ]; then
-  echo "Missing media source: $SRC" >&2
-  exit 1
-fi
-cp -v "$SRC"/*.mp4 "$DEST/"
-if [ -d "$ROOT/dist" ]; then
-  mkdir -p "$ROOT/dist/media/weekend-2026-11-29"
-  cp -v "$SRC"/*.mp4 "$ROOT/dist/media/weekend-2026-11-29/"
-fi
+echo "copy-weekend-media.sh: not copying MP4s."
+echo "Videos are on https://github.com/Artometrics/ksm/releases/tag/media-2026-11-30"
+exit 0

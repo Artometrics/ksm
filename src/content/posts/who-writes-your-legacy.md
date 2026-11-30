@@ -9,7 +9,7 @@ author: "kyle-mcauliffe"
 image:
   url: "/media/who-writes-your-legacy/tower-of-london.jpg"
   alt: "The Tower of London, from the Thames"
-audioSrc: /media/who-writes-your-legacy/who-writes-your-legacy.mp3
+audioSrc: https://github.com/Artometrics/ksm/releases/download/media-2026-11-30/who-writes-your-legacy.mp3
 audioDuration: 723.983673
 photoCarousel:
   - src: /media/who-writes-your-legacy/tower-of-london.jpg
