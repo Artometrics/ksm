@@ -12,8 +12,10 @@ import {
   isHiddenPlaceholder,
 } from "@/lib/content";
 import { paramString } from "@/lib/params";
-import { V2Banner } from "@/components/V2Banner";
-import { ShareBar } from "@/components/ShareBar";
+import { ArrowDown, ChevronRight } from "lucide-react-native";
+import { RowList, ShareRow, V3Icon } from "@/components/V3";
+import { getCatalog } from "@/lib/catalog";
+import { withAnchors } from "@/lib/anchors";
 import { creditLine, postBanner, readingMinutes } from "@/lib/banners";
 
 export async function generateStaticParams() {
@@ -52,12 +54,14 @@ export default function BlogPostScreen() {
   const banner = postBanner(post);
   const og = post.heroImage || (banner.src.endsWith(".jpg") ? banner.src : `/images/og/${post.slug}.svg`);
   const minutes = readingMinutes(post.body);
+  const body = withAnchors(post.body);
+  const hasVideo = post.body.includes("<video");
   const credit = creditLine(banner.credit);
   const others = getBlogPosts().filter((p) => p.slug !== post.slug);
   const related = [
     ...others.filter((p) => tag && p.tags?.includes(tag)),
     ...others.filter((p) => !(tag && p.tags?.includes(tag))),
-  ].slice(0, 3);
+  ].slice(0, 4);
 
   return (
     <>
@@ -77,29 +81,32 @@ export default function BlogPostScreen() {
         image={og}
         type="article"
       />
-      <div className="ksm-page-sheet ksm-journal v2-article">
-        <V2Banner
-          src={banner.src}
-          kicker={tag ?? "Journal"}
-          title={post.title}
-          subtitle={post.description}
-          size="hero"
-          as="h1"
-        />
-        <header className="v2-article-head">
-          <p className="v2-byline">
-            <span>
-              By <strong>{author === "Staff" ? "Kyle McAuliffe" : author}</strong>
-            </span>
-            {post.pubDate ? <time dateTime={post.pubDate}>{formatDate(post.pubDate)}</time> : null}
-            <span>{minutes} min read</span>
-            <Link href="/blog">Journal</Link>
-            {post.isLocked ? <span>Members</span> : null}
-          </p>
-          {post.draft ? <p className="ksm-lede">Draft. Not published.</p> : null}
-          <ShareBar title={post.title} path={`/blog/posts/${post.slug}`} />
+      <div className="ksm-page-sheet ksm-journal v2-article v3-article">
+        <header className="v3-piece">
+          <img className="v3-piece-art" src={banner.src} alt="" />
+          <div className="v3-piece-copy">
+            <a href="/blog" className="v3-parent">
+              <V3Icon name="journal" size={14} />
+              {tag ?? "Journal"}
+              <ChevronRight size={14} color="currentColor" strokeWidth={1.8} />
+            </a>
+            <h1 className="v3-piece-title">{post.title}</h1>
+            {post.description ? <p className="v3-piece-sub">{post.description}</p> : null}
+            <p className="v3-byline">
+              {author === "Staff" ? "Kyle McAuliffe" : author}
+              {post.pubDate ? <time dateTime={post.pubDate}> · {formatDate(post.pubDate)}</time> : null}
+              <span> · {minutes} min read</span>
+            </p>
+            {post.draft ? <p className="ksm-lede">Draft. Not published.</p> : null}
+            {hasVideo ? (
+              <a className="v3-pill v3-pill--solid v3-pill--wide" href="#first-video">
+                <ArrowDown size={16} color="currentColor" strokeWidth={1.8} /> Jump to the video
+              </a>
+            ) : null}
+            <ShareRow title={post.title} path={`/blog/posts/${post.slug}`} />
+          </div>
         </header>
-        <ArticleBody html={post.body} />
+        <ArticleBody html={body} />
         {credit ? (
           <p className="v2-credit">
             {credit}{" "}
@@ -110,28 +117,21 @@ export default function BlogPostScreen() {
             ) : null}
           </p>
         ) : null}
-        <ShareBar title={post.title} path={`/blog/posts/${post.slug}`} />
+        <ShareRow title={post.title} path={`/blog/posts/${post.slug}`} />
         {related.length ? (
-          <section className="v2-related" aria-labelledby="related-head">
-            <h2 id="related-head" className="v2-section-title">
-              Related <em>articles</em>
-            </h2>
-            <ul className="v2-article-grid v2-article-grid--3">
-              {related.map((item) => (
-                <li key={item.slug}>
-                  <a className="v2-article-card v2-press" href={`/blog/posts/${item.slug}`}>
-                    <img className="v2-article-art" src={postBanner(item).src} alt="" loading="lazy" />
-                    <span className="v2-article-copy">
-                      <span className="v2-kicker v2-kicker--red">{item.tags?.[0] ?? "Journal"}</span>
-                      <span className="v2-article-title">{item.title}</span>
-                      <span className="v2-article-meta">
-                        {item.pubDate ? formatDate(item.pubDate) : ""} · {readingMinutes(item.body)} min read
-                      </span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <section className="v3-strip" aria-labelledby="related-head">
+            <header className="v3-strip-head">
+              <h2 id="related-head" className="v3-h2">
+                <V3Icon name="article" size={16} /> Related
+              </h2>
+              <a href="/blog" className="v3-chip">Journal</a>
+            </header>
+            <RowList
+              items={related
+                .map((item) => getCatalog().find((c) => c.id === `post-${item.slug}`))
+                .filter((c): c is NonNullable<typeof c> => Boolean(c))}
+              label="Related"
+            />
           </section>
         ) : null}
         <nav className="ksm-adjacent" aria-label="Adjacent notes">

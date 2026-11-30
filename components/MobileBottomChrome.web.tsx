@@ -1,5 +1,4 @@
 import { Platform, View, type ViewStyle } from "react-native";
-import { NowPlayingBar } from "@/components/NowPlayingBar";
 import { MobileTabBar } from "@/components/MobileTabBar";
 
 const fixedChrome: ViewStyle =
@@ -14,7 +13,7 @@ const fixedChrome: ViewStyle =
       }
     : {};
 
-/** Fixed mini-player + tab bar outside the main flex column (mobile web). */
+/** Fixed glass tab bar (no mini-player) outside the main flex column (mobile web). */
 export function MobileBottomChrome() {
   return (
     <View
@@ -22,7 +21,6 @@ export function MobileBottomChrome() {
       pointerEvents="box-none"
       style={fixedChrome}
     >
-      <NowPlayingBar />
       <MobileTabBar />
     </View>
   );

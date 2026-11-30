@@ -6,6 +6,21 @@ import { ImageCarousel } from "@/components/ImageCarousel";
 import { isPublicLaunchUrl } from "@/lib/projects";
 import { V2Banner } from "@/components/V2Banner";
 import { creditLine, projectBanner } from "@/lib/banners";
+import { BackChip, ShareRow, SpeedDial, type DialItem } from "@/components/V3";
+
+/** Cardinal's own speed dial: each update opens its spot on the weekend page. */
+const UPDATE_DIALS: Record<string, DialItem[]> = {
+  cardinal: [
+    { id: "trailer", title: "Trailer v0.1", href: "/blog/posts/weekend-work-cardinal#trailer-v0-1", icon: "trailer", art: "/media/weekend-2026-11-29/cardinal-trailer-v0.1.jpg" },
+    { id: "recap", title: "1-min recap", href: "/blog/posts/weekend-work-cardinal#one-minute-recap-v2", icon: "recap", art: "/media/weekend-2026-11-29/cardinal-recap-v2.jpg" },
+    { id: "promontory", title: "Promontory", href: "/blog/posts/weekend-work-cardinal#promontory", icon: "scene", art: "/media/weekend-2026-11-29/cardinal-promontory.jpg" },
+    { id: "plot-grid", title: "Plot grid v3", href: "/blog/posts/weekend-work-cardinal#plot-grid-v3", icon: "grid", art: "/media/weekend-2026-11-29/cardinal/plot-grid-v3-page1.png" },
+    { id: "weekend", title: "Weekend update", href: "/blog/posts/weekend-work-cardinal", icon: "update" },
+    { id: "economics", title: "Making a video", href: "/blog/posts/the-economics-of-finally-making-a-video", icon: "article" },
+    { id: "reading-room", title: "Reading room", href: "https://cardinal-510519.web.app", icon: "book", external: true },
+    { id: "quest", title: "Cardinal Quest", href: "/projects/cardinal-quest", icon: "map" },
+  ],
+};
 
 function Links({
   cta,
@@ -51,6 +66,16 @@ function EssayView({ essay }: { essay: ProjectEssay }) {
         size="hero"
         as="h1"
       />
+      <div className="v3-essay-tools">
+        <BackChip href="/projects" label="Projects" />
+        <ShareRow title={essay.title} path={`/projects/${essay.slug}`} />
+      </div>
+      {UPDATE_DIALS[essay.slug] ? (
+        <section className="v3-strip" aria-label={`${essay.title} updates`}>
+          <h2 className="v3-h2">Updates</h2>
+          <SpeedDial items={UPDATE_DIALS[essay.slug]} label={`${essay.title} updates`} />
+        </section>
+      ) : null}
       <header className="ksm-essay-head v2-essay-head">
         {essay.primaryCta && isPublicLaunchUrl(essay.primaryCta.href) ? (
           <a
