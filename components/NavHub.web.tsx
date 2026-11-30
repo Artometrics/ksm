@@ -1,3 +1,4 @@
+import { AppearanceButton } from "@/components/ThemeToggle";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, X, Eraser } from "lucide-react-native";
 import { RowList, V3Icon, type V3IconName } from "@/components/V3";
@@ -105,6 +106,7 @@ export function NavHub({ onClose, autoFocus = false }: { onClose: () => void; au
               </a>
             ))}
           </nav>
+          <AppearanceButton variant="hub" />
           <p className="v3-hub-label v3-center">Universe</p>
           <nav className="v3-hub-universe" aria-label="Universe">
             {UNIVERSE.map((u) => (

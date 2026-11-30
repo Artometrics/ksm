@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Check, Moon, Sun, X } from "lucide-react-native";
+import { Check, Monitor, Moon, Sun, X } from "lucide-react-native";
 import { useTheme } from "@/lib/theme";
 import { BACKGROUNDS, setBackground, useBackground } from "@/lib/background";
 
@@ -72,8 +72,34 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
   );
 }
 
+/** Sidebar and menu entry: a labelled "Appearance" item that opens the theme and background panel. */
+export function AppearanceButton({ variant = "side" }: { variant?: "side" | "hub" }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        className={variant === "side" ? "ksm-side-link v3-appearance-link" : "v3-hub-tile v3-appearance-hub"}
+        onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
+      >
+        <Moon size={variant === "side" ? 18 : 18} color="currentColor" strokeWidth={1.6} />
+        <span>Appearance</span>
+      </button>
+      {open ? <BackgroundPicker onClose={() => setOpen(false)} /> : null}
+    </>
+  );
+}
+
+const MODES = [
+  { id: "light", label: "Light", Icon: Sun },
+  { id: "dark", label: "Dark", Icon: Moon },
+  { id: "system", label: "System", Icon: Monitor },
+] as const;
+
 function BackgroundPicker({ onClose }: { onClose: () => void }) {
   const current = useBackground();
+  const { preference, setPreference } = useTheme();
   const first = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
     first.current?.focus();
@@ -82,15 +108,31 @@ function BackgroundPicker({ onClose }: { onClose: () => void }) {
     return () => window.removeEventListener("keydown", key);
   }, [onClose]);
   return createPortal(
-    <div className="v3-bgpick" role="dialog" aria-modal="true" aria-label="Choose a background">
+    <div className="v3-bgpick" role="dialog" aria-modal="true" aria-label="Appearance">
       <button type="button" className="v3-bgpick-backdrop" aria-label="Close" onClick={onClose} />
       <div className="v3-bgpick-sheet">
         <div className="v3-bgpick-head">
-          <h2 className="v3-bgpick-title">Background</h2>
+          <h2 className="v3-bgpick-title">Appearance</h2>
           <button type="button" className="v3-bgpick-close" onClick={onClose} aria-label="Close">
             <X size={18} color="currentColor" strokeWidth={1.75} />
           </button>
         </div>
+        <div className="v3-bgpick-modes" role="radiogroup" aria-label="Theme">
+          {MODES.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              role="radio"
+              aria-checked={preference === id}
+              className={preference === id ? "v3-bgpick-mode is-on" : "v3-bgpick-mode"}
+              onClick={() => setPreference(id)}
+            >
+              <Icon size={16} color="currentColor" strokeWidth={1.8} />
+              {label}
+            </button>
+          ))}
+        </div>
+        <h3 className="v3-bgpick-sub">Background</h3>
         <ul className="v3-bgpick-grid">
           {BACKGROUNDS.map((b, i) => {
             const on = b.id === current;
@@ -113,7 +155,7 @@ function BackgroundPicker({ onClose }: { onClose: () => void }) {
             );
           })}
         </ul>
-        <p className="v3-bgpick-note">Tap the moon or sun to switch light and dark. Videos stay still with reduced motion or data saver.</p>
+        <p className="v3-bgpick-note">Videos stay still with reduced motion or data saver.</p>
       </div>
     </div>,
     document.body,
