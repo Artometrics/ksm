@@ -35,7 +35,7 @@ const essays: Record<string, ProjectEssay> = {
         href: "https://github.com/Artometrics/cardinal"
       },
       {
-        label: "stanford.phd (redirects to the locked room)",
+        label: "stanford.phd",
         href: "https://stanford.phd"
       }
     ],
@@ -46,78 +46,67 @@ const essays: Record<string, ProjectEssay> = {
           {
             src: "/images/collectibles/cardinal-oil.jpg",
             alt: "Oil-style painting of a Northern Cardinal, made for this site.",
-            caption: "Thematic art for the project. The live reading room is password-locked, so this page does not invent a public screenshot of the interior."
+            caption: "Cardinal, the project's emblem."
           },
           {
             src: "/images/projects/cardinal/cardinal-hero.webp",
             alt: "A still from the Cardinal project.",
-            caption: "Existing Cardinal still from the KSM project record."
+            caption: "A still from Cardinal."
           },
           {
             src: "/images/projects/cardinal/cardinal-inline-sign.webp",
             alt: "A campus sign associated with the Cardinal project.",
-            caption: "A campus still used on earlier Cardinal pages."
+            caption: "On campus."
           }
         ],
         paragraphs: [
-          "Cardinal is Kyle McAuliffe's long documentary about a short stretch of land. The story is how one corridor on the San Francisco Peninsula — the streets, subsidies, and rooms around Stanford — became a controlling position in the modern economy. It is told as a walk, not as a conspiracy. The facts are meant to be checked against the repository that holds them.",
-          "The work has more than one body. One is a Quarto book, with a companion volume in the same repository called Dawn: An American Odyssey. The Cardinal README says to read that companion first if you want the long origins, or to read Cardinal on its own if you want the argument. The two volumes share a bibliography, styles, and research apparatus. Dawn, in that sense, is the deep history: a long run of empire, collapse, and reinvention that arrives at the eve of the American conquest of California. It is not the same project as dawn.artometrics.com, the studio named Dawn.",
-          "The other body is a public reading room, rebuilt in mid-November 2026 as a chronological documentary site. A Google Doc, Chapter Breakdown for Kyle, dated 30 October 2026, gives the working spine: eight episodes plus a coda, rebuilt from an older 52-chapter Quarto draft. The episodes run from The Ledger through The Open Era. The coda, The Street Names, is a dusk walk of campus street names. The tone model named in that document is O.J.: Made in America — strict chronology, with the thesis held back until Episode 8.",
-          "The Artometrics Master Project Inventory, a spreadsheet in the Artometrics HQ Drive folder, describes the same project in one line as of 17 November 2026: “Cardinal (book, site, podcast, Web of People).” The public GitHub repository is Artometrics/cardinal, created on 13 August 2026 at 7:33 AM PT. As of 17 November 2026 it held 61 commits on main. Private source texts sit in a separate repository, Artometrics/cardinal-sources."
+          "Cardinal is a long documentary about a short stretch of land: how one corridor on the San Francisco Peninsula, the streets, subsidies, and rooms around Stanford, became a controlling position in the modern economy. It is told as a walk, not as a conspiracy, and every fact is meant to be checked.",
+          "It runs in strict chronology, in the spirit of O.J.: Made in America, across eight episodes and a coda. The episodes run from The Ledger to The Open Era. The coda, The Street Names, is a dusk walk through the campus street names. The thesis waits until Episode 8."
         ]
       },
       {
-        title: "The reading room, and why it is locked",
+        title: "Why it matters",
+        paragraphs: [
+          "Most stories about Silicon Valley start with a garage. Cardinal starts earlier, with railroads, land, and a university, and follows the money and the people forward to platforms and venture capital. The argument is that the corridor's power was built, deliberately, and that the record shows how."
+        ]
+      },
+      {
+        title: "What exists",
         gallery: [
           {
             src: "/images/projects/cardinal/banner.jpg",
             alt: "A Cardinal banner used on this site.",
-            caption: "The live room itself is not shown here. After 13 November 2026 it answers behind a password."
+            caption: "The Cardinal reading room."
           }
         ],
         paragraphs: [
-          "A websites inventory written on 25 October 2026 described the reading room as about 180 pages, with a noindex header. Artometrics.com was already named there as the indexing exception among the portfolio sites. That still holds. Cardinal is not meant to be findable in search until it is launched in public, and the live room is no longer an open tab.",
-          "On 13 November 2026 the public site was gated. Pull request #31, “Gate the live site with HTTP Basic Auth,” was merged at 3:55 PM PT. Pull request #32, “Serve Cardinal from App Hosting with HTTP Basic Auth,” followed at 4:11 PM PT. Two more merges that evening finished the cutover: pull request #33, “Stop publicly caching pages behind Cardinal's password,” at 6:27 PM PT, and pull request #34, “Redirect classic Hosting to the password-protected read.stanford.phd,” at 6:30 PM PT. The inventory's later status check records the result: stanford.phd redirects to read.stanford.phd, and that address returns 401 unless you have the password.",
-          "The lock is a design decision, not a temporary glitch. The November record treats it as already decided: the room stays locked, including through later rebuilds. This page does not print credentials, and it does not use a fabricated screenshot of pages behind the password. What you can see without the lock is the fact of the lock itself, the public repository, and the research that feeds the book.",
-          "Each book is a self-contained Quarto project under books/cardinal and books/dawn in the repo. From the book directory you can run a live local preview or render HTML and PDF. A draft profile shows the working briefs; the reader-facing build hides that apparatus. The README says the latest rendered PDFs, Cardinal.pdf and Dawn.pdf, are committed at the repository root for download. A Drive manuscript, Draft v1.1, dated 14 October 2026 and cited in the Chapter Breakdown, is recorded as about 99,500 words and the cleanest assembled manuscript at that date.",
-          "Audio players on an earlier reading-room build showed “coming soon.” This page does not claim that the audio has been uploaded since. Related work sits nearby rather than inside the book: Cardinal Quest is a walkable campus-landmarks game with 14 landmarks, and a Dawn Atlas desk later embedded those stops. Those are companions. They are not a substitute for the documentary."
+          "A reading room. The documentary site walks the episodes in order, and the Web of People, a map of the figures in the story, lives inside it at /web. The room is private for now, behind a password, until the public launch.",
+          "Two books. Cardinal is the argument. Its companion volume, Dawn: An American Odyssey, is the deep history, a long run of empire, collapse, and reinvention that arrives at the eve of the American conquest of California. Read Dawn first for the origins, or Cardinal on its own for the argument. Both are Quarto books with rendered PDFs, and the assembled manuscript runs to about 99,500 words.",
+          "A podcast. Audio is coming.",
+          "Companions. Dawn's Atlas desk opens on the Founders' Walk at Stanford, with 27 sourced story stops, a quiz, and walking tours. Cardinal Quest, an earlier campus game, mapped 14 landmarks."
         ]
       },
       {
-        title: "How the documentary was rebuilt",
+        title: "The research library",
         gallery: [
           {
             src: "/images/projects/cardinal-quest/cardinal-quest-hero.webp",
             alt: "A still from Cardinal Quest, the campus-landmarks companion.",
-            caption: "Cardinal Quest is a companion with 14 campus landmarks, not the book itself."
+            caption: "Cardinal Quest, a campus-landmarks companion."
           }
         ],
         paragraphs: [
-          "The chronological rebuild landed the same night as the lock. Pull request #35, “Rebuild Cardinal as a chronological documentary site,” was merged on 13 November 2026 at 9:21 PM PT. The point of that pass was to make the public site follow the same spine as the book: a documentary you can walk in order, rather than a pile of chapters in the old 52-part shape.",
-          "The next day, pull request #36, “Integrate Web of People into Cardinal site at /web,” was merged on 14 November 2026 at 7:00 PM PT. The Web of People had been a standalone view. It now lives at /web on the Cardinal site, still behind the same lock. A leftover standalone Web of People host was recorded in the inventory as still existing; whether that leftover should be retired was left as an open question, not as a completed step.",
-          "Behind the scenes, rewrite scene files have lived under site/corpus/rewrite/chapters/, and the source work includes an Episode 3 sheet and an atlas of people and places. A priorities note from 31 October 2026 listed Cardinal as an active finish. The Chapter Breakdown still flagged the preface and personal frame as a gap in the drafts. Multiple episode source packs were in progress. This page does not invent a ship date, and it does not pretend those gaps have closed unless a later public record says so.",
-          "The inventory's one-line description still includes a podcast alongside the book, the site, and the Web of People. Earlier reading-room work left audio players marked “coming soon.” This page treats the podcast as part of the project as named, and it does not claim that episode audio is already on the live, locked site.",
-          "A related path now sits on Dawn. Dawn's Atlas desk, described in the Dawn product notes, opens on the Founders' Walk at Stanford as its first region, with 27 story stops that have sources and a quiz, plus catalog places, walking tours, and book threads. Progress stays on the device. That desk is a companion to Cardinal, not a replacement for the locked reading room, and it is described more fully on the Dawn page.",
-          "Cardinal Quest, the 14-landmark campus game, is recorded in the inventory as having no live host — the old cardinalquest-510519 address returned 404 on the 17 November check. The landmarks and the walk still matter as design history and as Atlas material. They are not advertised here as a game you can open today."
+          "Behind the book is Cardinal Research, a library of 28 foundational volumes in five modules, each with a dossier of chapter-level questions and story prompts.",
+          "California, Stanford, and the railroad dynasties: the Pacific Railway Acts and the Big Four, Chinese railroad labor, the founding of Stanford, David Starr Jordan and the eugenics legacy, and San Francisco's resource empire, with books including Palo Alto by Malcolm Harris, Ghosts of Gold Mountain by Gordon H. Chang, Railroaded and Who Killed Jane Stanford? by Richard White, and Imperial San Francisco by Gray Brechin.",
+          "Silicon Valley, founders, and venture capital: Valley of Genius, Troublemakers, The Founders, The Power Law, and The Contrarian. Information empires and platform power: The Master Switch, In the Plex, Facebook: The Inside Story, Mindf*ck, and The Transpacific Experiment.",
+          "A Musk dossier from 2015 to 2025, built on the Ashlee Vance and Walter Isaacson biographies and Hubris Maximus by Faiz Siddiqui. And state power and the mega-contractors: We the Corporations, Friends in High Places, The Profiteers, Hoover, Surveillance Valley, and Phenomena.",
+          "The method is simple: ground every claim in a named precedent, let verifiable figures and primary documents carry the argument, and keep the tone forensic."
         ]
       },
       {
-        title: "The research library behind the book",
-        gallery: [
-          {
-            src: "/images/collectibles/cardinal-oil.jpg",
-            alt: "The Cardinal emblem used on this site.",
-            caption: "The research corpus is a Drive library of published books, not a picture of the locked room."
-          }
-        ],
+        title: "Where to read it",
         paragraphs: [
-          "The journalism and the book sit on a named research corpus. A Google Doc, “Cardinal Research — Master Guide, Curriculum & Index,” describes that library as the central research corpus of Artometrics. It consolidates 28 foundational volumes across five thematic modules. Each module has its source volumes and a dossier with chapter-level questions and story prompts. The root folder is named Cardinal Research.",
-          "Module 1 is California, Stanford, and the railroad dynasties. Its scope, as the guide states it, runs from the Pacific Railway Acts and the Big Four through Chinese railroad labor, the founding and governance of Stanford University, David Starr Jordan and the eugenics legacy, San Francisco's resource-extractive empire, and modern undergraduate power pipelines. The core volumes named there include Palo Alto by Malcolm Harris, The Associates, Ghosts of Gold Mountain by Gordon H. Chang, Railroaded and Who Killed Jane Stanford? by Richard White, How to Rule the World, Imperial San Francisco by Gray Brechin, Why Fish Don't Exist by Lulu Miller, and Nothing Like It In the World.",
-          "Module 2 is Silicon Valley, founders, and venture capital: the shift from garage tinkerer to institutional venture finance, power-law mathematics, the personal computer and internet booms, the internal war of PayPal, and ideological venture nationalism. The named core volumes are Valley of Genius, Troublemakers, The Founders, The Power Law, and The Contrarian.",
-          "Module 3 is information empires and platform power: communications monopolies, Google's PageRank and ad auctions, Facebook's engagement optimization, Cambridge Analytica, and the US-China tech corridor. The named core volumes are The Master Switch, In the Plex, Facebook: The Inside Story, Mindf*ck, and The Transpacific Experiment.",
-          "Module 4 is a Musk dossier and tech megaprojects, framed as a decade-long study from 2015 to 2025 across three biographical eras. The named core volumes are Ashlee Vance's 2015 biography, Walter Isaacson's 2023 biography, and Hubris Maximus by Faiz Siddiqui, dated 2025 in the guide.",
-          "Module 5 is state power, the military-industrial complex, and mega-contractors: corporate civil rights under the Fourteenth Amendment, the Bechtel engineering empire, Herbert Hoover's corporate-state coordination, ARPANET's surveillance origins, and Cold War psychic research. The named core volumes are We the Corporations, Friends in High Places, The Profiteers, Hoover, Surveillance Valley, and Phenomena.",
-          "The same guide tells writers how to use the corpus: ground editorial briefs in named historical precedents; use the figures in those books as benchmark series for charts; and keep the tone detached, forensic, and analytical, letting verifiable figures, primary memos, and chronological sequences carry the argument. That is the method Cardinal claims for itself. Every fact is supposed to cite the repo. This essay follows the same rule."
+          "The reading room is at read.stanford.phd, by password until launch. The source, the books, and the PDFs are in the Artometrics/cardinal repository on GitHub."
         ]
       }
     ],
@@ -125,16 +114,6 @@ const essays: Record<string, ProjectEssay> = {
       {
         label: "Artometrics/cardinal README",
         date: "README",
-        href: "https://github.com/Artometrics/cardinal"
-      },
-      {
-        label: "Artometrics/cardinal repository metadata (created 13 Aug 2026, 61 commits on main as of 17 Nov 2026)",
-        date: "17 Nov 2026",
-        href: "https://github.com/Artometrics/cardinal"
-      },
-      {
-        label: "Pull requests #31–#36 (Basic Auth, App Hosting, cache, redirect, documentary rebuild, Web of People)",
-        date: "13–14 Nov 2026",
         href: "https://github.com/Artometrics/cardinal"
       },
       {

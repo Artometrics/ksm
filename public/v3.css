@@ -548,3 +548,16 @@ html[data-theme="dark"] .v3-bgpick-sheet { background: rgba(22, 20, 32, 0.5); bo
 html[data-theme="dark"] .v3-explore-icon::after { color: #1d1419; }
 .v3-explore-icon:hover::after, .v3-explore-icon:focus-visible::after { opacity: 1; }
 .ksm-about-featured { margin: 28px 0; }
+/* Round 9: center images and caption frames in the text column */
+.ksm-carousel { margin-inline: auto !important; width: 100%; }
+.ksm-carousel-track { padding-inline: 7.5%; scroll-padding-inline: 7.5%; box-sizing: border-box; }
+.ksm-carousel-slide { scroll-snap-align: center !important; }
+.ksm-carousel-track:has(> .ksm-carousel-slide:only-child) { justify-content: center; padding-inline: 0; }
+@media (min-width: 760px) {
+  .ksm-carousel-track { padding-inline: max(0px, calc((100% - 640px) / 2)); scroll-padding-inline: max(0px, calc((100% - 640px) / 2)); }
+}
+.ksm-carousel-slide figcaption { text-align: center; }
+.ksm-prose figure, .ksm-essay-section figure:not(.ksm-carousel-slide) { margin-left: auto !important; margin-right: auto !important; max-width: 100%; text-align: center; }
+.ksm-prose img, .ksm-prose video, .ksm-prose iframe { margin-left: auto; margin-right: auto; }
+.ksm-prose figcaption { text-align: center; margin-inline: auto; }
+.ksm-carousel-track > .ksm-carousel-slide { flex: 0 0 100% !important; max-width: 640px; }
