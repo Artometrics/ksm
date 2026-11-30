@@ -98,6 +98,9 @@ const blog = listFiles(postsDir).map((file) => {
     isRecent: Boolean(data.isRecent),
     isPopular: Boolean(data.isPopular),
     isLocked: Boolean(data.isLocked),
+    audioSrc: data.audioSrc ?? null,
+    audioDuration: data.audioDuration ?? null,
+    photoCarousel: Array.isArray(data.photoCarousel) ? data.photoCarousel : null,
     body: marked.parse(content.trim(), { async: false }),
     bodyFormat: "html",
   };

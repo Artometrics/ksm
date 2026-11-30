@@ -2,7 +2,14 @@ import { useWindowDimensions } from "react-native";
 import RenderHTML from "react-native-render-html";
 import { useTheme } from "@/lib/theme";
 
-export function ArticleBody({ html }: { html: string }) {
+import type { ArticleLightboxItem } from "./ArticleLightbox";
+
+export function ArticleBody({
+  html,
+}: {
+  html: string;
+  onOpenImage?: (items: ArticleLightboxItem[], index: number) => void;
+}) {
   const { width } = useWindowDimensions();
   const { colors, fonts } = useTheme();
   const contentWidth = Math.min(width - 40, 680);

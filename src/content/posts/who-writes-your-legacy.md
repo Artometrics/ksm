@@ -9,6 +9,21 @@ author: "kyle-mcauliffe"
 image:
   url: "/media/who-writes-your-legacy/tower-of-london.jpg"
   alt: "The Tower of London, from the Thames"
+audioSrc: /media/who-writes-your-legacy/who-writes-your-legacy.mp3
+audioDuration: 723.983673
+photoCarousel:
+  - src: /media/who-writes-your-legacy/tower-of-london.jpg
+    alt: The Tower of London, from the Thames
+    caption: The Tower of London
+  - src: /media/who-writes-your-legacy/traitors-gate.jpg
+    alt: Traitors' Gate, Tower of London
+    caption: Traitors' Gate
+  - src: /media/who-writes-your-legacy/graceland-front.jpg
+    alt: The front facade of Graceland in Memphis
+    caption: Graceland
+  - src: /media/who-writes-your-legacy/graceland-jungle-room.jpg
+    alt: The Jungle Room at Graceland
+    caption: The Jungle Room
 ---
 
 I stood in a reconstructed bedchamber towards the top of the Tower of London, looking at a wooden chair that seemed rickety and badly made for a long sit. The room was smaller and plainer than the word "king" had prepared me for. It was the bedchamber of Edward I. In my pocket was a telephone.

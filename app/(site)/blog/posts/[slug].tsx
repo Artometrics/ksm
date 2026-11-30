@@ -1,6 +1,10 @@
 import { Link, useLocalSearchParams } from "expo-router";
 import Head from "expo-router/head";
+import { useCallback, useState } from "react";
 import { ArticleBody } from "@/components/ArticleBody";
+import { ArticleLightbox, type ArticleLightboxItem } from "@/components/ArticleLightbox";
+import { ArticleNarrationPlayer } from "@/components/ArticleNarrationPlayer";
+import { ImageCarousel } from "@/components/ImageCarousel";
 import { PageSeo } from "@/components/PageSeo";
 import {
   formatAuthorName,
@@ -28,6 +32,21 @@ export default function BlogPostScreen() {
   const params = useLocalSearchParams<{ slug: string | string[] }>();
   const slug = paramString(params.slug);
   const post = getBlogPost(slug);
+  const [lightbox, setLightbox] = useState<{ items: ArticleLightboxItem[]; index: number } | null>(null);
+  const [proseItems, setProseItems] = useState<ArticleLightboxItem[]>([]);
+  const onOpenImage = useCallback((items: ArticleLightboxItem[], index: number) => {
+    setProseItems(items);
+    setLightbox({ items, index });
+  }, []);
+  const photoCarousel = (post as { photoCarousel?: { src: string; alt: string; caption?: string }[] | null } | undefined)?.photoCarousel || [];
+  const openFromCarousel = useCallback((index: number) => {
+    const slide = photoCarousel[index];
+    if (!slide) return;
+    const norm = (src: string) => src.replace(/^https?:\/\/[^/]+/, "");
+    const items = proseItems.length ? proseItems : photoCarousel;
+    const found = items.findIndex((item) => norm(item.src) === norm(slide.src));
+    setLightbox({ items, index: found >= 0 ? found : index });
+  }, [photoCarousel, proseItems]);
 
   if (!post) {
     return (
@@ -56,6 +75,11 @@ export default function BlogPostScreen() {
   const minutes = readingMinutes(post.body);
   const body = prepareBody(post.body);
   const hasVideo = post.body.includes("<video");
+  const audioSrc = (post as { audioSrc?: string | null }).audioSrc;
+  const audioDuration = (post as { audioDuration?: number | null }).audioDuration;
+  const creditsSplit = body.match(/<h2[^>]*>\s*Image credits\s*<\/h2>/i);
+  const mainHtml = creditsSplit && creditsSplit.index != null ? body.slice(0, creditsSplit.index) : body;
+  const creditsHtml = creditsSplit && creditsSplit.index != null ? body.slice(creditsSplit.index) : "";
   const credit = creditLine(banner.credit);
   const others = getBlogPosts().filter((p) => p.slug !== post.slug);
   const related = [
@@ -102,7 +126,35 @@ export default function BlogPostScreen() {
           ) : null}
           <ShareRow title={post.title} path={`/blog/posts/${post.slug}`} />
         </div>
-        <ArticleBody html={body} />
+        {audioSrc ? (
+          <ArticleNarrationPlayer
+            audioSrc={audioSrc}
+            title={post.title}
+            runtimeSeconds={typeof audioDuration === "number" ? audioDuration : undefined}
+            downloadName={audioSrc.split("/").pop() || "narration.mp3"}
+            label="A reading of the essay, with a soft free synthesized music bed. Player adapted from the Artometrics article player."
+          />
+        ) : null}
+        <ArticleBody html={mainHtml} onOpenImage={onOpenImage} />
+        {photoCarousel.length ? (
+          <section className="ksm-photo-reel" aria-labelledby="ksm-photo-reel-heading">
+            <h2 id="ksm-photo-reel-heading" className="v3-h2">Photographs</h2>
+            <ImageCarousel
+              slides={photoCarousel}
+              label="Photographs from the essay"
+              onSelect={openFromCarousel}
+            />
+          </section>
+        ) : null}
+        {creditsHtml ? <ArticleBody html={creditsHtml} /> : null}
+        {lightbox ? (
+          <ArticleLightbox
+            items={lightbox.items}
+            index={lightbox.index}
+            onClose={() => setLightbox(null)}
+            onIndex={(next) => setLightbox((current) => (current ? { ...current, index: next } : current))}
+          />
+        ) : null}
         {credit ? (
           <p className="v2-credit">
             {credit}{" "}

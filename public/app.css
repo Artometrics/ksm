@@ -2558,3 +2558,159 @@ button.ksm-gallery-open {
 .ksm-home-read a:not(:has(.ksm-home-read-art)) {
   grid-template-columns: 1fr;
 }
+
+/* Article narration player, photo reel, and tap-to-enlarge (journal) */
+.ksm-narration {
+  margin: 4px 0 22px;
+  padding: 14px 16px 16px;
+  border: 1px solid #111;
+  background: #fff;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.ksm-narration-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ksm-narration-play,
+.ksm-narration-download,
+.ksm-narration-rates button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1px solid #111;
+  background: #111;
+  color: #fff;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.ksm-narration-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: #fff;
+  color: #111;
+  margin-left: auto;
+}
+.ksm-narration-rates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ksm-narration-rates button {
+  background: #fff;
+  color: #111;
+  padding: 0 10px;
+  min-width: 44px;
+}
+.ksm-narration-rates button.is-active,
+.ksm-narration-rates button[aria-pressed="true"] {
+  background: #111;
+  color: #fff;
+}
+.ksm-narration-times {
+  display: grid;
+  gap: 2px;
+  min-width: 7.5rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 12px;
+  color: #333;
+}
+.ksm-narration-kicker {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #666;
+}
+.ksm-narration-track {
+  position: relative;
+  height: 12px;
+  background: #ececec;
+  border: 1px solid #111;
+  cursor: pointer;
+  min-width: 0;
+}
+.ksm-narration-progress {
+  height: 100%;
+  background: #111;
+  width: 0;
+}
+.ksm-narration-label {
+  margin: 0;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  color: #444;
+  line-height: 1.4;
+}
+.ksm-photo-reel {
+  margin: 28px 0 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.ksm-photo-reel .v3-h2 {
+  margin-bottom: 10px;
+}
+.ksm-carousel-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.ksm-carousel-open img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.ksm-prose-zoom {
+  cursor: zoom-in;
+}
+html[data-theme="dark"] .ksm-narration {
+  border-color: #c8c8c8;
+  background: #161616;
+  color: #f2f2f2;
+}
+html[data-theme="dark"] .ksm-narration-play {
+  background: #f2f2f2;
+  color: #111;
+  border-color: #f2f2f2;
+}
+html[data-theme="dark"] .ksm-narration-download,
+html[data-theme="dark"] .ksm-narration-rates button {
+  background: transparent;
+  color: #f2f2f2;
+  border-color: #c8c8c8;
+}
+html[data-theme="dark"] .ksm-narration-rates button.is-active,
+html[data-theme="dark"] .ksm-narration-rates button[aria-pressed="true"] {
+  background: #f2f2f2;
+  color: #111;
+  border-color: #f2f2f2;
+}
+html[data-theme="dark"] .ksm-narration-times { color: #ddd; }
+html[data-theme="dark"] .ksm-narration-kicker { color: #aaa; }
+html[data-theme="dark"] .ksm-narration-track { background: #333; border-color: #c8c8c8; }
+html[data-theme="dark"] .ksm-narration-progress { background: #f2f2f2; }
+html[data-theme="dark"] .ksm-narration-label { color: #c8c8c8; }
+
+@media (max-width: 420px) {
+  .ksm-narration-download { margin-left: 0; }
+  .ksm-narration-row { gap: 8px; }
+}
