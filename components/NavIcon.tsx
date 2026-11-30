@@ -4,6 +4,8 @@ import {
   FolderKanban,
   House,
   Images,
+  Library,
+  Search,
   Newspaper,
   UserRound,
 } from "lucide-react-native";
@@ -17,6 +19,8 @@ const ICONS: Record<SiteTab["icon"], typeof House> = {
   moodboard: Images,
   lab: FlaskConical,
   archive: Archive,
+  search: Search,
+  library: Library,
 };
 
 export function NavIcon({

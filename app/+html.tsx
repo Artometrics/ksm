@@ -27,7 +27,7 @@ export default function Root({ children }: PropsWithChildren) {
           title="KSM Magazine"
           href="/rss.xml"
         />
-        <meta name="theme-color" content="#111111" />
+        <meta name="theme-color" content="#e9a08f" />
         <meta name="color-scheme" content="light dark" />
         <link
           rel="preload"
@@ -61,6 +61,7 @@ export default function Root({ children }: PropsWithChildren) {
         <link rel="stylesheet" href={css("/pixel.css")} />
         <link rel="stylesheet" href={css("/app.css")} />
         <link rel="stylesheet" href={css("/v2.css")} />
+        <link rel="stylesheet" href={css("/v3.css")} />
         <script
           dangerouslySetInnerHTML={{
             __html: `try{var t=localStorage.getItem("ksm-theme");if(t==="system"||!t){t=t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}`,
@@ -105,7 +106,7 @@ export default function Root({ children }: PropsWithChildren) {
               }
               .ksm-mobile-chrome > * { pointer-events: auto; }
               @media (max-width: 1023px) {
-                .ksm-main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+                .ksm-main { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
               }
               .ksm-home { display: flex; flex-direction: column; gap: 22px; min-width: 0; width: 100%; }
               .ksm-home-cat-grid {

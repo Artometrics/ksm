@@ -24,7 +24,7 @@ export function MobileTabBar() {
               accessibilityRole="link"
               accessibilityState={{ selected: active }}
             >
-              <NavIcon name={item.icon} size={18} color="currentColor" />
+              <NavIcon name={item.icon} size={20} color="currentColor" />
               <Text className="ksm-tab-label">{item.short ?? item.label}</Text>
             </Pressable>
           </Link>

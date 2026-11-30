@@ -5,7 +5,7 @@ import { isHiddenPath } from "@/lib/visibility";
 export type SiteTab = {
   href: string;
   label: string;
-  icon: "projects" | "about" | "home" | "journal" | "archive" | "lab" | "moodboard";
+  icon: "projects" | "about" | "home" | "journal" | "archive" | "lab" | "moodboard" | "search" | "library";
   /** Shorter label for the mobile tab */
   short?: string;
   /** Center tab in the mobile bar */
@@ -13,6 +13,8 @@ export type SiteTab = {
 };
 
 const SITE_TABS_ALL: SiteTab[] = [
+  { href: "/search", label: "Search", icon: "search" },
+  { href: "/library", label: "Library", icon: "library" },
   { href: "/projects", label: "Projects", icon: "projects" },
   { href: "/about", label: "About", icon: "about" },
   { href: "/", label: "Home", icon: "home" },
@@ -24,13 +26,11 @@ const SITE_TABS_ALL: SiteTab[] = [
 
 export const SITE_TABS: SiteTab[] = SITE_TABS_ALL.filter((tab) => !isHiddenPath(tab.href));
 
-/** Mobile tab bar is five equal blocks so labels fit a 390px phone. About stays in the desktop sidebar. */
+/** Mobile tab bar: three tabs. Every page reaches Home, Search, or Library in one tap. */
 const MOBILE_TABS_ALL: SiteTab[] = [
-  { href: "/projects", label: "Projects", icon: "projects" },
-  { href: "/blog", label: "Journal", icon: "journal" },
-  { href: "/", label: "Home", icon: "home", short: "Home", center: true },
-  { href: "/lab", label: "Lab reports", short: "Lab", icon: "lab" },
-  { href: "/about", label: "About", icon: "about" },
+  { href: "/", label: "Home", icon: "home" },
+  { href: "/search", label: "Search", icon: "search" },
+  { href: "/library", label: "Library", icon: "library" },
 ];
 
 export const MOBILE_TABS: SiteTab[] = MOBILE_TABS_ALL.filter((tab) => !isHiddenPath(tab.href));
@@ -42,6 +42,8 @@ export function sectionLabel(pathname: string) {
   );
   if (tab) return tab.label;
   if (pathname.startsWith("/cv")) return "CV";
+  if (pathname.startsWith("/search")) return "Search";
+  if (pathname.startsWith("/library")) return "Library";
   if (pathname.startsWith("/moodboard")) return "Moodboard";
   if (pathname.startsWith("/gallery")) return "Gallery";
   if (pathname.startsWith("/desk")) return "Desk";
@@ -69,4 +71,16 @@ export function isTabActive(pathname: string, href: string) {
     return pathname === "/lab" || pathname.startsWith("/lab/");
   }
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** Parent category for the back chevron. Null on top-level pages. */
+export function parentOf(pathname: string): { href: string; label: string } | null {
+  if (pathname.startsWith("/blog/posts/")) return { href: "/blog", label: "Journal" };
+  if (pathname.startsWith("/projects/")) return { href: "/projects", label: "Projects" };
+  if (pathname.startsWith("/lab/")) return { href: "/lab", label: "Lab" };
+  if (pathname.startsWith("/gallery/")) return { href: "/gallery", label: "Gallery" };
+  if (pathname.startsWith("/moodboard/")) return { href: "/moodboard", label: "Moodboard" };
+  if (pathname.startsWith("/archive/")) return { href: "/archive", label: "Archive" };
+  if (pathname.startsWith("/inventory/")) return { href: "/inventory", label: "Inventory" };
+  return null;
 }

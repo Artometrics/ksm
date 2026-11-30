@@ -16,6 +16,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ViewTransitions } from "@/components/ViewTransitions";
 import { DesktopUtility } from "@/components/DesktopUtility";
 import { SiteHeader } from "@/components/SiteHeader";
+import { CloudSky } from "@/components/CloudSky";
 import { MenuOverlay } from "@/components/MenuOverlay";
 import { ChromeProvider, useChrome } from "@/lib/chrome";
 import { LaunchQueryProvider } from "@/lib/launchQuery";
@@ -77,6 +78,7 @@ function SiteChrome() {
       edges={["top"]}
     >
       <StatusBar style={mode === "dark" ? "light" : "dark"} />
+      <CloudSky />
       <View className="ksm-frame" style={frameStyle}>
         <SiteSidebar />
         <View className="ksm-main" style={mainStyle}>
