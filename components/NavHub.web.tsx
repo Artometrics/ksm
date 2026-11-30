@@ -28,7 +28,7 @@ const UNIVERSE = [
 
 /** Catalogue: Kyle's pieces plus Artometrics magazine covers (linking to artometrics.com). */
 const CATALOGUE = [
-  { label: "Cardinal", src: "/media/weekend-2026-11-29/cardinal-trailer-v0.1.jpg", href: "/projects/cardinal" },
+  { label: "Cardinal", src: "/images/catalogue/cardinal.webp", href: "/projects/cardinal" },
   { label: "Franchise", src: "/images/catalogue/franchise.webp", href: "https://artometrics.com/franchise" },
   { label: "Steam", src: "/images/catalogue/steam.webp", href: "https://artometrics.com/steam" },
   { label: "Dodgers", src: "/images/catalogue/dodgers.webp", href: "https://artometrics.com/dodgers" },

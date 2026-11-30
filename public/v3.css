@@ -538,3 +538,13 @@ html[data-theme="dark"] .v3-bgpick-sheet { background: rgba(22, 20, 32, 0.5); bo
 .v3-bgpick-label { display: flex; align-items: center; gap: 5px; padding: 8px 10px; font: 600 13px/1.2 var(--v3-sans); min-height: 34px; }
 .v3-bgpick-note { margin: 12px 2px 0; font: 400 12px/1.4 var(--v3-sans); opacity: 0.85; }
 @media (min-width: 760px) { .v3-bgpick-opt img { aspect-ratio: 16 / 11; } }
+/* Round 8: sidebar explore icons, no sidebar search */
+.ksm-side .v2-desk-search, .ksm-side-foot .ksm-desk-search { display: none !important; }
+.v3-explore-icons { margin-top: 14px; }
+.v3-explore-icon-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.v3-explore-icon { position: relative; width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; color: var(--v3-ink) !important; background: var(--v3-glass); border: 1px solid var(--v3-line, rgba(255,255,255,.4)); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); text-decoration: none; }
+.v3-explore-icon:hover, .v3-explore-icon:focus-visible { background: var(--v3-glass-strong); }
+.v3-explore-icon::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); white-space: nowrap; padding: 4px 8px; border-radius: 8px; font: 600 11px/1.2 var(--v3-sans); background: var(--v3-ink); color: #fff4f0; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 5; }
+html[data-theme="dark"] .v3-explore-icon::after { color: #1d1419; }
+.v3-explore-icon:hover::after, .v3-explore-icon:focus-visible::after { opacity: 1; }
+.ksm-about-featured { margin: 28px 0; }

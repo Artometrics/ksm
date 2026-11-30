@@ -1,6 +1,37 @@
+import { Bird, Briefcase, Globe, Music, Play } from "lucide-react-native";
 import { EXPLORE_LINKS } from "@/data/explore";
 
+const ICONS: Record<string, typeof Globe> = { artometrics: Globe, youtube: Play, linkedin: Briefcase, cardinal: Bird, music: Music };
+
+/** Sidebar version: one row of small icon links with tooltips. */
+function ExploreIcons() {
+  return (
+    <nav className="v3-explore-icons" aria-label="Explore the universe">
+      <p className="v2-section-label">Explore</p>
+      <div className="v3-explore-icon-row">
+        {EXPLORE_LINKS.filter((item) => item.href).map((item) => {
+          const Icon = ICONS[item.id] ?? Globe;
+          return (
+            <a
+              key={item.id}
+              className="v3-explore-icon"
+              href={item.href!}
+              title={item.title}
+              aria-label={item.title}
+              data-tip={item.title}
+              {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              <Icon size={17} color="currentColor" strokeWidth={1.75} />
+            </a>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
+
 export function ExploreUniverse({ compact = false }: { compact?: boolean }) {
+  if (compact) return <ExploreIcons />;
   return (
     <nav
       className={compact ? "v2-explore v2-explore--compact" : "v2-explore"}

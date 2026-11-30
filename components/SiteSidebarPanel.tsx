@@ -1,6 +1,5 @@
 import { Pressable, Text, View } from "react-native";
 import { Link, usePathname } from "expo-router";
-import { DeskSearch } from "@/components/DeskSearch";
 import { NavIcon } from "@/components/NavIcon";
 import { SITE_TABS, isTabActive } from "@/lib/nav";
 import { ExploreUniverse } from "@/components/ExploreUniverse";
@@ -41,7 +40,6 @@ export function SiteSidebarPanel() {
       <ExploreUniverse compact />
       <View className="ksm-side-foot">
         <ThemeToggle />
-        <DeskSearch placeholder="Search" />
       </View>
     </View>
   );
