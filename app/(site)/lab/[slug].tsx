@@ -3,7 +3,8 @@ import Head from "expo-router/head";
 import { ArticleBody } from "@/components/ArticleBody";
 import { ImageCarousel } from "@/components/ImageCarousel";
 import { formatAuthorName, formatDate, getLabReport, getLabReports } from "@/lib/content";
-import { V2Banner } from "@/components/V2Banner";
+import { CoverHero, ShareRow } from "@/components/V3";
+import { prepareBody } from "@/lib/anchors";
 import { labCoverSrc, labShots } from "@/lib/labMedia";
 import { paramString } from "@/lib/params";
 
@@ -48,27 +49,15 @@ export default function LabReportScreen() {
         <meta property="og:description" content={report.description} />
         <meta property="og:type" content="article" />
       </Head>
-      <div className="ksm-page-sheet ksm-journal">
-        <V2Banner
-          src={labCoverSrc(report.slug)}
-          kicker={`Lab report${report.disposition ? ` · ${report.disposition}` : ""}`}
-          title={report.title}
-          subtitle={report.description}
-          size="hero"
-          as="h1"
-        />
-        <p className="v2-byline">
-          <span>
-            By <strong>{author}</strong>
-          </span>
-          {report.pubDate ? <span>{formatDate(report.pubDate)}</span> : null}
-          <Link href="/lab">All lab reports</Link>
+      <div className="ksm-page-sheet ksm-journal v3-article">
+        <CoverHero src={labCoverSrc(report.slug)} title={report.title} sub={report.description} />
+        <p className="v3-byline v3-center">
+          Lab report{report.disposition ? ` · ${report.disposition}` : ""} · {author}
+          {report.pubDate ? ` · ${formatDate(report.pubDate)}` : ""}
         </p>
+        <ShareRow title={report.title} path={`/lab/${report.slug}`} />
         {shots.length ? <ImageCarousel slides={shots} /> : null}
-        <ArticleBody html={report.body} />
-        <p className="ksm-lede">
-          <Link href="/lab">All lab reports</Link>
-        </p>
+        <ArticleBody html={prepareBody(report.body)} />
       </div>
     </>
   );

@@ -2,6 +2,8 @@ import { Text, View } from "react-native";
 import { Link, useLocalSearchParams } from "expo-router";
 import Head from "expo-router/head";
 import { Wrapper } from "@/components/Wrapper";
+import { CoverHero, LinkGrid, ShareRow } from "@/components/V3";
+import { projectBanner } from "@/lib/banners";
 import { PageSeo } from "@/components/PageSeo";
 import { ProjectConceptPage } from "@/components/ProjectConceptPage";
 import projectsJson from "@/data/projects.json";
@@ -32,8 +34,8 @@ function MinimalProjectDetail({
   const internal = project.href?.startsWith("/") ? project.href : null;
   const archiveHref = (archivePathForSiteProject(project.id) ?? "/archive") as "/archive";
   const links: { label: string; href: string }[] = [];
-  if (live) links.push({ label: "Live site", href: live });
-  if (internal) links.push({ label: "Lab report", href: internal });
+  if (live) links.push({ label: "Open the live site", href: live });
+  if (internal) links.push({ label: "Read the lab report", href: internal });
   if (project.source && project.source !== live && project.source !== internal) {
     links.push({ label: "Source", href: project.source });
   }
@@ -47,52 +49,15 @@ function MinimalProjectDetail({
         <title>{project.title} · Kyle McAuliffe</title>
         <meta name="robots" content="noindex, nofollow" />
       </Head>
-      <Wrapper className="gap-4 py-8">
-        {isDisplayArt(project.cover) ? (
-          <img
-            className="ksm-banner"
-            src={project.cover}
-            alt={`Screenshot of ${project.title}`}
-          />
-        ) : null}
-        <Text className="ksm-kicker">{project.year}</Text>
-        <Text accessibilityRole="header" className="ksm-headline ksm-article-title">
-          {project.title}
-        </Text>
-        <Text className="ksm-lede">{project.line}</Text>
-        <Text className="ksm-card-tags">{project.tags.join(" · ")}</Text>
-        {live ? (
-          <a className="ksm-nav" href={live} target="_blank" rel="noopener noreferrer">
-            Open live site
-          </a>
-        ) : internal ? (
-          <Link href={internal as "/lab/fernbound"}>
-            <Text className="ksm-nav">Read the lab report</Text>
-          </Link>
-        ) : (
-          <Text className="ksm-lede">No public link for this project yet.</Text>
-        )}
-        <div className="ksm-files">
-          <h2 className="ksm-section">Files and links</h2>
-          <ul>
-            {links.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  {...(/^[a-z]+:/i.test(link.href)
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+      <article className="ksm-essay">
+        <CoverHero src={projectBanner(project.id, project.cover).src} title={project.title} sub={project.line} />
+        <div className="v3-essay-tools">
+          <ShareRow title={project.title} path={`/projects/${project.id}`} />
         </div>
-        <Link href="/projects">
-          <Text className="ksm-nav">All projects</Text>
-        </Link>
-      </Wrapper>
+        <p className="v3-owner v3-center">{[project.year, ...project.tags].join(" · ")}</p>
+        {!live && !internal ? <p className="ksm-essay-p v3-center">No public link for this project yet.</p> : null}
+        <LinkGrid links={links} />
+      </article>
     </>
   );
 }

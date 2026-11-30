@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowDownUp } from "lucide-react-native";
 import { RowList, V3Icon, ViewToggle } from "@/components/V3";
 import { byRecent, getCatalog, KIND_FILTERS, type Kind } from "@/lib/catalog";
@@ -8,6 +8,10 @@ export function LibraryPage() {
   const [kind, setKind] = useState<Kind | "all">("all");
   const [sort, setSort] = useState<"recent" | "az">("recent");
   const [grid, setGrid] = useState(false);
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("type");
+    if (t && ["article", "video", "update", "project", "lab", "art"].includes(t)) setKind(t as Kind);
+  }, []);
   const items = all
     .filter((item) => kind === "all" || item.kind === kind)
     .sort(sort === "recent" ? byRecent : (a, b) => a.title.localeCompare(b.title));
