@@ -42,4 +42,12 @@ export const EXPLORE_LINKS: ExploreLink[] = [
     art: "/images/collectibles/cardinal-oil.jpg",
     external: false,
   },
+  {
+    id: "music",
+    title: "AI music",
+    line: "Kyle on UnitedMasters",
+    href: "https://unitedmasters.com/a/kylesmcauliffe",
+    art: "/images/banners/moodboard-2025-08.jpg",
+    external: true,
+  },
 ];

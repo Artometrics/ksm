@@ -5,7 +5,7 @@ const GROUPS: { title: string; links: [string, string][] }[] = [
   { title: "Read", links: [["/blog", "Journal"], ["/lab", "Lab reports"], ["/library?type=update", "Weekend updates"], ["/library", "Library"]] },
   { title: "Work", links: [["/projects", "Projects"], ["/projects/cardinal", "Cardinal"], ["/projects/artometrics", "Artometrics"], ["/gallery", "Gallery"], ["/moodboard", "Moodboard"]] },
   { title: "About", links: [["/about", "About Kyle"], ["/cv", "CV"], ["/search", "Search"], ["/rss.xml", "RSS"]] },
-  { title: "Connect", links: [["https://artometrics.com", "Artometrics.com"], ["https://www.youtube.com/@artometrics", "YouTube"], ["https://www.linkedin.com/in/kylesmcauliffe", "LinkedIn"]] },
+  { title: "Connect", links: [["https://artometrics.com", "Artometrics.com"], ["https://www.youtube.com/@artometrics", "YouTube"], ["https://www.linkedin.com/in/kylesmcauliffe", "LinkedIn"], ["https://unitedmasters.com/a/kylesmcauliffe", "AI music"]] },
 ];
 
 export function SiteFooter() {

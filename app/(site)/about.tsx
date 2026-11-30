@@ -15,7 +15,21 @@ const LINKS = [
   ["Kyle McAuliffe on GitHub", "https://github.com/kylesmcauliffe"],
   ["Artometrics on YouTube", "https://www.youtube.com/@artometrics"],
   ["Kyle McAuliffe on LinkedIn", "https://www.linkedin.com/in/kylesmcauliffe"],
+  ["Kyle McAuliffe on UnitedMasters (AI music)", "https://unitedmasters.com/a/kylesmcauliffe"],
 ] as const;
+
+/** Featured work and links on About. X has no profile URL on file yet: href null keeps it hidden. */
+const FEATURED: { kind: string; label: string; host: string; href: string | null }[] = [
+  { kind: "Site", label: "Artometrics", host: "artometrics.com", href: "https://artometrics.com" },
+  { kind: "Book", label: "Cardinal", host: "Project page", href: "/projects/cardinal" },
+  { kind: "Game", label: "Pantheon", host: "Project page", href: "/projects/pantheon" },
+  { kind: "App", label: "Dawn", host: "Project page", href: "/projects/dawn" },
+  { kind: "Notes", label: "Lab reports", host: "How each one was made", href: "/lab" },
+  { kind: "Video", label: "YouTube", host: "@artometrics", href: "https://www.youtube.com/@artometrics" },
+  { kind: "Work", label: "LinkedIn", host: "kylesmcauliffe", href: "https://www.linkedin.com/in/kylesmcauliffe" },
+  { kind: "Music", label: "AI music", host: "UnitedMasters", href: "https://unitedmasters.com/a/kylesmcauliffe" },
+  { kind: "Social", label: "X", host: "Profile link not on file", href: null },
+];
 
 const GROUPS: { label: string; ids: string[] }[] = [
   { label: "Writing", ids: ["cardinal"] },
@@ -44,7 +58,7 @@ export default function AboutScreen() {
           <div className="v2-about-title">
             <p className="v2-kicker">About</p>
             <h1 className="v2-banner-title">Kyle McAuliffe</h1>
-            <p className="v2-banner-sub">Founder &amp; CEO, Artometrics</p>
+            <p className="v2-banner-sub">Founder &amp; editor, Artometrics</p>
           </div>
         </header>
 
@@ -52,22 +66,45 @@ export default function AboutScreen() {
           <h2 id="about-bio" className="v2-section-title">
             The <em>short</em> version
           </h2>
-          {/* Placeholder bio built only from facts already on this site. Kyle is sending his own. */}
           <p className="v2-lead">
             I founded and edit Artometrics, an independent data-journalism studio on culture,
-            place, history, persona, and power.
+            place, history, persona, and power. By day I work as a business analyst at Rainfall
+            Health. I live in San Francisco.
           </p>
           <p>
-            This site is the notebook for that work and the other public projects: Cardinal, a
+            I studied at Whittier College (BA, 2023) and San Francisco State University (MS in
+            Quantitative Economics, 2025).
+          </p>
+          <p>
+            This site is the notebook for Artometrics and the other public projects: Cardinal, a
             book on the Stanford corridor; Pantheon, a historical 3D fighter that runs in the
             browser; Dawn, a pixel-art village of agents; and the lab reports that record how each
             one was made.
           </p>
           <p className="v2-about-jump">
+            <a className="v2-chip v2-press" href="#featured">Featured</a>
             <a className="v2-chip v2-press" href="#work">Work on file</a>
             <a className="v2-chip v2-press" href="#record">Record</a>
             <a className="v2-chip v2-press" href="#reach">Reach</a>
           </p>
+        </section>
+
+        <section id="featured" className="v3-files ksm-about-featured" aria-labelledby="about-featured">
+          <h2 id="about-featured" className="v3-section-h">Featured work and links</h2>
+          <div className="v3-linkgrid">
+            {FEATURED.filter((f) => f.href).map((f) => (
+              <a
+                key={f.label}
+                className="v3-linktile"
+                href={f.href!}
+                {...(/^https?:/.test(f.href!) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                <span className="v3-linktile-k">{f.kind}</span>
+                <span className="v3-linktile-t">{f.label}</span>
+                <span className="v3-linktile-v">{f.host}</span>
+              </a>
+            ))}
+          </div>
         </section>
 
         <details className="v2-fold ksm-about-life">
