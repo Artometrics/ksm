@@ -64,7 +64,7 @@ export default function Root({ children }: PropsWithChildren) {
         <link rel="stylesheet" href={css("/v3.css")} />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("ksm-theme");if(t==="system"||!t){t=t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}`,
+            __html: `try{var t=localStorage.getItem("ksm-theme");if(t==="system"||!t){t=t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;document.documentElement.dataset.bg=localStorage.getItem("ksm-bg")||"clouds"}catch(e){document.documentElement.dataset.theme="light"}`,
           }}
         />
         <link rel="icon" href="/images/brand/sun-cross.svg" type="image/svg+xml" />
