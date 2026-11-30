@@ -21,7 +21,7 @@ The trailer (v0.1, 1080p landscape) is the cut Kyle reviewed on a monitor and TV
 
 <figure>
   <video controls playsinline preload="metadata" poster="/media/weekend-2026-11-29/cardinal-trailer-v0.1.jpg" width="1920">
-    <source src="/media/weekend-2026-11-29/cardinal-trailer-v0.1-1080p-web.mp4" type="video/mp4" />
+    <source src="https://github.com/Artometrics/ksm/releases/download/media-2026-11-30/cardinal-trailer-v0.1-1080p-web.mp4" type="video/mp4" />
   </video>
   <figcaption>Cardinal trailer v0.1, 1080p landscape.</figcaption>
 </figure>
@@ -34,14 +34,14 @@ The one-minute recap (v2) is a Book 1, season-one sample in strict chronology. T
 
 <figure>
   <video controls playsinline preload="metadata" poster="/media/weekend-2026-11-29/cardinal-recap-v2.jpg" width="1920">
-    <source src="/media/weekend-2026-11-29/cardinal-recap-v2-1min-1080p-web.mp4" type="video/mp4" />
+    <source src="https://github.com/Artometrics/ksm/releases/download/media-2026-11-30/cardinal-recap-v2-1min-1080p-web.mp4" type="video/mp4" />
   </video>
   <figcaption>Recap v2, 1080p landscape.</figcaption>
 </figure>
 
 <figure>
   <video controls playsinline preload="metadata" poster="/media/weekend-2026-11-29/cardinal-recap-v2-mobile.jpg" width="1080">
-    <source src="/media/weekend-2026-11-29/cardinal-recap-v2-1min-mobile-web.mp4" type="video/mp4" />
+    <source src="https://github.com/Artometrics/ksm/releases/download/media-2026-11-30/cardinal-recap-v2-1min-mobile-web.mp4" type="video/mp4" />
   </video>
   <figcaption>Recap v2, 9:16 mobile.</figcaption>
 </figure>
@@ -58,14 +58,14 @@ The Promontory piece is a one-minute animated scene of the Golden Spike, May 10,
 
 <figure>
   <video controls playsinline preload="metadata" poster="/media/weekend-2026-11-29/cardinal-promontory.jpg" width="1920">
-    <source src="/media/weekend-2026-11-29/cardinal-promontory-anime-1min-1080p-web.mp4" type="video/mp4" />
+    <source src="https://github.com/Artometrics/ksm/releases/download/media-2026-11-30/cardinal-promontory-anime-1min-1080p-web.mp4" type="video/mp4" />
   </video>
   <figcaption>Promontory, 1080p landscape.</figcaption>
 </figure>
 
 <figure>
   <video controls playsinline preload="metadata" poster="/media/weekend-2026-11-29/cardinal-promontory-mobile.jpg" width="1080">
-    <source src="/media/weekend-2026-11-29/cardinal-promontory-anime-1min-mobile-web.mp4" type="video/mp4" />
+    <source src="https://github.com/Artometrics/ksm/releases/download/media-2026-11-30/cardinal-promontory-anime-1min-mobile-web.mp4" type="video/mp4" />
   </video>
   <figcaption>Promontory, 9:16 mobile.</figcaption>
 </figure>

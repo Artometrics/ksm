@@ -18,14 +18,14 @@ The voice is a local placeholder (Kokoro TTS), not a finished narration, and it 
 
 <figure>
   <video controls playsinline preload="metadata" poster="/media/weekend-2026-11-29/deloitte-draft-16x9.jpg" width="1920">
-    <source src="/media/weekend-2026-11-29/deloitte-draft-review-v1-16x9-web.mp4" type="video/mp4" />
+    <source src="https://github.com/Artometrics/ksm/releases/download/media-2026-11-30/deloitte-draft-review-v1-16x9-web.mp4" type="video/mp4" />
   </video>
   <figcaption>16:9 review cut. Placeholder voice. Not for publication.</figcaption>
 </figure>
 
 <figure>
   <video controls playsinline preload="metadata" poster="/media/weekend-2026-11-29/deloitte-draft-9x16.jpg" width="1080">
-    <source src="/media/weekend-2026-11-29/deloitte-draft-review-v1-9x16-web.mp4" type="video/mp4" />
+    <source src="https://github.com/Artometrics/ksm/releases/download/media-2026-11-30/deloitte-draft-review-v1-9x16-web.mp4" type="video/mp4" />
   </video>
   <figcaption>9:16 review cut. Placeholder voice. Not for publication.</figcaption>
 </figure>

@@ -18,14 +18,14 @@ The versions here are the black-and-white cut and the blue-over-black-and-white 
 
 <figure>
   <video controls playsinline preload="metadata" poster="/media/weekend-2026-11-29/hair-bw-9x16.jpg" width="1080">
-    <source src="/media/weekend-2026-11-29/hair-bw-9x16-web.mp4" type="video/mp4" />
+    <source src="https://github.com/Artometrics/ksm/releases/download/media-2026-11-30/hair-bw-9x16-web.mp4" type="video/mp4" />
   </video>
   <figcaption>Black-and-white cut, 9:16.</figcaption>
 </figure>
 
 <figure>
   <video controls playsinline preload="metadata" poster="/media/weekend-2026-11-29/hair-stack-9x16.jpg" width="1080">
-    <source src="/media/weekend-2026-11-29/hair-stack-9x16-web.mp4" type="video/mp4" />
+    <source src="https://github.com/Artometrics/ksm/releases/download/media-2026-11-30/hair-stack-9x16-web.mp4" type="video/mp4" />
   </video>
   <figcaption>Blue-over-black-and-white stack, 9:16.</figcaption>
 </figure>
