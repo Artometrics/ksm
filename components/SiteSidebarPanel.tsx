@@ -3,7 +3,7 @@ import { Link, usePathname } from "expo-router";
 import { NavIcon } from "@/components/NavIcon";
 import { SITE_TABS, isTabActive } from "@/lib/nav";
 import { ExploreUniverse } from "@/components/ExploreUniverse";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { AppearanceButton } from "@/components/ThemeToggle";
 
 function SideLinks() {
   const pathname = usePathname();
@@ -39,7 +39,7 @@ export function SiteSidebarPanel() {
       </View>
       <ExploreUniverse compact />
       <View className="ksm-side-foot">
-        <ThemeToggle />
+        <AppearanceButton />
       </View>
     </View>
   );
