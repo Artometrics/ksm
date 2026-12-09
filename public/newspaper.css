@@ -926,3 +926,9 @@ html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
   color: var(--newspaper-ink) !important;
   stroke: var(--newspaper-ink) !important;
 }
+
+/* Story-row meta/byline and tagline: solid ink instead of translucent color-mix. */
+.ksm-page.ksm-page--newspaper .ksm-nfp :is(.ksm-nfp-row-meta, .ksm-nfp-row-byline, .ksm-nfp-tagline) {
+  color: var(--newspaper-ink) !important;
+  -webkit-text-fill-color: var(--newspaper-ink) !important;
+}
