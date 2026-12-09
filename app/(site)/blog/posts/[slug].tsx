@@ -20,7 +20,7 @@ import { ArrowDown, ChevronRight } from "lucide-react-native";
 import { CoverHero, RowList, ShareRow, V3Icon } from "@/components/V3";
 import { getCatalog } from "@/lib/catalog";
 import { prepareBody } from "@/lib/anchors";
-import { creditLine, postBanner, readingMinutes } from "@/lib/banners";
+import { creditLine, postBanner, readingMinutes, socialImage } from "@/lib/banners";
 
 export async function generateStaticParams() {
   return getAllBlogPosts()
@@ -96,13 +96,15 @@ export default function BlogPostScreen() {
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.description} />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content={`https://kylesmcauliffe.com${og}`} />
+        <meta property="og:image" content={`https://kylesmcauliffe.com${socialImage(og)}`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={`https://kylesmcauliffe.com${socialImage(og)}`} />
       </Head>
       <PageSeo
         title={post.title}
         description={post.description}
         path={`/blog/posts/${post.slug}`}
-        image={og}
+        image={socialImage(og)}
         type="article"
       />
       <div className="ksm-page-sheet ksm-journal v2-article v3-article">
