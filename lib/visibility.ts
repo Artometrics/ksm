@@ -2,6 +2,14 @@ import flags from "@/data/siteFlags.json";
 
 export type HomeLayout = "editorial" | "launcher";
 
+export type ComingSoonTeaserFlag = {
+  title: string;
+  section?: string;
+  releaseDate?: string;
+  image?: string;
+  slug?: string;
+};
+
 export const siteFlags = flags as {
   homeLayout: HomeLayout;
   /** Slug of the essay shown on the temporary newspaper-style homepage. */
@@ -9,6 +17,8 @@ export const siteFlags = flags as {
   showUnfinished: boolean;
   hiddenPathPrefixes: string[];
   hiddenPostSlugs: string[];
+  /** Teasers for pieces without a markdown file yet (deduped by slug when a post exists). */
+  comingSoonTeasers?: ComingSoonTeaserFlag[];
 };
 
 const OUR_HOST = /(^|\.)kylesmcauliffe\.com$|(^|\.)ksm-510519(\.|$)/i;

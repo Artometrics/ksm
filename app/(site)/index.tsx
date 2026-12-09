@@ -7,9 +7,12 @@ import { postBanner, socialImage } from "@/lib/banners";
 
 export default function HomeScreen() {
   const post = getBlogPost(siteFlags.featuredPost);
-  const og = post
-    ? post.heroImage || postBanner(post).src
-    : "/images/brand/hero-cover.jpg";
+  const og =
+    siteFlags.featuredPost === "show-your-process"
+      ? "/images/og/show-your-process.png"
+      : post
+        ? post.heroImage || postBanner(post).src
+        : "/images/brand/hero-cover.jpg";
   const title = post?.title ?? "Kyle McAuliffe";
   const description =
     post?.description ??

@@ -31,7 +31,8 @@ export function postBanner(post: PostLike): Banner {
 
 /** LinkedIn and X don't render SVG share images, so point social tags at the PNG twin. */
 export function socialImage(src: string): string {
-  return src === "/images/og/show-your-process.svg"
+  return src === "/images/og/show-your-process.svg" ||
+    src === "/images/essay/show-your-process-hero.webp"
     ? "/images/og/show-your-process.png"
     : src;
 }

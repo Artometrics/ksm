@@ -77,18 +77,26 @@ const blog = listFiles(postsDir).map((file) => {
   const id = basename(file, extname(file));
   const slug = data.slug ?? id;
   const image = normalizeImageField(data.image);
-  const heroImage =
-    typeof image === "object" && image?.url
+  // An explicit frontmatter `heroImage` wins over the legacy `image` field.
+  const heroImage = data.heroImage
+    ? rewriteAssetUrl(data.heroImage)
+    : typeof image === "object" && image?.url
       ? image.url
       : typeof image === "string"
         ? image
-        : rewriteAssetUrl(data.heroImage ?? "");
+        : "";
+
+  const releaseDate =
+    typeof data.releaseDate === "string" && data.releaseDate.trim()
+      ? data.releaseDate.trim()
+      : null;
 
   return {
     id,
     title: data.title,
     slug,
     pubDate: data.pubDate ? new Date(data.pubDate).toISOString() : null,
+    releaseDate,
     description: data.description ?? "",
     heroImage,
     image,

@@ -28,7 +28,12 @@ function SiteChrome() {
   const { mode } = useTheme();
   const scrollRef = useRef<ScrollView>(null);
   const isHome = pathname === "/" || pathname === "/index";
-  const isNewspaperHome = isHome;
+  const isBlogPost = pathname.startsWith("/blog/posts/");
+  const isLauncher = pathname === "/launcher";
+  // Monochrome newspaper shell: home and blog posts (the essay).
+  const isNewspaperHome = isHome || isBlogPost;
+  // The old launcher keeps its own chrome but gets the monochrome paper and ink.
+  const isMonoPaper = isNewspaperHome || isLauncher;
   const organizedChrome =
     pathname === "/about" ||
     pathname === "/blog" ||
@@ -74,7 +79,13 @@ function SiteChrome() {
 
   return (
     <SafeAreaView
-      className={isNewspaperHome ? "ksm-page ksm-page--newspaper flex-1" : "ksm-page flex-1"}
+      className={
+        isNewspaperHome
+          ? "ksm-page ksm-page--newspaper flex-1"
+          : isMonoPaper
+            ? "ksm-page ksm-page--mono flex-1"
+            : "ksm-page flex-1"
+      }
       style={pageStyle}
       edges={["top"]}
     >

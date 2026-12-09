@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Playwright screenshots for the NYT-style front page and featured post.
+ * Playwright screenshots for the weekly newspaper front page.
  * Usage: node scripts/screenshot-front-page.mjs [baseUrl]
  * Default baseUrl: http://127.0.0.1:4173 (serve dist/ first)
  */
@@ -14,8 +14,10 @@ const OUT = join(__dirname, "..", "artifacts", "screenshots");
 const base = process.argv[2] ?? "http://127.0.0.1:4173";
 
 const shots = [
-  { path: "/", name: "home-390", width: 390, height: 844 },
-  { path: "/", name: "home-1440", width: 1440, height: 900 },
+  { path: "/", name: "home-390-light", width: 390, height: 844, theme: "light" },
+  { path: "/", name: "home-390-dark", width: 390, height: 844, theme: "dark" },
+  { path: "/", name: "home-1440-light", width: 1440, height: 900, theme: "light" },
+  { path: "/", name: "home-1440-dark", width: 1440, height: 900, theme: "dark" },
 ];
 
 mkdirSync(OUT, { recursive: true });
@@ -27,8 +29,13 @@ for (const shot of shots) {
   });
   const url = `${base}${shot.path}`;
   await page.goto(url, { waitUntil: "networkidle", timeout: 60_000 });
+  await page.evaluate((theme) => {
+    localStorage.setItem("ksm-theme", theme);
+    document.documentElement.dataset.theme = theme;
+  }, shot.theme);
+  await page.reload({ waitUntil: "networkidle", timeout: 60_000 });
   await page.evaluate(() => document.fonts?.ready);
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(600);
   await page.screenshot({
     path: join(OUT, `${shot.name}.png`),
     fullPage: true,
@@ -36,18 +43,5 @@ for (const shot of shots) {
   await page.close();
   console.log("saved", join(OUT, `${shot.name}.png`));
 }
-
-const footerPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
-await footerPage.goto(`${base}/`, { waitUntil: "networkidle", timeout: 60_000 });
-await footerPage.evaluate(() => document.fonts?.ready);
-await footerPage.waitForSelector(".ksm-nfp-foot", { timeout: 15_000 });
-await footerPage.locator(".ksm-nfp-foot").scrollIntoViewIfNeeded();
-await footerPage.waitForTimeout(400);
-await footerPage.screenshot({
-  path: join(OUT, "home-footer-390.png"),
-  fullPage: false,
-});
-await footerPage.close();
-console.log("saved", join(OUT, "home-footer-390.png"));
 
 await browser.close();
