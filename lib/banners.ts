@@ -33,7 +33,7 @@ export function postBanner(post: PostLike): Banner {
 export function socialImage(src: string): string {
   return src === "/images/og/show-your-process.svg" ||
     src === "/images/essay/show-your-process-hero.webp"
-    ? "/images/og/show-your-process.png"
+    ? "/images/og/show-your-process.webp"
     : src;
 }
 

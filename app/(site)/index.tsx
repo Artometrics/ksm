@@ -9,7 +9,7 @@ export default function HomeScreen() {
   const post = getBlogPost(siteFlags.featuredPost);
   const og =
     siteFlags.featuredPost === "show-your-process"
-      ? "/images/og/show-your-process.png"
+      ? "/images/og/show-your-process.webp"
       : post
         ? post.heroImage || postBanner(post).src
         : "/images/brand/hero-cover.jpg";
