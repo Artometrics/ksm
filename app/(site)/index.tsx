@@ -1,29 +1,43 @@
 import Head from "expo-router/head";
-import { Wrapper } from "@/components/Wrapper";
-import { HomeLauncher } from "@/components/HomeLauncher";
-import { HomeEditorial } from "@/components/HomeEditorial";
+import { HomeNewspaper } from "@/components/HomeNewspaper";
+import { PageSeo } from "@/components/PageSeo";
+import { getBlogPost } from "@/lib/content";
 import { siteFlags } from "@/lib/visibility";
+import { postBanner } from "@/lib/banners";
 
 export default function HomeScreen() {
-  const editorial = siteFlags.homeLayout === "editorial";
+  const post = getBlogPost(siteFlags.featuredPost);
+  const og = post
+    ? post.heroImage || postBanner(post).src
+    : "/images/brand/hero-cover.jpg";
+  const title = post?.title ?? "Kyle McAuliffe";
+  const description =
+    post?.description ??
+    "Essays and work from Kyle McAuliffe.";
 
   return (
     <>
       <Head>
-        <title>Home · Kyle McAuliffe</title>
-        <meta
-          name="description"
-          content="Search, launch, and browse Kyle McAuliffe's projects."
-        />
+        <title>{`${title} · Kyle McAuliffe`}</title>
+        <meta name="description" content={description} />
         <meta name="robots" content="noindex, nofollow" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="article" />
+        <meta property="og:image" content={`https://kylesmcauliffe.com${og}`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={`https://kylesmcauliffe.com${og}`} />
       </Head>
-      <Wrapper variant="bleed" className="ksm-home-wrap">
-        {editorial ? (
-          <HomeEditorial />
-        ) : (
-          <HomeLauncher />
-        )}
-      </Wrapper>
+      <PageSeo
+        title={title}
+        description={description}
+        path="/"
+        image={og}
+        type="article"
+      />
+      <HomeNewspaper />
     </>
   );
 }

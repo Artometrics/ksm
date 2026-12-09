@@ -6,6 +6,7 @@ import { isHiddenPath } from "@/lib/visibility";
 const LINKS = [
   ["/projects", "Projects"],
   ["/", "Home"],
+  ["/launcher", "Launcher"],
   ["/blog", "Journal"],
   ["/moodboard", "Moodboard"],
   ["/lab", "Lab reports"],

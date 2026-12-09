@@ -1,5 +1,6 @@
 {
   "homeLayout": "editorial",
+  "featuredPost": "show-your-process",
   "showUnfinished": false,
   "hiddenPathPrefixes": [
     "/archive",
