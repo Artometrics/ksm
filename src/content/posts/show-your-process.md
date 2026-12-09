@@ -9,7 +9,7 @@ tags:
 author: "kyle-mcauliffe"
 heroImage: /images/essay/show-your-process-hero.webp
 image:
-  url: "/images/og/show-your-process.svg"
+  url: "/images/og/show-your-process.webp"
   alt: "Show Your Process — essay by Kyle McAuliffe"
 ---
 
