@@ -72,6 +72,9 @@ jobs:
           workload_identity_provider: ${{ secrets.FIREBASE_WIF_PROVIDER }}
           service_account: ${{ vars.FIREBASE_DEPLOY_SA }}
           create_credentials_file: true
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Prune old Hosting storage (ksm-510519)
+        run: node scripts/firebase-hosting-prune.mjs
       - name: Load WIF credentials for the Firebase action
         id: wif
         run: |
