@@ -28,6 +28,7 @@ function SiteChrome() {
   const { mode } = useTheme();
   const scrollRef = useRef<ScrollView>(null);
   const isHome = pathname === "/" || pathname === "/index";
+  const isNewspaperHome = isHome;
   const organizedChrome =
     pathname === "/about" ||
     pathname === "/blog" ||
@@ -73,17 +74,17 @@ function SiteChrome() {
 
   return (
     <SafeAreaView
-      className="ksm-page flex-1"
+      className={isNewspaperHome ? "ksm-page ksm-page--newspaper flex-1" : "ksm-page flex-1"}
       style={pageStyle}
       edges={["top"]}
     >
       <StatusBar style={mode === "dark" ? "light" : "dark"} />
-      <CloudSky />
+      {isNewspaperHome ? null : <CloudSky />}
       <View className="ksm-frame" style={frameStyle}>
-        <SiteSidebar />
+        {isNewspaperHome ? null : <SiteSidebar />}
         <View className="ksm-main" style={mainStyle}>
-        <SiteHeader />
-        <DesktopUtility />
+        {isNewspaperHome ? null : <SiteHeader />}
+        {isNewspaperHome ? null : <DesktopUtility />}
         <ScrollView
           ref={scrollRef}
           className="flex-1"
@@ -95,12 +96,12 @@ function SiteChrome() {
           keyboardShouldPersistTaps="handled"
         >
           <Slot />
-          <SiteFooter />
+          {isNewspaperHome ? null : <SiteFooter />}
         </ScrollView>
         </View>
       </View>
-      <MenuOverlay />
-      <MobileBottomChrome />
+      {isNewspaperHome ? null : <MenuOverlay />}
+      {isNewspaperHome ? null : <MobileBottomChrome />}
       <ViewTransitions />
     </SafeAreaView>
   );

@@ -6,7 +6,7 @@ export function DesktopUtility() {
   const pathname = usePathname();
   const { query, setQuery } = useLaunchQuery();
   const section = sectionLabel(pathname);
-  const isHome = pathname === "/" || pathname === "/index";
+  const isHome = pathname === "/launcher";
 
   return (
     <header className="ksm-utility">

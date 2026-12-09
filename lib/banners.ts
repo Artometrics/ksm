@@ -29,6 +29,13 @@ export function postBanner(post: PostLike): Banner {
   return { src: DEFAULT_BANNER };
 }
 
+/** LinkedIn and X don't render SVG share images, so point social tags at the PNG twin. */
+export function socialImage(src: string): string {
+  return src === "/images/og/show-your-process.svg"
+    ? "/images/og/show-your-process.png"
+    : src;
+}
+
 export function readingMinutes(html: string | undefined): number {
   if (!html) return 1;
   const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;

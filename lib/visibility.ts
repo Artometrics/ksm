@@ -4,6 +4,8 @@ export type HomeLayout = "editorial" | "launcher";
 
 export const siteFlags = flags as {
   homeLayout: HomeLayout;
+  /** Slug of the essay shown on the temporary newspaper-style homepage. */
+  featuredPost: string;
   showUnfinished: boolean;
   hiddenPathPrefixes: string[];
   hiddenPostSlugs: string[];

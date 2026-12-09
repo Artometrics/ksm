@@ -1,0 +1,343 @@
+/* Temporary NYT-style front page — self-hosted fonts, overrides v3 global sans */
+
+@font-face {
+  font-family: "Chomsky";
+  src: url("/fonts/Chomsky.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UnifrakturCook";
+  src: url("/fonts/UnifrakturCook-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/fonts/source-serif-4-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/fonts/source-serif-4-semibold.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces/fraunces-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces/fraunces-italic-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Beat v3.css `*:not(.ksm-wordmark) { font-family: Inter !important }` */
+.ksm-page--newspaper {
+  --newspaper-ink: #111111;
+  --newspaper-paper: #ffffff;
+  --nfp-serif: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, "Times New Roman", serif;
+  --nfp-display: "Fraunces", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --nfp-blackletter: "Chomsky", "UnifrakturCook", "Times New Roman", serif;
+  background: var(--newspaper-paper) !important;
+  color: var(--newspaper-ink) !important;
+}
+
+html:has(.ksm-page--newspaper),
+html:has(.ksm-page--newspaper) body {
+  background: #ffffff !important;
+  color: #111111 !important;
+}
+
+.ksm-page--newspaper .v3-sky,
+.ksm-page--newspaper .ksm-topbar,
+.ksm-page--newspaper .ksm-utility,
+.ksm-page--newspaper .ksm-side,
+.ksm-page--newspaper .ksm-mobile-chrome,
+.ksm-page--newspaper .ksm-footer {
+  display: none !important;
+}
+
+.ksm-page--newspaper .ksm-main {
+  padding-bottom: 0 !important;
+}
+
+.ksm-page--newspaper .ksm-frame {
+  background: #fff !important;
+}
+
+.ksm-nfp {
+  color: var(--newspaper-ink, #111);
+  background: #fff;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 20px 56px;
+  box-sizing: border-box;
+  min-height: 100%;
+}
+
+@media (min-width: 720px) {
+  .ksm-nfp {
+    padding: 32px 40px 72px;
+  }
+}
+
+.ksm-nfp-masthead {
+  text-align: center;
+  padding: 4px 0 0;
+}
+
+.ksm-nfp-nameplate {
+  padding: 0 0 12px;
+  margin: 0 0 0;
+  border-bottom: 1px solid #111;
+  box-shadow: 0 3px 0 0 #111;
+}
+
+.ksm-nfp-wordmark {
+  display: inline-block;
+  font-family: var(--nfp-blackletter) !important;
+  font-size: clamp(3rem, 11vw, 4.75rem) !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+  text-decoration: none;
+  margin: 0;
+}
+
+.ksm-nfp-wordmark:hover {
+  opacity: 0.88;
+}
+
+.ksm-nfp-monogram-s {
+  font-family: "UnifrakturCook", "Chomsky", serif !important;
+  font-size: 1.12em;
+  display: inline-block;
+  transform: translateY(0.04em);
+  letter-spacing: 0;
+}
+
+.ksm-nfp-date-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  padding: 11px 0 10px;
+  border-bottom: 1px solid #111;
+  font-family: var(--nfp-serif) !important;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant: small-caps;
+  font-feature-settings: "smcp" 1;
+  letter-spacing: 0.14em !important;
+  text-transform: lowercase;
+  color: #222;
+}
+
+.ksm-nfp-date-row time,
+.ksm-nfp-date-row .ksm-nfp-section,
+.ksm-nfp-date-row .ksm-nfp-meta {
+  font-family: inherit !important;
+  font-weight: 600 !important;
+  text-transform: lowercase;
+  font-variant: small-caps;
+}
+
+.ksm-nfp-section::before,
+.ksm-nfp-section::after {
+  content: "·";
+  margin: 0 0.45em;
+  font-variant: normal;
+  opacity: 0.85;
+}
+
+.ksm-nfp-section::before {
+  margin-left: 0;
+}
+
+.ksm-nfp-article {
+  margin-top: 28px;
+}
+
+.ksm-nfp-headline {
+  font-family: var(--nfp-display) !important;
+  font-size: clamp(1.9rem, 5.5vw, 2.85rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+  margin: 0 0 14px;
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+}
+
+.ksm-nfp-dek {
+  font-family: var(--nfp-serif) !important;
+  font-size: clamp(1.05rem, 2.5vw, 1.22rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  color: #2a2a2a !important;
+  margin: 0 0 18px;
+  max-width: 42rem;
+}
+
+.ksm-nfp-byline {
+  font-family: var(--nfp-serif) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  font-variant: small-caps;
+  font-feature-settings: "smcp" 1;
+  letter-spacing: 0.1em !important;
+  text-transform: lowercase;
+  color: #444 !important;
+  margin: 0 0 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #111;
+}
+
+.ksm-nfp-byline a {
+  color: inherit !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ksm-nfp-prose {
+  max-width: 65ch;
+  margin: 28px auto 0;
+  font-family: var(--nfp-serif) !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 1.72 !important;
+  letter-spacing: 0 !important;
+  color: #111 !important;
+}
+
+.ksm-nfp-prose p {
+  margin: 0 0 1.15em;
+  font-family: inherit !important;
+}
+
+.ksm-nfp-lede {
+  margin: 0 0 1.15em;
+}
+
+.ksm-nfp-lede::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.ksm-nfp-dropcap {
+  float: left;
+  font-family: var(--nfp-display) !important;
+  font-size: 3.55em;
+  line-height: 0.78;
+  padding: 0.08em 0.14em 0 0;
+  margin-right: 0.02em;
+  font-weight: 700 !important;
+  color: #111 !important;
+}
+
+/* Higher specificity than v3 `.ksm-page * { font-family: Inter !important }` */
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-headline,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-dek,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-byline,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose p,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose h2,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose li,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-date-row,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-foot,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-foot a {
+  font-family: var(--nfp-serif) !important;
+  letter-spacing: normal;
+}
+
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-headline,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose h2,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-dropcap {
+  font-family: var(--nfp-display) !important;
+  font-weight: 700 !important;
+}
+
+.ksm-page.ksm-page--newspaper .ksm-nfp a.ksm-nfp-wordmark,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-wordmark,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-monogram-s {
+  font-family: var(--nfp-blackletter) !important;
+  font-weight: 700 !important;
+}
+
+.ksm-nfp-prose h2 {
+  font-family: var(--nfp-display) !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  margin: 2em 0 0.75em;
+  padding-top: 1.25em;
+  border-top: 1px solid #ccc;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  color: #111 !important;
+}
+
+.ksm-nfp-prose a {
+  color: #111 !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ksm-nfp-foot {
+  margin-top: 56px;
+  padding: 22px 0 calc(24px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #111;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  justify-content: center;
+  font-family: var(--nfp-serif) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  font-variant: small-caps;
+  font-feature-settings: "smcp" 1;
+  letter-spacing: 0.12em !important;
+  text-transform: lowercase;
+}
+
+.ksm-nfp-foot a {
+  color: #555 !important;
+  text-decoration: none !important;
+  font-family: inherit !important;
+}
+
+.ksm-nfp-foot a:hover {
+  color: #111 !important;
+  text-decoration: underline !important;
+}
+
+html[data-theme="dark"] .ksm-page--newspaper,
+html[data-theme="dark"] .ksm-nfp,
+html[data-theme="dark"]:has(.ksm-page--newspaper) body {
+  background: #fff !important;
+  color: #111 !important;
+}

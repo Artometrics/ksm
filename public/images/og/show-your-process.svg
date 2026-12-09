@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <line x1="72" y1="80" x2="1128" y2="80" stroke="#111" stroke-width="1"/>
+  <text x="600" y="200" text-anchor="middle" fill="#111" font-family="UnifrakturCook, Georgia, serif" font-size="96">KSM</text>
+  <text x="600" y="280" text-anchor="middle" fill="#111" font-family="Georgia, 'Source Serif 4', serif" font-size="42">Show Your Process</text>
+  <text x="600" y="340" text-anchor="middle" fill="#444" font-family="Georgia, serif" font-size="26">Kyle McAuliffe · December 9, 2026</text>
+  <line x1="72" y1="400" x2="1128" y2="400" stroke="#111" stroke-width="1"/>
+</svg>
