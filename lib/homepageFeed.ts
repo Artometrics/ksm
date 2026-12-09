@@ -43,8 +43,14 @@ function sectionOf(post: BlogPost): string {
   return post.tags?.[0] ?? "Journal";
 }
 
+/** Art for locked "Coming soon" tiles whose posts have no art of their own. */
+const LOCKED_TILE_ART: Record<string, string> = {
+  "how-i-build-with-ai-agents": "/images/essay/ksm_a2_glyphs.webp",
+  "pantheon-dev-log": "/images/essay/ksm_a3_witchhouse.webp",
+};
+
 function tileImage(post: BlogPost): string {
-  return post.heroImage || postBanner(post).src;
+  return LOCKED_TILE_ART[post.slug] || post.heroImage || postBanner(post).src;
 }
 
 function lockedTilesFromPosts(now: Date): HomeTile[] {

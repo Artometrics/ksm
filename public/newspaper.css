@@ -782,3 +782,147 @@ html[data-theme="dark"] .ksm-nfp-hero-scrim {
 .ksm-nfp-soon-back a {
   color: var(--newspaper-ink, #111);
 }
+/* —— Dec 9: crisp monochrome ink on home, essay and launcher ——
+   Root cause: v3.css paints every h1/h2/h3 and p/li with --v3-ink (!important on headings).
+   In dark mode --v3-ink is #fbf3f2 (pale pink), while the newspaper paper stayed white,
+   so the headline and body washed out. Force pure black/white ink + paper here. */
+
+.ksm-page.ksm-page--newspaper,
+.ksm-page.ksm-page--mono {
+  --newspaper-ink: #000000;
+  --newspaper-paper: #ffffff;
+  --v3-ink: #000000;
+  --v3-muted: #1a1a1a;
+  --v3-halo: none;
+  --v2-ink: #000000;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+html:has(.ksm-page--newspaper),
+html:has(.ksm-page--newspaper) body,
+html:has(.ksm-page--mono),
+html:has(.ksm-page--mono) body {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+html[data-theme="dark"] .ksm-page.ksm-page--newspaper,
+html[data-theme="dark"] .ksm-page.ksm-page--mono {
+  --newspaper-ink: #ffffff;
+  --newspaper-paper: #000000;
+  --v3-ink: #ffffff;
+  --v3-muted: #e6e6e6;
+  --v2-ink: #ffffff;
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"]:has(.ksm-page--newspaper),
+html[data-theme="dark"]:has(.ksm-page--newspaper) body,
+html[data-theme="dark"]:has(.ksm-page--mono),
+html[data-theme="dark"]:has(.ksm-page--mono) body {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Launcher keeps its chrome; only the sky backdrop goes so the paper is plain. */
+.ksm-page--mono .v3-sky {
+  display: none !important;
+}
+
+.ksm-page.ksm-page--newspaper .ksm-frame,
+.ksm-page.ksm-page--mono .ksm-frame,
+.ksm-page.ksm-page--newspaper .ksm-nfp,
+html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-frame,
+html[data-theme="dark"] .ksm-page.ksm-page--mono .ksm-frame,
+html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
+  background: var(--newspaper-paper) !important;
+}
+
+/* Text: solid ink, no halo, no blur, no translucent fill. */
+.ksm-page.ksm-page--newspaper :is(h1, h2, h3, h4, p, li, span, a, time, button, label, figcaption, blockquote, strong, em, div.ksm-nfp),
+.ksm-page.ksm-page--mono :is(h1, h2, h3, h4, p, li, span, a, time, button, label, figcaption, blockquote, strong, em) {
+  text-shadow: none !important;
+  filter: none;
+}
+
+.ksm-page.ksm-page--newspaper .ksm-nfp :is(
+  .ksm-nfp-wordmark, .ksm-nfp-monogram-s, .ksm-nfp-datebar, .ksm-nfp-date-row, .ksm-nfp-date-row *,
+  .ksm-nfp-headline, .ksm-nfp-dek, .ksm-nfp-byline, .ksm-nfp-byline *,
+  .ksm-nfp-prose, .ksm-nfp-prose p, .ksm-nfp-prose li, .ksm-nfp-prose h2, .ksm-nfp-prose h3,
+  .ksm-nfp-prose strong, .ksm-nfp-prose em, .ksm-nfp-prose blockquote, .ksm-nfp-dropcap,
+  .ksm-nfp-tagline, .ksm-nfp-menu a, .ksm-nfp-icon-btn, .ksm-nfp-row-headline, .ksm-nfp-row-byline,
+  .ksm-nfp-grid-kicker, .ksm-nfp-foot, .ksm-nfp-foot a, .ksm-nfp-soon-kicker, .ksm-nfp-soon-title, .ksm-nfp-soon-meta
+) {
+  color: var(--newspaper-ink) !important;
+  -webkit-text-fill-color: var(--newspaper-ink) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose a {
+  color: var(--newspaper-ink) !important;
+  -webkit-text-fill-color: var(--newspaper-ink) !important;
+  text-decoration: underline;
+}
+
+/* Text that sits on top of photographs stays white with a dark scrim behind it. */
+.ksm-page.ksm-page--newspaper .ksm-nfp :is(.ksm-nfp-hero-title, .ksm-nfp-hero-dek, .ksm-nfp-tile-title, .ksm-nfp-tile-soon, .ksm-nfp-tile-lock) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 14px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Essay page hero art: full colour, full column width. */
+.ksm-nfp-post-hero {
+  margin: 22px 0 8px;
+  padding: 0;
+  border: 1px solid var(--newspaper-ink, #111);
+}
+
+.ksm-nfp-post-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: none !important;
+}
+
+/* Inline essay figures. */
+.ksm-nfp-prose figure.ksm-essay-figure {
+  margin: 1.8em 0;
+  padding: 0;
+  width: 100%;
+}
+
+.ksm-nfp-prose figure.ksm-essay-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--newspaper-ink, #111);
+  filter: none !important;
+}
+
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose figure.ksm-essay-figure figcaption {
+  margin-top: 8px;
+  font-family: var(--nfp-serif) !important;
+  font-style: italic !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  text-align: left !important;
+  color: var(--newspaper-ink) !important;
+  -webkit-text-fill-color: var(--newspaper-ink) !important;
+}
+
+.ksm-nfp-share {
+  margin-top: 32px;
+}
+
+/* Launcher top bar icons were hard-coded white (v2.css) for the sky backdrop; use ink on plain paper. */
+.ksm-page.ksm-page--mono .ksm-topbar,
+.ksm-page.ksm-page--mono .ksm-topbar *,
+.ksm-page.ksm-page--mono .ksm-tabs,
+.ksm-page.ksm-page--mono .ksm-tabs * {
+  color: var(--newspaper-ink) !important;
+  stroke: var(--newspaper-ink) !important;
+}

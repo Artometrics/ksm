@@ -50,7 +50,7 @@ function TileCard({ tile }: { tile: HomeTile }) {
 
   return (
     <a className="ksm-nfp-tile" href={tile.href}>
-      <img className="ksm-nfp-tile-img ksm-nfp-bw" src={tile.image} alt="" />
+      <img className="ksm-nfp-tile-img" src={tile.image} alt="" />
       <span className="ksm-nfp-tile-scrim" />
       <span className="ksm-nfp-tile-title">{tile.title}</span>
     </a>
@@ -136,7 +136,7 @@ export function HomeNewspaper() {
       ) : null}
 
       <a className="ksm-nfp-hero" href={heroHref}>
-        <img className="ksm-nfp-hero-img ksm-nfp-bw" src={heroSrc} alt="" />
+        <img className="ksm-nfp-hero-img" src={heroSrc} alt="" />
         <span className="ksm-nfp-hero-scrim" />
         <div className="ksm-nfp-hero-copy">
           <h1 className="ksm-nfp-hero-title">{featured.title}</h1>
@@ -176,7 +176,7 @@ export function HomeNewspaper() {
                     <span className="ksm-nfp-row-headline">{row.title}</span>
                     <span className="ksm-nfp-row-byline">by {row.author}</span>
                   </span>
-                  <img className="ksm-nfp-row-thumb ksm-nfp-bw" src={row.image} alt="" />
+                  <img className="ksm-nfp-row-thumb" src={row.image} alt="" />
                 </a>
               </li>
             ))}
