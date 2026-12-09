@@ -57,6 +57,13 @@ export default function Root({ children }: PropsWithChildren) {
           type="font/woff2"
           crossOrigin="anonymous"
         />
+        <link
+          rel="preload"
+          href="/fonts/playfair-display-900.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <link rel="stylesheet" href={css("/layout.css")} />
         <link rel="stylesheet" href={css("/pixel.css")} />
         <link rel="stylesheet" href={css("/app.css")} />
