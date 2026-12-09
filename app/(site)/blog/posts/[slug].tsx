@@ -130,8 +130,21 @@ export default function BlogPostScreen() {
         </header>
 
         <article className="ksm-nfp-article">
-          <h1 className="ksm-nfp-headline">{post.title}</h1>
-          {post.description ? <p className="ksm-nfp-dek">{post.description}</p> : null}
+          {heroArt ? (
+            <figure className="ksm-nfp-post-hero ksm-nfp-bleed ksm-nfp-shadow-box">
+              <img src={heroArt} alt={heroAlt} width={2400} height={1000} decoding="async" />
+              <span className="ksm-nfp-hero-scrim ksm-nfp-hero-scrim--banner" aria-hidden />
+              <div className="ksm-nfp-hero-copy">
+                <h1 className="ksm-nfp-hero-title">{post.title}</h1>
+                {post.description ? <p className="ksm-nfp-hero-dek">{post.description}</p> : null}
+              </div>
+            </figure>
+          ) : (
+            <>
+              <h1 className="ksm-nfp-headline">{post.title}</h1>
+              {post.description ? <p className="ksm-nfp-dek">{post.description}</p> : null}
+            </>
+          )}
           <p className="ksm-nfp-byline">
             By <a href="/about">{author === "Staff" ? "Kyle McAuliffe" : author}</a>
             {post.pubDate ? (
@@ -142,12 +155,6 @@ export default function BlogPostScreen() {
             ) : null}
           </p>
           {post.draft ? <p className="ksm-nfp-dek">Draft. Not published.</p> : null}
-
-          {heroArt ? (
-            <figure className="ksm-nfp-post-hero">
-              <img src={heroArt} alt={heroAlt} width={2400} height={1000} decoding="async" />
-            </figure>
-          ) : null}
 
           {audioSrc ? (
             <ArticleNarrationPlayer

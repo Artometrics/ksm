@@ -48,13 +48,31 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-display-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-display-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Beat v3.css `*:not(.ksm-wordmark) { font-family: Inter !important }` */
 .ksm-page--newspaper {
   --newspaper-ink: #111111;
   --newspaper-paper: #ffffff;
   --nfp-serif: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, "Times New Roman", serif;
   --nfp-display: "Fraunces", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --nfp-headline: "Playfair Display", "Fraunces", Georgia, "Times New Roman", serif;
   --nfp-blackletter: "Chomsky", "UnifrakturCook", "Times New Roman", serif;
+  --ksm-offset-shadow: #8f3fd4;
   background: var(--newspaper-paper) !important;
   color: var(--newspaper-ink) !important;
 }
@@ -409,6 +427,22 @@ html[data-theme="dark"] .ksm-nfp-featured-strip {
 
 /* —— Weekly front page (Artometrics structure, monochrome) —— */
 
+.ksm-nfp-bleed {
+  width: 100vw;
+  max-width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  box-sizing: border-box;
+}
+
+.ksm-nfp-shadow-box {
+  border: none !important;
+  box-shadow: 4px 4px 0 0 var(--ksm-offset-shadow, #8f3fd4);
+}
+
 .ksm-nfp--weekly {
   max-width: 1100px;
   padding-top: 0;
@@ -497,10 +531,9 @@ html[data-theme="dark"] .ksm-nfp-featured-strip {
 .ksm-nfp-hero {
   position: relative;
   display: block;
-  margin: 16px 0 0;
+  margin: 16px 0 4px;
   min-height: clamp(220px, 52vw, 420px);
   overflow: hidden;
-  border: 1px solid var(--newspaper-ink, #111);
   text-decoration: none;
   color: #fff !important;
 }
@@ -511,26 +544,37 @@ html[data-theme="dark"] .ksm-nfp-featured-strip {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 62% center;
 }
 
 .ksm-nfp-hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.82) 0%,
-    rgba(0, 0, 0, 0.35) 45%,
-    rgba(0, 0, 0, 0.15) 100%
-  );
+  pointer-events: none;
 }
 
-html[data-theme="dark"] .ksm-nfp-hero-scrim {
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.9) 0%,
-    rgba(0, 0, 0, 0.45) 50%,
-    rgba(0, 0, 0, 0.2) 100%
-  );
+.ksm-nfp-hero-scrim--banner {
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.18) 42%, transparent 58%),
+    linear-gradient(
+      100deg,
+      rgba(0, 0, 0, 0.88) 0%,
+      rgba(0, 0, 0, 0.58) 36%,
+      rgba(0, 0, 0, 0.14) 56%,
+      transparent 72%
+    );
+}
+
+html[data-theme="dark"] .ksm-nfp-hero-scrim--banner {
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.28) 44%, transparent 60%),
+    linear-gradient(
+      100deg,
+      rgba(0, 0, 0, 0.92) 0%,
+      rgba(0, 0, 0, 0.62) 38%,
+      rgba(0, 0, 0, 0.2) 58%,
+      transparent 74%
+    );
 }
 
 .ksm-nfp-hero-copy {
@@ -539,19 +583,21 @@ html[data-theme="dark"] .ksm-nfp-hero-scrim {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  align-items: flex-start;
   min-height: clamp(220px, 52vw, 420px);
+  max-width: min(36rem, 88%);
   padding: 20px 16px 18px;
   box-sizing: border-box;
 }
 
 .ksm-nfp-hero-title {
   margin: 0;
-  font-family: var(--nfp-condensed) !important;
-  font-size: clamp(1.65rem, 7vw, 2.75rem) !important;
-  font-weight: 400 !important;
-  line-height: 0.95 !important;
-  letter-spacing: 0.04em !important;
-  text-transform: uppercase !important;
+  font-family: var(--nfp-headline) !important;
+  font-size: clamp(1.45rem, 6.4vw, 2.65rem) !important;
+  font-weight: 900 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
@@ -559,13 +605,14 @@ html[data-theme="dark"] .ksm-nfp-hero-scrim {
 
 .ksm-nfp-hero-dek {
   margin: 10px 0 0;
-  max-width: 36rem;
-  font-family: var(--nfp-mono) !important;
-  font-size: clamp(0.65rem, 2.4vw, 0.78rem);
+  max-width: 34rem;
+  font-family: var(--nfp-serif) !important;
+  font-size: clamp(0.82rem, 2.85vw, 0.98rem);
   line-height: 1.45;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92) !important;
+  letter-spacing: 0.01em;
+  font-weight: 400 !important;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.94) !important;
 }
 
 .ksm-nfp-grid-section {
@@ -604,9 +651,9 @@ html[data-theme="dark"] .ksm-nfp-hero-scrim {
   display: block;
   aspect-ratio: 1;
   overflow: hidden;
-  border: 1px solid var(--newspaper-ink, #111);
   text-decoration: none;
   color: #fff !important;
+  box-shadow: 4px 4px 0 0 var(--ksm-offset-shadow, #8f3fd4);
 }
 
 .ksm-nfp-tile--locked {
@@ -809,6 +856,7 @@ html:has(.ksm-page--mono) body {
 
 html[data-theme="dark"] .ksm-page.ksm-page--newspaper,
 html[data-theme="dark"] .ksm-page.ksm-page--mono {
+  --ksm-offset-shadow: #c77dff;
   --newspaper-ink: #ffffff;
   --newspaper-paper: #000000;
   --v3-ink: #ffffff;
@@ -874,37 +922,68 @@ html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 14px rgba(0, 0, 0, 0.55) !important;
 }
 
-/* Essay page hero art: full colour, full column width. */
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-hero-title {
+  font-family: var(--nfp-headline) !important;
+  font-weight: 900 !important;
+}
+
+/* Essay banner: full-bleed, title overlay (witch house stays visible on the right). */
 .ksm-nfp-post-hero {
-  margin: 22px 0 8px;
+  position: relative;
+  margin: 0 0 4px;
   padding: 0;
-  border: 1px solid var(--newspaper-ink, #111);
+  min-height: clamp(240px, 56vw, 480px);
+  overflow: hidden;
 }
 
 .ksm-nfp-post-hero img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
   filter: none !important;
+}
+
+.ksm-nfp-post-hero .ksm-nfp-hero-copy {
+  min-height: clamp(240px, 56vw, 480px);
+}
+
+.ksm-nfp-article:has(.ksm-nfp-post-hero) {
+  margin-top: 14px;
+}
+
+.ksm-nfp-article:has(.ksm-nfp-post-hero) .ksm-nfp-byline {
+  margin-top: 14px;
 }
 
 /* Inline essay figures. */
 .ksm-nfp-prose figure.ksm-essay-figure {
   margin: 1.8em 0;
   padding: 0;
-  width: 100%;
+  width: 100vw;
+  max-width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
 }
 
 .ksm-nfp-prose figure.ksm-essay-figure img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--newspaper-ink, #111);
   filter: none !important;
+  box-shadow: 4px 4px 0 0 var(--ksm-offset-shadow, #8f3fd4);
 }
 
 .ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose figure.ksm-essay-figure figcaption {
-  margin-top: 8px;
+  margin: 8px auto 0;
+  padding: 0 20px;
+  max-width: 65ch;
   font-family: var(--nfp-serif) !important;
   font-style: italic !important;
   font-size: 14px !important;

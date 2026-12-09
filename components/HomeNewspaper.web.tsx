@@ -135,9 +135,9 @@ export function HomeNewspaper() {
         </nav>
       ) : null}
 
-      <a className="ksm-nfp-hero" href={heroHref}>
+      <a className="ksm-nfp-hero ksm-nfp-bleed ksm-nfp-shadow-box" href={heroHref}>
         <img className="ksm-nfp-hero-img" src={heroSrc} alt="" />
-        <span className="ksm-nfp-hero-scrim" />
+        <span className="ksm-nfp-hero-scrim ksm-nfp-hero-scrim--banner" aria-hidden />
         <div className="ksm-nfp-hero-copy">
           <h1 className="ksm-nfp-hero-title">{featured.title}</h1>
           {featured.description ? (
