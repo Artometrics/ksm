@@ -32,7 +32,7 @@ async function api(url, { method = "GET", body } = {}) {
     json = { raw: text };
   }
   if (!res.ok) {
-    throw new Error(`${method} ${path} → ${res.status}: ${text.slice(0, 500)}`);
+    throw new Error(`${method} ${url} → ${res.status}: ${text.slice(0, 500)}`);
   }
   return json;
 }
@@ -62,8 +62,12 @@ async function main() {
     console.log("deleted channel", id);
   }
 
-  const liveRelease = (await api(`${SITE_BASE}/releases?pageSize=1&orderBy=createTime desc`))
-    .releases?.[0];
+  const liveReleases =
+    (await api(`${PROJECT_BASE}/channels/live/releases?pageSize=50`)).releases ?? [];
+  liveReleases.sort(
+    (a, b) => Date.parse(b.createTime ?? 0) - Date.parse(a.createTime ?? 0),
+  );
+  const liveRelease = liveReleases[0];
   const liveVersionName = liveRelease?.version?.name ?? "";
   const liveVersionId = liveVersionName.split("/").pop() ?? "";
 
