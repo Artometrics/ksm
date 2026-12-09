@@ -91,10 +91,7 @@ async function main() {
   for (const v of versions) {
     const id = v.name?.split("/").pop();
     if (!id || keep.has(id)) continue;
-    await api(`${PROJECT_BASE}/versions/${id}?update_mask=status`, {
-      method: "PATCH",
-      body: { status: "DELETED" },
-    });
+    await api(`${PROJECT_BASE}/versions/${id}`, { method: "DELETE" });
     deleted.versions.push(id);
     console.log("deleted version", id);
   }
