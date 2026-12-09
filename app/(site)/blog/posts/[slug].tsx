@@ -147,12 +147,6 @@ export default function BlogPostScreen() {
           )}
           <p className="ksm-nfp-byline">
             By <a href="/about">{author === "Staff" ? "Kyle McAuliffe" : author}</a>
-            {post.pubDate ? (
-              <>
-                {" "}
-                · <time dateTime={post.pubDate}>{formatDate(post.pubDate)}</time>
-              </>
-            ) : null}
           </p>
           {post.draft ? <p className="ksm-nfp-dek">Draft. Not published.</p> : null}
 
