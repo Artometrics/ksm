@@ -43,7 +43,7 @@ async function listAllVersions() {
   do {
     const q = new URLSearchParams({ pageSize: "100" });
     if (pageToken) q.set("pageToken", pageToken);
-    const data = await api(`/versions?${q}`);
+    const data = await api(`${PROJECT_BASE}/versions?${q}`);
     versions.push(...(data.versions ?? []));
     pageToken = data.nextPageToken;
   } while (pageToken);
@@ -53,16 +53,17 @@ async function listAllVersions() {
 async function main() {
   const deleted = { channels: [], versions: [] };
 
-  const channels = (await api("/channels")).channels ?? [];
+  const channels = (await api(`${PROJECT_BASE}/channels`)).channels ?? [];
   for (const ch of channels) {
     const id = ch.name?.split("/").pop() ?? "";
     if (!id || id === "live") continue;
-    await api(`/channels/${id}`, { method: "DELETE" });
+    await api(`${PROJECT_BASE}/channels/${id}`, { method: "DELETE" });
     deleted.channels.push(id);
     console.log("deleted channel", id);
   }
 
-  const liveRelease = (await api("/channels/live/releases?pageSize=1")).releases?.[0];
+  const liveRelease = (await api(`${SITE_BASE}/releases?pageSize=1&orderBy=createTime desc`))
+    .releases?.[0];
   const liveVersionName = liveRelease?.version?.name ?? "";
   const liveVersionId = liveVersionName.split("/").pop() ?? "";
 
@@ -86,7 +87,7 @@ async function main() {
   for (const v of versions) {
     const id = v.name?.split("/").pop();
     if (!id || keep.has(id)) continue;
-    await api(`/versions/${id}?update_mask=status`, {
+    await api(`${PROJECT_BASE}/versions/${id}?update_mask=status`, {
       method: "PATCH",
       body: { status: "DELETED" },
     });
