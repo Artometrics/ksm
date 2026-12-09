@@ -2,6 +2,7 @@ import { getBlogPost, formatAuthorName, formatDate } from "@/lib/content";
 import { siteFlags } from "@/lib/visibility";
 import { readingMinutes } from "@/lib/banners";
 import { prepareBody } from "@/lib/anchors";
+import { newspaperBodyHtml } from "@/lib/newspaperBody";
 
 export function HomeNewspaper() {
   const post = getBlogPost(siteFlags.featuredPost);
@@ -18,19 +19,25 @@ export function HomeNewspaper() {
 
   const author = post.author ? formatAuthorName(String(post.author)) : "Kyle McAuliffe";
   const minutes = readingMinutes(post.body);
-  const body = prepareBody(post.body);
+  const body = newspaperBodyHtml(prepareBody(post.body));
   const dateLabel = post.pubDate ? formatDate(post.pubDate) : "";
 
   return (
     <div className="ksm-nfp">
       <header className="ksm-nfp-masthead">
-        <a href="/" className="ksm-nfp-wordmark" aria-label="Kyle McAuliffe home">
-          KSM
-        </a>
+        <div className="ksm-nfp-nameplate">
+          <a
+            href="/"
+            className="ksm-wordmark ksm-nfp-wordmark"
+            aria-label="Kyle McAuliffe home"
+          >
+            K<span className="ksm-nfp-monogram-s">S</span>M
+          </a>
+        </div>
         <div className="ksm-nfp-date-row">
           <time dateTime={post.pubDate ?? undefined}>{dateLabel}</time>
           <span className="ksm-nfp-section">Essay</span>
-          <span>{minutes} min read</span>
+          <span className="ksm-nfp-meta">{minutes} min read</span>
         </div>
       </header>
 
