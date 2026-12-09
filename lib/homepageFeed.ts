@@ -1,0 +1,146 @@
+import { getAllBlogPosts, getBlogPosts, type BlogPost } from "@/lib/content";
+import { postBanner } from "@/lib/banners";
+import { formatComingLabel, isPostComingSoon } from "@/lib/postGate";
+import { siteFlags } from "@/lib/visibility";
+
+export type ComingSoonTeaser = {
+  title: string;
+  section?: string;
+  releaseDate?: string;
+  image?: string;
+  slug?: string;
+};
+
+export type HomeTile =
+  | {
+      kind: "open";
+      key: string;
+      title: string;
+      section: string;
+      href: string;
+      image: string;
+    }
+  | {
+      kind: "locked";
+      key: string;
+      title: string;
+      section: string;
+      image: string;
+      comingLabel: string;
+    };
+
+export type HomeStoryRow = {
+  key: string;
+  title: string;
+  section: string;
+  dateLabel: string;
+  href: string;
+  image: string;
+  author: string;
+};
+
+function sectionOf(post: BlogPost): string {
+  return post.tags?.[0] ?? "Journal";
+}
+
+function tileImage(post: BlogPost): string {
+  return post.heroImage || postBanner(post).src;
+}
+
+function lockedTilesFromPosts(now: Date): HomeTile[] {
+  return getAllBlogPosts()
+    .filter((p) => isPostComingSoon(p, now))
+    .sort((a, b) => (a.title || "").localeCompare(b.title || ""))
+    .map((post) => ({
+      kind: "locked" as const,
+      key: `post-${post.slug}`,
+      title: post.title,
+      section: sectionOf(post),
+      image: tileImage(post),
+      comingLabel: formatComingLabel(post.releaseDate ?? null),
+    }));
+}
+
+function lockedTilesFromTeasers(existingSlugs: Set<string>): HomeTile[] {
+  const teasers = siteFlags.comingSoonTeasers ?? [];
+  return teasers
+    .filter((t) => !t.slug || !existingSlugs.has(t.slug))
+    .map((t, i) => ({
+      kind: "locked" as const,
+      key: `teaser-${t.slug ?? i}`,
+      title: t.title,
+      section: t.section ?? "Journal",
+      image: t.image ?? "/images/textures/v2/default-banner.jpg",
+      comingLabel: formatComingLabel(t.releaseDate ?? null),
+    }));
+}
+
+export function getHomeSectionLabel(tiles: HomeTile[]): string {
+  const sections = tiles.map((t) => t.section).filter(Boolean);
+  if (!sections.length) return "Journal";
+  const counts = new Map<string, number>();
+  for (const s of sections) counts.set(s, (counts.get(s) ?? 0) + 1);
+  let best = sections[0];
+  let bestN = 0;
+  for (const [s, n] of counts) {
+    if (n > bestN) {
+      best = s;
+      bestN = n;
+    }
+  }
+  return best;
+}
+
+export function getHomeTiles(now = new Date()): HomeTile[] {
+  const lockedFromPosts = lockedTilesFromPosts(now);
+  const slugSet = new Set(
+    getAllBlogPosts()
+      .filter((p) => isPostComingSoon(p, now))
+      .map((p) => p.slug),
+  );
+  const lockedTeasers = lockedTilesFromTeasers(slugSet);
+  const locked = [...lockedFromPosts, ...lockedTeasers];
+
+  const featured = siteFlags.featuredPost;
+  const openPosts = getBlogPosts()
+    .filter((p) => p.slug !== featured)
+    .slice(0, 4)
+    .map((post) => ({
+      kind: "open" as const,
+      key: `open-${post.slug}`,
+      title: post.title,
+      section: sectionOf(post),
+      href: `/blog/posts/${post.slug}`,
+      image: tileImage(post),
+    }));
+
+  return [...locked, ...openPosts];
+}
+
+export function getHomeStoryRows(now = new Date()): HomeStoryRow[] {
+  const featured = siteFlags.featuredPost;
+  const tileSlugs = new Set(
+    getHomeTiles(now)
+      .filter((t) => t.kind === "open")
+      .map((t) => t.href.replace("/blog/posts/", "")),
+  );
+
+  return getBlogPosts()
+    .filter((p) => p.slug !== featured && !tileSlugs.has(p.slug))
+    .map((post) => ({
+      key: post.slug,
+      title: post.title,
+      section: sectionOf(post),
+      dateLabel: post.pubDate
+        ? new Intl.DateTimeFormat("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+            timeZone: "UTC",
+          }).format(new Date(post.pubDate))
+        : "",
+      href: `/blog/posts/${post.slug}`,
+      image: tileImage(post),
+      author: "Kyle McAuliffe",
+    }));
+}

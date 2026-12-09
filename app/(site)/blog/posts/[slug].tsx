@@ -21,6 +21,8 @@ import { CoverHero, RowList, ShareRow, V3Icon } from "@/components/V3";
 import { getCatalog } from "@/lib/catalog";
 import { prepareBody } from "@/lib/anchors";
 import { creditLine, postBanner, readingMinutes, socialImage } from "@/lib/banners";
+import { isPostComingSoon } from "@/lib/postGate";
+import { ComingSoonPost } from "@/components/ComingSoonPost";
 
 export async function generateStaticParams() {
   return getAllBlogPosts()
@@ -63,6 +65,10 @@ export default function BlogPostScreen() {
         </div>
       </>
     );
+  }
+
+  if (isPostComingSoon(post)) {
+    return <ComingSoonPost title={post.title} releaseDate={post.releaseDate} />;
   }
 
   const adjacent = getAdjacentPosts(post.slug);

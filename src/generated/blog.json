@@ -4,6 +4,7 @@
     "title": "Breaking down complex ui patterns",
     "slug": "1",
     "pubDate": "2025-01-01T00:00:00.000Z",
+    "releaseDate": null,
     "description": "A guide to understanding and implementing advanced user interface concepts.",
     "heroImage": "/images/thumbnails/1.jpg",
     "image": {
@@ -29,6 +30,7 @@
     "title": "Human-centered engineering for web applications",
     "slug": "10",
     "pubDate": "2025-01-10T00:00:00.000Z",
+    "releaseDate": null,
     "description": "Focusing on the user while solving complex engineering problems in design.",
     "heroImage": "/images/thumbnails/10.jpg",
     "image": {
@@ -54,6 +56,7 @@
     "title": "Crafting user experiences with precision",
     "slug": "2",
     "pubDate": "2025-01-02T00:00:00.000Z",
+    "releaseDate": null,
     "description": "Exploring the intersection of engineering and design to create intuitive user interfaces.",
     "heroImage": "/images/thumbnails/2.jpg",
     "image": {
@@ -79,6 +82,7 @@
     "title": "The art of balancing beauty and function",
     "slug": "3",
     "pubDate": "2025-01-03T00:00:00.000Z",
+    "releaseDate": null,
     "description": "How to approach design engineering to deliver visually stunning yet functional products.",
     "heroImage": "/images/thumbnails/3.jpg",
     "image": {
@@ -104,6 +108,7 @@
     "title": "Design systems as a foundation for success",
     "slug": "4",
     "pubDate": "2025-01-04T00:00:00.000Z",
+    "releaseDate": null,
     "description": "How to build scalable and reusable design systems for web development.",
     "heroImage": "/images/thumbnails/4.jpg",
     "image": {
@@ -129,6 +134,7 @@
     "title": "Optimizing UI/UX for performance",
     "slug": "5",
     "pubDate": "2025-01-05T00:00:00.000Z",
+    "releaseDate": null,
     "description": "Techniques for designing interfaces that are fast, responsive, and user-friendly.",
     "heroImage": "/images/thumbnails/5.jpg",
     "image": {
@@ -154,6 +160,7 @@
     "title": "Accessibility in design engineering",
     "slug": "6",
     "pubDate": "2025-01-06T00:00:00.000Z",
+    "releaseDate": null,
     "description": "Why inclusive design is the cornerstone of successful digital products.",
     "heroImage": "/images/thumbnails/6.jpg",
     "image": {
@@ -179,6 +186,7 @@
     "title": "From wireframes to prototypes",
     "slug": "7",
     "pubDate": "2025-01-06T00:00:00.000Z",
+    "releaseDate": null,
     "description": "Step-by-step workflows to transition smoothly from design concepts to functional prototypes.",
     "heroImage": "/images/thumbnails/7.jpg",
     "image": {
@@ -204,6 +212,7 @@
     "title": "Engineering elegant web designs",
     "slug": "8",
     "pubDate": "2025-01-08T00:00:00.000Z",
+    "releaseDate": null,
     "description": "Best practices for merging engineering precision with creative design.",
     "heroImage": "/images/thumbnails/8.jpg",
     "image": {
@@ -229,6 +238,7 @@
     "title": "UI trends to watch in 2025",
     "slug": "9",
     "pubDate": "2025-01-09T00:00:00.000Z",
+    "releaseDate": null,
     "description": "Exploring the latest innovations shaping user interface and user experience design.",
     "heroImage": "/images/thumbnails/9.jpg",
     "image": {
@@ -254,6 +264,7 @@
     "title": "Fact-checking Cardinal Ep 7",
     "slug": "fact-checking-cardinal-ep-7",
     "pubDate": "2026-10-30T00:00:00.000Z",
+    "releaseDate": null,
     "description": "What the Cardinal repo records about episode 7. Not an independent check of the history.",
     "heroImage": "/images/og/fact-checking-cardinal-ep-7.svg",
     "image": {
@@ -280,6 +291,7 @@
     "title": "How I build with AI agents",
     "slug": "how-i-build-with-ai-agents",
     "pubDate": "2026-10-30T00:00:00.000Z",
+    "releaseDate": null,
     "description": "What the Dawn README and the 30 October 2026 hosting commit actually say.",
     "heroImage": "/images/og/how-i-build-with-ai-agents.svg",
     "image": {
@@ -306,6 +318,7 @@
     "title": "January 2025 moodboard",
     "slug": "moodboard-2025-01",
     "pubDate": "2025-01-07T00:00:00.000Z",
+    "releaseDate": null,
     "description": "Two references kept in January.",
     "heroImage": "/images/moodboard/months/2025-01.svg",
     "image": {
@@ -331,6 +344,7 @@
     "title": "April 2025 moodboard",
     "slug": "moodboard-2025-04",
     "pubDate": "2025-04-12T00:00:00.000Z",
+    "releaseDate": null,
     "description": "166 references kept in April.",
     "heroImage": "/images/moodboard/months/2025-04.svg",
     "image": {
@@ -356,6 +370,7 @@
     "title": "May 2025 moodboard",
     "slug": "moodboard-2025-05",
     "pubDate": "2025-05-07T00:00:00.000Z",
+    "releaseDate": null,
     "description": "13 references kept in May.",
     "heroImage": "/images/moodboard/months/2025-05.svg",
     "image": {
@@ -381,6 +396,7 @@
     "title": "July 2025 moodboard",
     "slug": "moodboard-2025-07",
     "pubDate": "2025-07-12T00:00:00.000Z",
+    "releaseDate": null,
     "description": "231 references kept in July.",
     "heroImage": "/images/moodboard/months/2025-07.svg",
     "image": {
@@ -406,6 +422,7 @@
     "title": "August 2025 moodboard",
     "slug": "moodboard-2025-08",
     "pubDate": "2025-08-01T00:00:00.000Z",
+    "releaseDate": null,
     "description": "760 references kept in August.",
     "heroImage": "/images/moodboard/months/2025-08.svg",
     "image": {
@@ -431,6 +448,7 @@
     "title": "December 2025 moodboard",
     "slug": "moodboard-2025-12",
     "pubDate": "2025-12-01T00:00:00.000Z",
+    "releaseDate": null,
     "description": "486 references kept in December.",
     "heroImage": "/images/moodboard/months/2025-12.svg",
     "image": {
@@ -456,6 +474,7 @@
     "title": "Pantheon dev log",
     "slug": "pantheon-dev-log",
     "pubDate": "2026-10-30T00:00:00.000Z",
+    "releaseDate": null,
     "description": "Where the Pantheon report lives in the Artometrics repo and on the public site.",
     "heroImage": "/images/og/pantheon-dev-log.svg",
     "image": {
@@ -482,6 +501,7 @@
     "title": "Show Your Process: What a Disney Movie Taught Me About AI Art",
     "slug": "show-your-process",
     "pubDate": "2026-12-09T00:00:00.000Z",
+    "releaseDate": null,
     "description": "On Hexed, Artometrics, and why documenting your process protects your work and your legacy.",
     "heroImage": "/images/og/show-your-process.svg",
     "image": {
@@ -507,6 +527,7 @@
     "title": "The Economics of Finally Making a Video",
     "slug": "the-economics-of-finally-making-a-video",
     "pubDate": "2026-11-29T00:00:00.000Z",
+    "releaseDate": null,
     "description": "Why the unfinished project is always the expensive one",
     "heroImage": "",
     "tags": [
@@ -528,6 +549,7 @@
     "title": "Cardinal: trailer v0.1, 1-minute recap, Promontory, and plot grid",
     "slug": "weekend-work-cardinal",
     "pubDate": "2026-11-28T00:00:00.000Z",
+    "releaseDate": null,
     "description": "Weekend samples for Cardinal: a 1080p trailer draft, a one-minute Book 1 recap, a one-minute Promontory scene, and Plot Grid v3.",
     "heroImage": "/media/weekend-2026-11-29/cardinal-trailer-v0.1.jpg",
     "image": {
@@ -555,6 +577,7 @@
     "title": "Draft: Deloitte review cut (placeholder voice, not for publication)",
     "slug": "weekend-work-deloitte-draft",
     "pubDate": "2026-11-28T00:00:00.000Z",
+    "releaseDate": null,
     "description": "A 16:9 and 9:16 review cut of the Economic Artist Deloitte piece. Placeholder voice. Not for publication.",
     "heroImage": "/media/weekend-2026-11-29/deloitte-draft-16x9.jpg",
     "image": {
@@ -581,6 +604,7 @@
     "title": "Hair visualizer: locked-off slow motion in B&W and a blue stack",
     "slug": "weekend-work-hair-visualizer",
     "pubDate": "2026-11-28T00:00:00.000Z",
+    "releaseDate": null,
     "description": "A 7.52-second locked-off hair clip, slowed, in black-and-white and as a blue-over-B&W stack, in 9:16.",
     "heroImage": "/media/weekend-2026-11-29/hair-bw-9x16.jpg",
     "image": {
@@ -607,6 +631,7 @@
     "title": "Prism & Pollen covers and spreads (on hold)",
     "slug": "weekend-work-magazine-covers",
     "pubDate": "2026-11-28T00:00:00.000Z",
+    "releaseDate": null,
     "description": "A text record of cover and spread mockups made on November 28. The cover batch is on hold, and the images are not posted.",
     "heroImage": "",
     "tags": [
@@ -629,6 +654,7 @@
     "title": "Weekend Work: Cardinal Trailer, Aesthetic Visualizers & Magazine Covers",
     "slug": "weekend-work-nov-27-29-2026",
     "pubDate": "2026-11-29T00:00:00.000Z",
+    "releaseDate": null,
     "description": "A noindex roundup of work from November 27–29, 2026, with a short article for each project.",
     "heroImage": "/media/weekend-2026-11-29/cardinal-trailer-v0.1.jpg",
     "image": {
@@ -656,6 +682,7 @@
     "title": "Artometrics sample posts, revision 2",
     "slug": "weekend-work-sample-posts",
     "pubDate": "2026-11-28T00:00:00.000Z",
+    "releaseDate": null,
     "description": "The approved starting post style: Beethoven news cards and a six-slide full-bleed carousel, plus credits.",
     "heroImage": "/media/weekend-2026-11-29/posts/contact-sheet-revision-2.jpg",
     "image": {
@@ -682,6 +709,7 @@
     "title": "Trinity Look style guide and six sample ads",
     "slug": "weekend-work-trinity-look",
     "pubDate": "2026-11-28T00:00:00.000Z",
+    "releaseDate": null,
     "description": "A short luxury style-guide set and six sample stills made on November 28, 2026.",
     "heroImage": "/media/weekend-2026-11-29/trinity/trinity-look-contact.jpg",
     "image": {
@@ -708,6 +736,7 @@
     "title": "Who Writes Your Legacy?",
     "slug": "who-writes-your-legacy",
     "pubDate": "2026-11-29T00:00:00.000Z",
+    "releaseDate": null,
     "description": "A Reflection on Grace & AI in the Castle of Two Kings",
     "heroImage": "/media/who-writes-your-legacy/tower-of-london.jpg",
     "image": {

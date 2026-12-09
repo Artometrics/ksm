@@ -1,11 +1,9 @@
 import { Text, View } from "react-native";
 import { Link } from "expo-router";
-import { getBlogPost, formatAuthorName, formatDate } from "@/lib/content";
+import { getBlogPost } from "@/lib/content";
 import { siteFlags } from "@/lib/visibility";
-import { readingMinutes } from "@/lib/banners";
-import { prepareBody } from "@/lib/anchors";
 
-/** Native fallback — full newspaper layout on web via HomeNewspaper.web.tsx */
+/** Native fallback — weekly front page layout on web via HomeNewspaper.web.tsx */
 export function HomeNewspaper() {
   const post = getBlogPost(siteFlags.featuredPost);
   if (!post) {
@@ -13,26 +11,22 @@ export function HomeNewspaper() {
       <View>
         <Text>Featured post not found.</Text>
         <Link href="/blog">
-          <Text>Journal</Text>
+          <Text>Blog</Text>
         </Link>
       </View>
     );
   }
-  const author = post.author ? formatAuthorName(String(post.author)) : "Kyle McAuliffe";
-  const minutes = readingMinutes(post.body);
-  const body = prepareBody(post.body);
 
   return (
-    <View>
+    <View style={{ padding: 16 }}>
       <Text accessibilityRole="header">KSM</Text>
-      <Text>{post.title}</Text>
-      <Text>
-        {author}
-        {post.pubDate ? ` · ${formatDate(post.pubDate)}` : ""} · {minutes} min read
-      </Text>
+      <Link href={`/blog/posts/${post.slug}`}>
+        <Text>{post.title}</Text>
+      </Link>
       <Text>{post.description}</Text>
-      {/* Web renders semantic HTML in HomeNewspaper.web.tsx */}
-      <Text>{body.replace(/<[^>]+>/g, " ")}</Text>
+      <Link href="/blog">
+        <Text>Blog</Text>
+      </Link>
     </View>
   );
 }

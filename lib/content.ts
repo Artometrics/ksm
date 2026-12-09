@@ -34,6 +34,16 @@ export function formatDate(iso: string | null) {
   }).format(date);
 }
 
+/** Masthead date bar, e.g. Wed, Dec 9, 2026 (styled uppercase in CSS). */
+export function formatDateBar(now = new Date()) {
+  return new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(now);
+}
+
 const hiddenIds = new Set<string>(hiddenBlogIds);
 
 export function isHiddenPlaceholder(post: BlogPost) {

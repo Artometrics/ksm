@@ -17,5 +17,22 @@
     "pantheon-dev-log",
     "weekend-work-deloitte-draft",
     "weekend-work-magazine-covers"
+  ],
+  "comingSoonTeasers": [
+    {
+      "title": "How I build with AI agents",
+      "section": "Apps",
+      "slug": "how-i-build-with-ai-agents"
+    },
+    {
+      "title": "Pantheon dev log",
+      "section": "Games",
+      "slug": "pantheon-dev-log"
+    },
+    {
+      "title": "Draft: Deloitte review cut (placeholder voice, not for publication)",
+      "section": "Weekend work",
+      "slug": "weekend-work-deloitte-draft"
+    }
   ]
 }

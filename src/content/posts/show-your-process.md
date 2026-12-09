@@ -7,6 +7,7 @@ draft: false
 tags:
   - Essay
 author: "kyle-mcauliffe"
+heroImage: /images/og/show-your-process.png
 image:
   url: "/images/og/show-your-process.svg"
   alt: "Show Your Process — essay by Kyle McAuliffe"

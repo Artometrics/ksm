@@ -84,11 +84,17 @@ const blog = listFiles(postsDir).map((file) => {
         ? image
         : rewriteAssetUrl(data.heroImage ?? "");
 
+  const releaseDate =
+    typeof data.releaseDate === "string" && data.releaseDate.trim()
+      ? data.releaseDate.trim()
+      : null;
+
   return {
     id,
     title: data.title,
     slug,
     pubDate: data.pubDate ? new Date(data.pubDate).toISOString() : null,
+    releaseDate,
     description: data.description ?? "",
     heroImage,
     image,

@@ -35,6 +35,41 @@ Unlisted page at **`/bio`**. Edit `data/bio.ts`.
 
 See [AGENTS.md](./AGENTS.md) for routing and guardrails.
 
+## Weekly front page
+
+The home route (`/`) is a monochrome newspaper-style front page: date bar, hero tile, section grid, and story rows. Configuration lives in `data/siteFlags.json` and post front matter.
+
+### Swap the featured post
+
+1. Set `featuredPost` in `data/siteFlags.json` to the post `slug` you want in the hero (for example `"show-your-process"`).
+2. In that post’s markdown front matter, set `heroImage` to the banner you want behind the headline (public path, e.g. `heroImage: /images/og/show-your-process.png`). If omitted, the build falls back to `image` / banner art.
+3. Run `npm run content` and reload. The hero links to `/blog/posts/<slug>`.
+
+### Schedule a piece with `releaseDate`
+
+Add an optional `releaseDate` in front matter as `YYYY-MM-DD`. Before that calendar day (UTC), the post:
+
+- Appears on the homepage grid as a **locked** tile (blurred, grayscale, lock icon, “Coming Mon D” or “Coming soon”).
+- Serves a **Coming soon** page at `/blog/posts/<slug>` instead of the essay body.
+
+Posts listed in `hiddenPostSlugs` behave the same way (no delete—hide only). Set `showUnfinished: true` locally to preview everything.
+
+### Add a teaser without a markdown file
+
+Use `comingSoonTeasers` in `data/siteFlags.json`: an array of objects:
+
+```json
+{
+  "title": "Working title",
+  "section": "Journal",
+  "releaseDate": "2026-12-20",
+  "image": "/images/textures/v2/default-banner.jpg",
+  "slug": "optional-slug-when-no-file"
+}
+```
+
+Teasers with a `slug` that matches an existing post are ignored (the post file wins). Leave `releaseDate` out for a plain “Coming soon” label.
+
 ## Moodboard
 
 `/moodboard` is Kyle’s 2025 reference board: a journal of months and a library of the same pieces. The page reads `src/generated/moodboard.json`, which `npm run content` rebuilds from the CSVs.
