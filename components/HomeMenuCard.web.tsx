@@ -12,6 +12,15 @@ type Props = {
   external?: boolean;
 };
 
+/** Mobile portrait cards: scale type by label length so nothing clips the plaque. */
+function menuLabelFitClass(label: string): string {
+  const n = label.replace(/\s+/g, "").length;
+  if (n <= 4) return "ksm-nfp-menu-card__label--fit-short";
+  if (n <= 7) return "ksm-nfp-menu-card__label--fit-mid";
+  if (n <= 10) return "ksm-nfp-menu-card__label--fit-long";
+  return "ksm-nfp-menu-card__label--fit-xlong";
+}
+
 export function HomeMenuCard({
   href,
   label,
@@ -51,7 +60,7 @@ export function HomeMenuCard({
             height={42}
           />
         ) : null}
-        <span className="ksm-nfp-menu-card__label">{label}</span>
+        <span className={`ksm-nfp-menu-card__label ${menuLabelFitClass(label)}`}>{label}</span>
       </span>
     </a>
   );
