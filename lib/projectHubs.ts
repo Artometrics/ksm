@@ -111,7 +111,7 @@ export const KSM_HOME_PROJECTS: ProjectHub[] = [
     slug: "rainfall-health",
     title: "Rainfall Health",
     menuLabel: "Rainfall Health",
-    menuSpan: 3,
+    menuSpan: 1,
     copy:
       "I work at Rainfall Health, where I run the website. That's where I built these skills, and I keep practicing them on my own projects and with the company.",
     markClass: "ksm-nfp-hub--rainfall",
@@ -122,7 +122,7 @@ export const KSM_HOME_PROJECTS: ProjectHub[] = [
     slug: "dwts",
     title: "Data with the Stars",
     menuLabel: "Data with the Stars",
-    menuSpan: 3,
+    menuSpan: 1,
     copy:
       "Unofficial Dancing with the Stars fan stats: seasons, couples, scores, songs and judges.",
     markClass: "ksm-nfp-hub--dwts",

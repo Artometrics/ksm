@@ -1683,7 +1683,8 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr)) minmax(0, 0.72fr) minmax(0, 0.72fr) minmax(0, 0.68fr);
+  grid-auto-rows: minmax(0, 1fr);
+  align-content: stretch;
   gap: 8px;
 }
 
@@ -1729,8 +1730,8 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
   position: absolute;
   inset: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: stretch;
   overflow: hidden;
   pointer-events: none;
   background: var(--menu-card-fill, var(--menu-card-base, #1a1a1a));
@@ -1738,12 +1739,11 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
 
 .ksm-nfp-menu-card__svg {
   display: block;
-  flex: 0 0 auto;
+  flex: 1 1 auto;
+  width: 100%;
   height: 100%;
-  width: auto;
-  max-width: 100%;
-  min-width: min(100%, calc(100% * 10 / 14));
-  aspect-ratio: 10 / 14;
+  min-width: 0;
+  min-height: 0;
 }
 
 .ksm-nfp-menu-card__inset {
@@ -1823,44 +1823,59 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
   font-size: var(--menu-card-font-size-nav, clamp(22px, 6.4vw, 34px));
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
+  /* Big type like Gotha: viewport-scaled (~80% plaque width), not cqw on narrow cards */
   .ksm-nfp-menu-card__label {
-    font-size: min(34px, 9.5cqw, 14cqh) !important;
+    font-size: clamp(26px, 8.5vw, 40px) !important;
+    line-height: 1.04;
+    max-width: 80%;
+    margin-inline: auto;
+    white-space: normal;
+    text-wrap: balance;
   }
 
-  .ksm-nfp-menu-card--gotha .ksm-nfp-menu-card__label {
-    font-size: clamp(28px, 9vw, 40px) !important;
+  .ksm-nfp-menu-card--gotha .ksm-nfp-menu-card__label,
+  .ksm-nfp-menu-card--tara .ksm-nfp-menu-card__label {
+    font-size: clamp(28px, 9vw, 42px) !important;
   }
 
   .ksm-nfp-menu-card--cardinal .ksm-nfp-menu-card__label,
+  .ksm-nfp-menu-card--nav .ksm-nfp-menu-card__label {
+    font-size: clamp(26px, 8.5vw, 40px) !important;
+  }
+
   .ksm-nfp-menu-card--pantheon .ksm-nfp-menu-card__label,
-  .ksm-nfp-menu-card--ballpark .ksm-nfp-menu-card__label,
-  .ksm-nfp-menu-card--artometrics .ksm-nfp-menu-card__label {
-    font-size: min(18px, 7.4cqw, 11.5cqh) !important;
-    letter-spacing: 0.006em;
-    line-height: 1.12;
-    white-space: nowrap;
-  }
-
-  .ksm-nfp-menu-card--tara .ksm-nfp-menu-card__label {
-    font-size: min(38px, 12cqw, 15cqh) !important;
-    white-space: nowrap;
-  }
-
-  .ksm-nfp-menu-card--launcher .ksm-nfp-menu-card__label {
-    font-size: min(22px, 8cqw, 12cqh) !important;
+  .ksm-nfp-menu-card--ballpark .ksm-nfp-menu-card__label {
+    font-size: clamp(19px, 6.4vw, 30px) !important;
     letter-spacing: 0.02em;
-    white-space: nowrap;
+    line-height: 1.08;
+  }
+
+  .ksm-nfp-menu-card--artometrics .ksm-nfp-menu-card__label {
+    font-size: clamp(18px, 5.8vw, 28px) !important;
+    letter-spacing: 0.015em;
+    line-height: 1.06;
+  }
+
+  .ksm-nfp-menu-card--rainfall .ksm-nfp-menu-card__label,
+  .ksm-nfp-menu-card--dwts .ksm-nfp-menu-card__label {
+    font-size: clamp(14px, 4.6vw, 22px) !important;
+    letter-spacing: 0.06em;
+    line-height: 1.08;
+  }
+
+  .ksm-nfp-menu-card--rainfall .ksm-nfp-menu-card__glyph {
+    width: min(38%, clamp(28px, 10vw, 44px));
   }
 
   .ksm-nfp-menu-card--full .ksm-nfp-menu-card__label {
-    font-size: clamp(20px, 5.8vw, 30px) !important;
+    font-size: clamp(26px, 8.5vw, 40px) !important;
   }
 
   .ksm-nfp-menu-card__plaque {
-    width: min(92%, 100%);
-    max-width: 92%;
-    padding: 0.34em 0.26em 0.38em;
+    width: min(88%, 100%);
+    max-width: 88%;
+    padding: 0.36em 0.28em 0.4em;
   }
 }
 
