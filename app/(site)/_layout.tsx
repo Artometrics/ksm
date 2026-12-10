@@ -19,6 +19,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { CloudSky } from "@/components/CloudSky";
 import { MenuOverlay } from "@/components/MenuOverlay";
 import { ChromeProvider, useChrome } from "@/lib/chrome";
+import { isProjectHubSlug } from "@/lib/projectHubs";
 import { LaunchQueryProvider } from "@/lib/launchQuery";
 import { ThemeProvider, useTheme } from "@/lib/theme";
 
@@ -29,9 +30,9 @@ function SiteChrome() {
   const scrollRef = useRef<ScrollView>(null);
   const isHome = pathname === "/" || pathname === "/index";
   const isBlogPost = pathname.startsWith("/blog/posts/");
-  const isProjectHub = /^\/projects\/(rainfall-health|artometrics|cardinal|pantheon)\/?$/.test(
-    pathname,
-  );
+  const hubSlugMatch = pathname.match(/^\/projects\/([^/]+)\/?$/);
+  const isProjectHub =
+    hubSlugMatch != null && isProjectHubSlug(decodeURIComponent(hubSlugMatch[1]));
   const isLauncher = pathname === "/launcher";
   const isOneScreenNewspaper = isHome || isProjectHub;
   // Monochrome newspaper shell: home, project hubs, and blog posts (the essay).

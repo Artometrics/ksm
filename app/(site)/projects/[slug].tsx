@@ -7,7 +7,7 @@ import { projectBanner } from "@/lib/banners";
 import { PageSeo } from "@/components/PageSeo";
 import { ProjectConceptPage } from "@/components/ProjectConceptPage";
 import { ProjectHubNewspaper } from "@/components/ProjectHubNewspaper";
-import { getProjectHub, isProjectHubSlug, PROJECT_HUB_SLUGS } from "@/lib/projectHubs";
+import { getProjectHub, hubOverridesEssay, PROJECT_HUB_SLUGS } from "@/lib/projectHubs";
 import projectsJson from "@/data/projects.json";
 import {
   CONCEPT_PAGE_SLUGS,
@@ -23,11 +23,15 @@ export async function generateStaticParams() {
   const hubs = PROJECT_HUB_SLUGS.map((slug) => ({ slug }));
   const concept = Array.from(
     new Set(
-      [...CONCEPT_PAGE_SLUGS, ...allEssaySlugs()].filter((slug) => !isProjectHubSlug(slug)),
+      [...CONCEPT_PAGE_SLUGS, ...allEssaySlugs()].filter((slug) => !hubOverridesEssay(slug)),
     ),
   ).map((slug) => ({ slug }));
   const rest = projectsJson
-    .filter((item) => !CONCEPT_PAGE_SLUGS.includes(item.id as (typeof CONCEPT_PAGE_SLUGS)[number]))
+    .filter(
+      (item) =>
+        !CONCEPT_PAGE_SLUGS.includes(item.id as (typeof CONCEPT_PAGE_SLUGS)[number]) &&
+        !hubOverridesEssay(item.id),
+    )
     .map((item) => ({ slug: item.id }));
   return [...hubs, ...concept, ...rest];
 }
@@ -93,7 +97,7 @@ export default function ProjectDetailScreen() {
   const project = getProjectById(slug);
   const heading = essay ?? conceptPage;
 
-  if (heading && !isProjectHubSlug(slug)) {
+  if (heading && !hubOverridesEssay(slug)) {
     return (
       <>
         <Head>

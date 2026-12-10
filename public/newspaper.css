@@ -1440,18 +1440,54 @@ html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
   color: var(--newspaper-ink, #111) !important;
 }
 
+.ksm-nfp-menu-panels {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+}
+
 .ksm-nfp-menu-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  flex: 1 1 auto;
-  align-content: start;
+  gap: 6px;
   min-height: 0;
 }
 
+.ksm-nfp-menu-grid--projects {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex: 1 1 auto;
+  align-content: center;
+}
+
+.ksm-nfp-menu-grid--nav {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex: 0 0 auto;
+}
+
 .ksm-nfp-menu-tile {
-  min-height: 72px;
+  min-height: 44px;
   aspect-ratio: 1;
+  max-height: min(17.5dvh, 76px);
+  padding: 4px 6px !important;
+  font-size: 11px !important;
+  line-height: 1.15 !important;
+  border-radius: 12px !important;
+  border-width: 2px !important;
+}
+
+.ksm-nfp-menu-tile--full {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  max-height: 44px;
+  min-height: 40px;
+}
+
+.ksm-nfp-menu-tile--nav {
+  aspect-ratio: auto;
+  max-height: 44px;
+  min-height: 40px;
 }
 
 .ksm-nfp-menu-results {
@@ -1519,6 +1555,26 @@ html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
 .ksm-nfp-hub--pantheon .ksm-nfp-hub-mark-wrap {
   --ksm-offset-shadow: #c9a227;
   background: linear-gradient(165deg, #252016 0%, #100e08 100%);
+}
+
+.ksm-nfp-hub--gotha .ksm-nfp-hub-mark-wrap {
+  --ksm-offset-shadow: #6b4a9e;
+  background: linear-gradient(165deg, #120a1a 0%, #050308 100%);
+}
+
+.ksm-nfp-hub--ballpark .ksm-nfp-hub-mark-wrap {
+  --ksm-offset-shadow: #2d6a4f;
+  background: linear-gradient(165deg, #0d1f16 0%, #050a08 100%);
+}
+
+.ksm-nfp-hub--tara .ksm-nfp-hub-mark-wrap {
+  --ksm-offset-shadow: #c9a0b8;
+  background: linear-gradient(165deg, #2a1520 0%, #10080c 100%);
+}
+
+.ksm-nfp-hub--dwts .ksm-nfp-hub-mark-wrap {
+  --ksm-offset-shadow: #7b4bb9;
+  background: linear-gradient(165deg, #1a1030 0%, #08050f 100%);
 }
 
 .ksm-nfp-hub-mark {
@@ -1596,6 +1652,22 @@ html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
 
 .ksm-nfp-hub--pantheon .ksm-nfp-hub-enter {
   box-shadow: 0 5px 0 0 #c9a227;
+}
+
+.ksm-nfp-hub--gotha .ksm-nfp-hub-enter {
+  box-shadow: 0 5px 0 0 #6b4a9e;
+}
+
+.ksm-nfp-hub--ballpark .ksm-nfp-hub-enter {
+  box-shadow: 0 5px 0 0 #2d6a4f;
+}
+
+.ksm-nfp-hub--tara .ksm-nfp-hub-enter {
+  box-shadow: 0 5px 0 0 #c9a0b8;
+}
+
+.ksm-nfp-hub--dwts .ksm-nfp-hub-enter {
+  box-shadow: 0 5px 0 0 #7b4bb9;
 }
 
 html[data-theme="dark"] .ksm-nfp-hub-enter {
