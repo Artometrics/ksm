@@ -37,7 +37,8 @@ export type HomeProjectTile =
       title: string;
       section: string;
       href: string;
-      image: string;
+      image?: string;
+      letterMark?: string;
       markClass?: string;
     }
   | {
@@ -45,7 +46,8 @@ export type HomeProjectTile =
       key: string;
       title: string;
       section: string;
-      image: string;
+      image?: string;
+      letterMark?: string;
       markClass?: string;
     };
 
@@ -127,7 +129,7 @@ export function getHomeProjectTiles(): HomeProjectTile[] {
       title: "Rainfall Health",
       section: HOME_PROJECT_SECTION,
       href: "https://rainfallhealth.com",
-      image: "/images/brand/rainfall-health-logo-primary.svg",
+      image: "/images/brand/rainfall-r-mark.svg",
       markClass: "ksm-nfp-tile--rainfall",
     },
     {
@@ -144,7 +146,7 @@ export function getHomeProjectTiles(): HomeProjectTile[] {
       key: "cardinal",
       title: "Cardinal",
       section: HOME_PROJECT_SECTION,
-      image: "/images/brand/cardinal-c-mark.svg",
+      letterMark: "C",
       markClass: "ksm-nfp-tile--cardinal",
     },
     {

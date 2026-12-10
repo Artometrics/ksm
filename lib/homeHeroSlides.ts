@@ -34,5 +34,15 @@ export function getHomeHeroSlides(featured: BlogPost): HomeHeroSlide[] {
       href: "https://artometrics.com/gta-6-leak",
       external: true,
     },
+    {
+      key: "franchise",
+      category: "ANALYSIS",
+      title: "FRANCHISE: Merchandise Owns the Ledger",
+      description:
+        "As of 10 November 2026, Wikipedia's franchise list sums 140 properties to $1,460.1 billion. Merchandise is 55.6%. Pokémon, at $130.7 billion, is larger than Star Wars and the MCU combined.",
+      image: "/images/brand/franchise-hero.png",
+      href: "https://artometrics.com/franchise",
+      external: true,
+    },
   ];
 }

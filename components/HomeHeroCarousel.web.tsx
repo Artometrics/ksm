@@ -110,24 +110,31 @@ export function HomeHeroCarousel({ slides }: Props) {
               </a>
             ))}
           </div>
+          {count > 1 ? (
+            <div
+              className="ksm-nfp-hero-dots ksm-nfp-hero-dots--overlay"
+              role="tablist"
+              aria-label="Choose featured story"
+            >
+              {slides.map((slide, i) => (
+                <button
+                  key={slide.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === index}
+                  aria-label={`${slide.category}: ${slide.title}`}
+                  className={`ksm-nfp-hero-dot${i === index ? " ksm-nfp-hero-dot--active" : ""}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    go(i);
+                  }}
+                />
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
-
-      {count > 1 ? (
-        <div className="ksm-nfp-hero-dots" role="tablist" aria-label="Choose featured story">
-          {slides.map((slide, i) => (
-            <button
-              key={slide.key}
-              type="button"
-              role="tab"
-              aria-selected={i === index}
-              aria-label={`${slide.category}: ${slide.title}`}
-              className={`ksm-nfp-hero-dot${i === index ? " ksm-nfp-hero-dot--active" : ""}`}
-              onClick={() => go(i)}
-            />
-          ))}
-        </div>
-      ) : null}
     </div>
   );
 }

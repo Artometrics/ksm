@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react-native";
-import { getBlogPost, formatDateBar, formatDateBarIso } from "@/lib/content";
+import { getBlogPost } from "@/lib/content";
 import { siteFlags } from "@/lib/visibility";
 import { useTheme } from "@/lib/theme";
 import { getHomeHeroSlides } from "@/lib/homeHeroSlides";
@@ -32,7 +32,13 @@ function ProjectTileCard({ tile }: { tile: HomeProjectTile }) {
   const body = (
     <>
       <span className="ksm-nfp-tile-bg" aria-hidden />
-      <img className="ksm-nfp-tile-mark" src={tile.image} alt="" />
+      {tile.letterMark ? (
+        <span className="ksm-nfp-tile-letter" aria-hidden>
+          {tile.letterMark}
+        </span>
+      ) : tile.image ? (
+        <img className="ksm-nfp-tile-mark" src={tile.image} alt="" />
+      ) : null}
       <span className="ksm-nfp-tile-scrim ksm-nfp-tile-scrim--mark" />
       <span className="ksm-nfp-tile-title">{tile.title}</span>
       {tile.kind === "project-soon" ? (
@@ -66,15 +72,8 @@ function ProjectTileCard({ tile }: { tile: HomeProjectTile }) {
 
 export function HomeNewspaper() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [dateBar, setDateBar] = useState(() => formatDateBar());
-  const [dateBarIso, setDateBarIso] = useState(() => formatDateBarIso());
   const featured = getBlogPost(siteFlags.featuredPost);
   const projectTiles = getHomeProjectTiles();
-
-  useEffect(() => {
-    setDateBar(formatDateBar());
-    setDateBarIso(formatDateBarIso());
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -99,11 +98,7 @@ export function HomeNewspaper() {
   const heroSlides = getHomeHeroSlides(featured);
 
   return (
-    <div className="ksm-nfp ksm-nfp--weekly">
-      <div className="ksm-nfp-datebar">
-        <time dateTime={dateBarIso}>{dateBar}</time>
-      </div>
-
+    <div className="ksm-nfp ksm-nfp--weekly ksm-nfp--fit-screen">
       <header className="ksm-nfp-top">
         <button
           type="button"
@@ -148,12 +143,6 @@ export function HomeNewspaper() {
           ))}
         </div>
       </section>
-
-      <footer className="ksm-nfp-foot" aria-label="Site">
-        <a href="/blog">Blog</a>
-        <a href="/about">About</a>
-        <a href="/launcher">Launcher</a>
-      </footer>
     </div>
   );
 }
