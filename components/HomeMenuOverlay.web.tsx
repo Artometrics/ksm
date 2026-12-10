@@ -59,7 +59,7 @@ export function HomeMenuOverlay({ open, onClose }: Props) {
           <X size={18} color="currentColor" strokeWidth={1.6} />
           <span>Close</span>
         </button>
-        <label className="ksm-nfp-menu-box ksm-nfp-menu-search">
+        <div className="ksm-nfp-menu-search">
           <Search size={18} color="currentColor" strokeWidth={1.6} />
           <input
             ref={inputRef}
@@ -70,7 +70,7 @@ export function HomeMenuOverlay({ open, onClose }: Props) {
             enterKeyHint="search"
             onChange={(e) => setQ(e.target.value)}
           />
-        </label>
+        </div>
         <button
           type="button"
           className="ksm-nfp-menu-box"

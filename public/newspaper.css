@@ -1048,6 +1048,17 @@ html[data-theme="dark"] .ksm-nfp-tile--mark {
   transform: translate(-50%, -56%);
 }
 
+.ksm-nfp-tile--cardinal .ksm-nfp-tile-mark,
+.ksm-nfp-tile--pantheon .ksm-nfp-tile-mark {
+  top: 50%;
+  left: 50%;
+  width: 64%;
+  height: 58%;
+  transform: translate(-50%, -54%);
+  object-fit: contain;
+  object-position: center;
+}
+
 .ksm-nfp-tile--rainfall .ksm-nfp-tile-mark {
   width: 74%;
   height: 74%;
@@ -1576,23 +1587,47 @@ html[data-theme="dark"] .ksm-nfp-menu-box {
 }
 
 .ksm-nfp-menu-search {
+  display: flex;
+  align-items: center;
   justify-content: flex-start;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 2px solid currentColor;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  outline: none !important;
   text-transform: none;
   letter-spacing: 0;
   font-family: var(--nfp-serif) !important;
   font-weight: 400;
 }
 
+html[data-theme="dark"] .ksm-nfp-menu-search {
+  background: #000000 !important;
+}
+
 .ksm-nfp-menu-search input {
   flex: 1;
   min-width: 0;
-  border: 0;
-  outline: 0;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
   background: transparent;
   color: inherit;
   font: inherit;
   font-size: 16px;
   min-height: 40px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ksm-nfp-menu-search:focus-within {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .ksm-nfp-menu-search input::placeholder {
@@ -1602,10 +1637,6 @@ html[data-theme="dark"] .ksm-nfp-menu-box {
 @media (max-width: 400px) {
   .ksm-nfp-menu-box span {
     display: none;
-  }
-
-  .ksm-nfp-menu-search span {
-    display: inline;
   }
 
   .ksm-nfp-menu-box {

@@ -1,5 +1,5 @@
 import type { ProjectHub } from "@/lib/projectHubs";
-import { NfpTileMark } from "@/components/NfpTileMarks.web";
+import { nfpTileMarkSrc } from "@/lib/nfpTileMarks";
 
 type Props = {
   hub: ProjectHub;
@@ -25,7 +25,7 @@ export function ProjectHubNewspaper({ hub }: Props) {
           {hub.logoSrc ? (
             <img className="ksm-nfp-hub-mark" src={hub.logoSrc} alt="" />
           ) : hub.markId ? (
-            <NfpTileMark mark={hub.markId} className="ksm-nfp-hub-mark-svg" />
+            <img className="ksm-nfp-hub-mark" src={nfpTileMarkSrc(hub.markId)} alt="" />
           ) : hub.letterMark ? (
             <span className={`ksm-nfp-hub-letter ${hub.letterClass ?? ""}`} aria-hidden>
               {hub.letterMark}
