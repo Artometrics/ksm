@@ -1,17 +1,12 @@
 import { useEffect, useState } from "react";
-import { Menu, Moon, Sun, X } from "lucide-react-native";
+import { Menu, Moon, Sun } from "lucide-react-native";
 import { getBlogPost } from "@/lib/content";
 import { siteFlags } from "@/lib/visibility";
 import { useTheme } from "@/lib/theme";
 import { getHomeHeroSlides } from "@/lib/homeHeroSlides";
 import { getHomeProjectTiles, type HomeProjectTile } from "@/lib/homepageFeed";
 import { HomeHeroCarousel } from "@/components/HomeHeroCarousel.web";
-
-const NAV_LINKS = [
-  { href: "/blog", label: "Blog" },
-  { href: "/about", label: "About" },
-  { href: "/launcher", label: "Launcher" },
-] as const;
+import { HomeMenuOverlay } from "@/components/HomeMenuOverlay.web";
 
 function ThemeToggle() {
   const { mode, toggle } = useTheme();
@@ -29,44 +24,21 @@ function ThemeToggle() {
 }
 
 function ProjectTileCard({ tile }: { tile: HomeProjectTile }) {
-  const body = (
-    <>
+  return (
+    <a
+      className={`ksm-nfp-tile ksm-nfp-tile--mark ksm-nfp-tile--logo-only ksm-nfp-zine-surface ${tile.markClass ?? ""}`}
+      href={tile.href}
+      aria-label={tile.title}
+    >
       <span className="ksm-nfp-tile-bg" aria-hidden />
       {tile.letterMark ? (
-        <span className="ksm-nfp-tile-letter" aria-hidden>
+        <span className={`ksm-nfp-tile-letter ${tile.letterClass ?? ""}`} aria-hidden>
           {tile.letterMark}
         </span>
       ) : tile.image ? (
         <img className="ksm-nfp-tile-mark" src={tile.image} alt="" />
       ) : null}
-      <span className="ksm-nfp-tile-scrim ksm-nfp-tile-scrim--mark" />
-      <span className="ksm-nfp-tile-title">{tile.title}</span>
-      {tile.kind === "project-soon" ? (
-        <span className="ksm-nfp-tile-soon">Coming soon</span>
-      ) : null}
-    </>
-  );
-
-  if (tile.kind === "project-link") {
-    return (
-      <a
-        className={`ksm-nfp-tile ksm-nfp-tile--mark ksm-nfp-zine-surface ${tile.markClass ?? ""}`}
-        href={tile.href}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {body}
-      </a>
-    );
-  }
-
-  return (
-    <div
-      className={`ksm-nfp-tile ksm-nfp-tile--mark ksm-nfp-zine-surface ${tile.markClass ?? ""} ksm-nfp-tile--soon`}
-      aria-disabled="true"
-    >
-      {body}
-    </div>
+    </a>
   );
 }
 
@@ -98,51 +70,41 @@ export function HomeNewspaper() {
   const heroSlides = getHomeHeroSlides(featured);
 
   return (
-    <div className="ksm-nfp ksm-nfp--weekly ksm-nfp--fit-screen">
-      <header className="ksm-nfp-top">
-        <button
-          type="button"
-          className="ksm-nfp-icon-btn"
-          aria-expanded={menuOpen}
-          aria-controls="ksm-nfp-menu"
-          aria-label={menuOpen ? "Close menu" : "Open section menu"}
-          onClick={() => setMenuOpen((v) => !v)}
-        >
-          {menuOpen ? (
-            <X size={22} color="currentColor" strokeWidth={1.75} />
-          ) : (
+    <>
+      <div className="ksm-nfp ksm-nfp--weekly ksm-nfp--fit-screen">
+        <header className="ksm-nfp-top">
+          <button
+            type="button"
+            className="ksm-nfp-icon-btn"
+            aria-expanded={menuOpen}
+            aria-controls="ksm-nfp-menu-overlay"
+            aria-label="Open section menu"
+            onClick={() => setMenuOpen(true)}
+          >
             <Menu size={22} color="currentColor" strokeWidth={1.75} />
-          )}
-        </button>
+          </button>
 
-        <div className="ksm-nfp-brand">
-          <a href="/" className="ksm-wordmark ksm-nfp-wordmark" aria-label="Kyle McAuliffe home">
-            K<span className="ksm-nfp-monogram-s">S</span>M
-          </a>
-        </div>
-
-        <ThemeToggle />
-      </header>
-
-      {menuOpen ? (
-        <nav id="ksm-nfp-menu" className="ksm-nfp-menu" aria-label="Sections">
-          {NAV_LINKS.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
-              {item.label}
+          <div className="ksm-nfp-brand">
+            <a href="/" className="ksm-wordmark ksm-nfp-wordmark" aria-label="Kyle McAuliffe home">
+              K<span className="ksm-nfp-monogram-s">S</span>M
             </a>
-          ))}
-        </nav>
-      ) : null}
+          </div>
 
-      <HomeHeroCarousel slides={heroSlides} />
+          <ThemeToggle />
+        </header>
 
-      <section className="ksm-nfp-grid-section" aria-label="Projects">
-        <div className="ksm-nfp-tile-grid">
-          {projectTiles.map((tile) => (
-            <ProjectTileCard key={tile.key} tile={tile} />
-          ))}
-        </div>
-      </section>
-    </div>
+        <HomeHeroCarousel slides={heroSlides} />
+
+        <section className="ksm-nfp-grid-section" aria-label="Projects">
+          <div className="ksm-nfp-tile-grid">
+            {projectTiles.map((tile) => (
+              <ProjectTileCard key={tile.key} tile={tile} />
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <HomeMenuOverlay open={menuOpen} onClose={() => setMenuOpen(false)} />
+    </>
   );
 }
