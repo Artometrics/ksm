@@ -576,16 +576,21 @@ html[data-theme="dark"] .ksm-nfp-featured-strip {
 
 .ksm-nfp-hero-carousel {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .ksm-nfp-hero-viewport {
   overflow: hidden;
+  width: 100%;
+  max-width: 100%;
   border-radius: inherit;
 }
 
 .ksm-nfp-hero-track {
   display: flex;
-  width: 100%;
+  max-width: none;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
@@ -601,9 +606,11 @@ html[data-theme="dark"] .ksm-nfp-featured-strip {
 }
 
 .ksm-nfp-hero-slide {
-  flex: 0 0 100%;
-  width: 100%;
+  flex: 0 0 calc(100% / var(--hero-slides, 2));
+  width: calc(100% / var(--hero-slides, 2));
+  min-width: 0;
   margin: 0;
+  box-sizing: border-box;
 }
 
 .ksm-nfp-hero-kicker {
@@ -809,25 +816,49 @@ html[data-theme="dark"] .ksm-nfp-tile--rainfall .ksm-nfp-tile-bg {
 
 .ksm-nfp-tile-mark {
   position: absolute;
-  top: 42%;
+  top: 46%;
   left: 50%;
-  width: 62%;
-  height: 62%;
-  transform: translate(-50%, -50%);
+  width: 52%;
+  height: 40%;
+  transform: translate(-50%, -62%);
   object-fit: contain;
   object-position: center;
   filter: none !important;
 }
 
 .ksm-nfp-tile--cardinal .ksm-nfp-tile-mark {
-  inset: 20%;
-  max-width: 58%;
-  max-height: 58%;
+  width: 44%;
+  height: 38%;
+  transform: translate(-50%, -60%);
 }
 
 .ksm-nfp-tile--pantheon .ksm-nfp-tile-mark {
-  inset: 18%;
-  filter: invert(0) !important;
+  width: 46%;
+  height: 38%;
+  transform: translate(-50%, -62%);
+}
+
+html[data-theme="dark"] .ksm-nfp-tile--pantheon .ksm-nfp-tile-mark {
+  filter: invert(1) brightness(1.08) !important;
+}
+
+.ksm-nfp-tile--rainfall .ksm-nfp-tile-mark {
+  top: 46%;
+  width: 64%;
+  height: auto;
+  max-height: 38%;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  transform: translate(-50%, -62%);
+}
+
+html[data-theme="light"] .ksm-nfp-tile--rainfall .ksm-nfp-tile-mark {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .ksm-nfp-tile-scrim--mark {

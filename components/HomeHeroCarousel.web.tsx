@@ -69,7 +69,8 @@ export function HomeHeroCarousel({ slides }: Props) {
   return (
     <div className="ksm-nfp-hero-carousel-wrap">
       <div
-        className="ksm-nfp-hero-carousel ksm-nfp-bleed ksm-nfp-zine-surface"
+        className="ksm-nfp-hero-carousel ksm-nfp-zine-surface"
+        style={{ ["--hero-slides" as string]: String(count) }}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
@@ -81,7 +82,10 @@ export function HomeHeroCarousel({ slides }: Props) {
         >
           <div
             className={`ksm-nfp-hero-track${reducedMotion ? " ksm-nfp-hero-track--instant" : ""}`}
-            style={{ transform: `translate3d(-${index * 100}%, 0, 0)` }}
+            style={{
+              width: `${count * 100}%`,
+              transform: `translate3d(-${(index * 100) / count}%, 0, 0)`,
+            }}
           >
             {slides.map((slide) => (
               <a
