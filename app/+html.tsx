@@ -52,6 +52,34 @@ export default function Root({ children }: PropsWithChildren) {
         />
         <link
           rel="preload"
+          href="/fonts/Anton-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/UnifrakturCook-Bold.ttf"
+          as="font"
+          type="font/ttf"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/UnifrakturMaguntia-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/Cinzel-700-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
           href="/fonts/fraunces/fraunces-latin.woff2"
           as="font"
           type="font/woff2"
