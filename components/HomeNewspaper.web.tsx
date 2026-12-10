@@ -1,15 +1,11 @@
 import { useEffect, useState } from "react";
-import { Menu, Lock, SunMoon, X } from "lucide-react-native";
+import { Menu, Moon, Sun, X } from "lucide-react-native";
 import { getBlogPost, formatDateBar } from "@/lib/content";
 import { siteFlags } from "@/lib/visibility";
-import { postBanner } from "@/lib/banners";
 import { useTheme } from "@/lib/theme";
-import {
-  getHomeSectionLabel,
-  getHomeStoryRows,
-  getHomeTiles,
-  type HomeTile,
-} from "@/lib/homepageFeed";
+import { getHomeHeroSlides } from "@/lib/homeHeroSlides";
+import { getHomeProjectTiles, type HomeProjectTile } from "@/lib/homepageFeed";
+import { HomeHeroCarousel } from "@/components/HomeHeroCarousel.web";
 
 const NAV_LINKS = [
   { href: "/blog", label: "Blog" },
@@ -17,10 +13,9 @@ const NAV_LINKS = [
   { href: "/launcher", label: "Launcher" },
 ] as const;
 
-const TAGLINE = "essays · work · signal";
-
 function ThemeToggle() {
   const { mode, toggle } = useTheme();
+  const Icon = mode === "dark" ? Sun : Moon;
   return (
     <button
       type="button"
@@ -28,32 +23,44 @@ function ThemeToggle() {
       onClick={toggle}
       aria-label={mode === "dark" ? "Switch to light theme" : "Switch to dark theme"}
     >
-      <SunMoon size={20} color="currentColor" strokeWidth={1.75} />
+      <Icon size={20} color="currentColor" strokeWidth={1.75} />
     </button>
   );
 }
 
-function TileCard({ tile }: { tile: HomeTile }) {
-  if (tile.kind === "locked") {
+function ProjectTileCard({ tile }: { tile: HomeProjectTile }) {
+  const body = (
+    <>
+      <span className="ksm-nfp-tile-bg" aria-hidden />
+      <img className="ksm-nfp-tile-mark" src={tile.image} alt="" />
+      <span className="ksm-nfp-tile-scrim ksm-nfp-tile-scrim--mark" />
+      <span className="ksm-nfp-tile-title">{tile.title}</span>
+      {tile.kind === "project-soon" ? (
+        <span className="ksm-nfp-tile-soon">Coming soon</span>
+      ) : null}
+    </>
+  );
+
+  if (tile.kind === "project-link") {
     return (
-      <div className="ksm-nfp-tile ksm-nfp-tile--locked" aria-disabled="true">
-        <img className="ksm-nfp-tile-img ksm-nfp-bw" src={tile.image} alt="" />
-        <span className="ksm-nfp-tile-scrim" />
-        <span className="ksm-nfp-tile-lock" aria-hidden>
-          <Lock size={18} color="currentColor" strokeWidth={2} />
-        </span>
-        <span className="ksm-nfp-tile-title">{tile.title}</span>
-        <span className="ksm-nfp-tile-soon">{tile.comingLabel}</span>
-      </div>
+      <a
+        className={`ksm-nfp-tile ksm-nfp-tile--mark ksm-nfp-zine-surface ${tile.markClass ?? ""}`}
+        href={tile.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {body}
+      </a>
     );
   }
 
   return (
-    <a className="ksm-nfp-tile" href={tile.href}>
-      <img className="ksm-nfp-tile-img" src={tile.image} alt="" />
-      <span className="ksm-nfp-tile-scrim" />
-      <span className="ksm-nfp-tile-title">{tile.title}</span>
-    </a>
+    <div
+      className={`ksm-nfp-tile ksm-nfp-tile--mark ksm-nfp-zine-surface ${tile.markClass ?? ""} ksm-nfp-tile--soon`}
+      aria-disabled="true"
+    >
+      {body}
+    </div>
   );
 }
 
@@ -61,9 +68,7 @@ export function HomeNewspaper() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dateBar, setDateBar] = useState(() => formatDateBar());
   const featured = getBlogPost(siteFlags.featuredPost);
-  const tiles = getHomeTiles();
-  const sectionLabel = getHomeSectionLabel(tiles);
-  const stories = getHomeStoryRows();
+  const projectTiles = getHomeProjectTiles();
 
   useEffect(() => {
     setDateBar(formatDateBar());
@@ -89,9 +94,7 @@ export function HomeNewspaper() {
     );
   }
 
-  const heroSrc =
-    featured.heroImage || postBanner(featured).src;
-  const heroHref = `/blog/posts/${featured.slug}`;
+  const heroSlides = getHomeHeroSlides(featured);
 
   return (
     <div className="ksm-nfp ksm-nfp--weekly">
@@ -119,7 +122,6 @@ export function HomeNewspaper() {
           <a href="/" className="ksm-wordmark ksm-nfp-wordmark" aria-label="Kyle McAuliffe home">
             K<span className="ksm-nfp-monogram-s">S</span>M
           </a>
-          <p className="ksm-nfp-tagline">{TAGLINE}</p>
         </div>
 
         <ThemeToggle />
@@ -135,61 +137,15 @@ export function HomeNewspaper() {
         </nav>
       ) : null}
 
-      <a className="ksm-nfp-hero ksm-nfp-bleed ksm-nfp-shadow-box" href={heroHref}>
-        <img className="ksm-nfp-hero-img" src={heroSrc} alt="" />
-        <span className="ksm-nfp-hero-scrim ksm-nfp-hero-scrim--banner" aria-hidden />
-        <div className="ksm-nfp-hero-copy">
-          <h1 className="ksm-nfp-hero-title">{featured.title}</h1>
-          {featured.description ? (
-            <p className="ksm-nfp-hero-dek">{featured.description}</p>
-          ) : null}
+      <HomeHeroCarousel slides={heroSlides} />
+
+      <section className="ksm-nfp-grid-section" aria-label="Projects">
+        <div className="ksm-nfp-tile-grid">
+          {projectTiles.map((tile) => (
+            <ProjectTileCard key={tile.key} tile={tile} />
+          ))}
         </div>
-      </a>
-
-      {tiles.length ? (
-        <section className="ksm-nfp-grid-section" aria-labelledby="ksm-nfp-grid-heading">
-          <h2 id="ksm-nfp-grid-heading" className="ksm-nfp-grid-kicker">
-            {sectionLabel} →
-          </h2>
-          <div className="ksm-nfp-tile-grid">
-            {tiles.map((tile) => (
-              <TileCard key={tile.key} tile={tile} />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {stories.length ? (
-        <section className="ksm-nfp-rows" aria-labelledby="ksm-nfp-rows-heading">
-          <h2 id="ksm-nfp-rows-heading" className="visually-hidden">
-            Recent articles
-          </h2>
-          <ul className="ksm-nfp-row-list">
-            {stories.map((row) => (
-              <li key={row.key}>
-                <a className="ksm-nfp-row" href={row.href}>
-                  <span className="ksm-nfp-row-text">
-                    <span className="ksm-nfp-row-meta">
-                      {row.section}
-                      {row.dateLabel ? ` · ${row.dateLabel}` : ""}
-                    </span>
-                    <span className="ksm-nfp-row-headline">{row.title}</span>
-                    <span className="ksm-nfp-row-byline">by {row.author}</span>
-                  </span>
-                  <img className="ksm-nfp-row-thumb" src={row.image} alt="" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {stories.length ? (
-        <div className="ksm-nfp-featured-strip" role="presentation">
-          <span>Featured Articles</span>
-          <span>{stories.length} Articles</span>
-        </div>
-      ) : null}
+      </section>
 
       <footer className="ksm-nfp-foot" aria-label="Site">
         <a href="/blog">Blog</a>
