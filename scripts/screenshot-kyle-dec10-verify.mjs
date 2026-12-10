@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { webkit } from "playwright";
+import { chromium } from "playwright";
 
 const OUT = process.env.OUT || "/opt/cursor/artifacts";
 const base = process.env.BASE || "https://kylesmcauliffe.com";
@@ -17,7 +17,7 @@ const viewports = [
 ];
 
 mkdirSync(OUT, { recursive: true });
-const browser = await webkit.launch();
+const browser = await chromium.launch();
 
 async function shot(page, name) {
   const out = join(OUT, name);
