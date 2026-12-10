@@ -6,6 +6,8 @@ import { CoverHero, LinkGrid, ShareRow } from "@/components/V3";
 import { projectBanner } from "@/lib/banners";
 import { PageSeo } from "@/components/PageSeo";
 import { ProjectConceptPage } from "@/components/ProjectConceptPage";
+import { ProjectHubNewspaper } from "@/components/ProjectHubNewspaper";
+import { getProjectHub, isProjectHubSlug, PROJECT_HUB_SLUGS } from "@/lib/projectHubs";
 import projectsJson from "@/data/projects.json";
 import {
   CONCEPT_PAGE_SLUGS,
@@ -18,11 +20,16 @@ import { paramString } from "@/lib/params";
 import { isHiddenPath } from "@/lib/visibility";
 
 export async function generateStaticParams() {
-  const concept = Array.from(new Set([...CONCEPT_PAGE_SLUGS, ...allEssaySlugs()])).map((slug) => ({ slug }));
+  const hubs = PROJECT_HUB_SLUGS.map((slug) => ({ slug }));
+  const concept = Array.from(
+    new Set(
+      [...CONCEPT_PAGE_SLUGS, ...allEssaySlugs()].filter((slug) => !isProjectHubSlug(slug)),
+    ),
+  ).map((slug) => ({ slug }));
   const rest = projectsJson
     .filter((item) => !CONCEPT_PAGE_SLUGS.includes(item.id as (typeof CONCEPT_PAGE_SLUGS)[number]))
     .map((item) => ({ slug: item.id }));
-  return [...concept, ...rest];
+  return [...hubs, ...concept, ...rest];
 }
 
 function MinimalProjectDetail({
@@ -65,12 +72,28 @@ function MinimalProjectDetail({
 export default function ProjectDetailScreen() {
   const params = useLocalSearchParams<{ slug: string | string[] }>();
   const slug = paramString(params.slug);
+  const hub = getProjectHub(slug);
+
+  if (hub) {
+    return (
+      <>
+        <Head>
+          <title>{`${hub.title} · Kyle McAuliffe`}</title>
+          <meta name="robots" content="noindex, nofollow" />
+          <meta name="description" content={hub.copy.slice(0, 160)} />
+        </Head>
+        <PageSeo title={hub.title} description={hub.copy.slice(0, 160)} path={`/projects/${slug}`} />
+        <ProjectHubNewspaper hub={hub} />
+      </>
+    );
+  }
+
   const essay = getProjectEssay(slug);
   const conceptPage = getConceptPage(slug);
   const project = getProjectById(slug);
   const heading = essay ?? conceptPage;
 
-  if (heading) {
+  if (heading && !isProjectHubSlug(slug)) {
     return (
       <>
         <Head>

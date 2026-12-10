@@ -29,9 +29,13 @@ function SiteChrome() {
   const scrollRef = useRef<ScrollView>(null);
   const isHome = pathname === "/" || pathname === "/index";
   const isBlogPost = pathname.startsWith("/blog/posts/");
+  const isProjectHub = /^\/projects\/(rainfall-health|artometrics|cardinal|pantheon)\/?$/.test(
+    pathname,
+  );
   const isLauncher = pathname === "/launcher";
-  // Monochrome newspaper shell: home and blog posts (the essay).
-  const isNewspaperHome = isHome || isBlogPost;
+  const isOneScreenNewspaper = isHome || isProjectHub;
+  // Monochrome newspaper shell: home, project hubs, and blog posts (the essay).
+  const isNewspaperHome = isHome || isBlogPost || isProjectHub;
   // The old launcher keeps its own chrome but gets the monochrome paper and ink.
   const isMonoPaper = isNewspaperHome || isLauncher;
   const organizedChrome =
@@ -100,8 +104,15 @@ function SiteChrome() {
           ref={scrollRef}
           className="flex-1"
           style={{ flex: 1, minHeight: 0, backgroundColor: "transparent" }}
-          contentContainerClassName="grow pb-6"
-          contentContainerStyle={Platform.OS === "web" ? { flexGrow: 1 } : undefined}
+          contentContainerClassName={isOneScreenNewspaper ? "grow" : "grow pb-6"}
+          contentContainerStyle={
+            Platform.OS === "web"
+              ? isOneScreenNewspaper
+                ? { flexGrow: 1, height: "100dvh", maxHeight: "100dvh", overflow: "hidden" }
+                : { flexGrow: 1 }
+              : undefined
+          }
+          scrollEnabled={!isOneScreenNewspaper}
           onScroll={onScroll}
           scrollEventThrottle={32}
           keyboardShouldPersistTaps="handled"

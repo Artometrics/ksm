@@ -29,27 +29,17 @@ export type HomeTile =
       comingLabel: string;
     };
 
-/** Four project tiles under “Weekend work” on the newspaper home. */
-export type HomeProjectTile =
-  | {
-      kind: "project-link";
-      key: string;
-      title: string;
-      section: string;
-      href: string;
-      image?: string;
-      letterMark?: string;
-      markClass?: string;
-    }
-  | {
-      kind: "project-soon";
-      key: string;
-      title: string;
-      section: string;
-      image?: string;
-      letterMark?: string;
-      markClass?: string;
-    };
+/** Four project tiles on the newspaper home. */
+export type HomeProjectTile = {
+  key: string;
+  title: string;
+  section: string;
+  href: string;
+  image?: string;
+  letterMark?: string;
+  letterClass?: string;
+  markClass?: string;
+};
 
 export const HOME_PROJECT_SECTION = "Weekend work";
 
@@ -124,37 +114,37 @@ export function getHomeSectionLabel(tiles: HomeTile[]): string {
 export function getHomeProjectTiles(): HomeProjectTile[] {
   return [
     {
-      kind: "project-link",
       key: "rainfall-health",
       title: "Rainfall Health",
       section: HOME_PROJECT_SECTION,
-      href: "https://rainfallhealth.com",
-      image: "/images/brand/rainfall-r-mark.svg",
+      href: "/projects/rainfall-health",
+      image: "/images/brand/rainfall-health-logo-primary.svg",
       markClass: "ksm-nfp-tile--rainfall",
     },
     {
-      kind: "project-link",
       key: "artometrics",
       title: "Artometrics",
       section: HOME_PROJECT_SECTION,
-      href: "https://artometrics.com",
+      href: "/projects/artometrics",
       image: "/images/brand/artometrics-a-tile.svg",
       markClass: "ksm-nfp-tile--artometrics",
     },
     {
-      kind: "project-soon",
       key: "cardinal",
       title: "Cardinal",
       section: HOME_PROJECT_SECTION,
+      href: "/projects/cardinal",
       letterMark: "C",
+      letterClass: "ksm-nfp-tile-letter--victorian",
       markClass: "ksm-nfp-tile--cardinal",
     },
     {
-      kind: "project-soon",
       key: "pantheon",
       title: "Pantheon",
       section: HOME_PROJECT_SECTION,
-      image: "/images/brand/pantheon-temple-mark.svg",
+      href: "/projects/pantheon",
+      letterMark: "P",
+      letterClass: "ksm-nfp-tile-letter--pantheon",
       markClass: "ksm-nfp-tile--pantheon",
     },
   ];
