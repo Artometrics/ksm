@@ -2,16 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Eraser, Search, X } from "lucide-react-native";
 import { byRecent, getCatalog } from "@/lib/catalog";
 import { RowList } from "@/components/V3";
-
-const MENU_DESTINATIONS = [
-  { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
-  { label: "Launcher", href: "/launcher" },
-  { label: "Rainfall Health", href: "/projects/rainfall-health" },
-  { label: "Artometrics", href: "/projects/artometrics" },
-  { label: "Cardinal", href: "/projects/cardinal" },
-  { label: "Pantheon", href: "/projects/pantheon" },
-] as const;
+import { KSM_HOME_NAV_LINKS, KSM_HOME_PROJECTS } from "@/lib/projectHubs";
 
 const ext = (href: string) =>
   /^https?:/.test(href) ? { target: "_blank" as const, rel: "noopener noreferrer" } : {};
@@ -92,19 +83,33 @@ export function HomeMenuOverlay({ open, onClose }: Props) {
           <RowList items={hits.slice(0, 24)} label="Results" />
         </div>
       ) : (
-        <nav className="ksm-nfp-menu-grid" aria-label="Sections and projects">
-          {MENU_DESTINATIONS.map((d) => (
-            <a
-              key={d.label}
-              className="v3-hub-tile ksm-nfp-menu-tile"
-              href={d.href}
-              onClick={onClose}
-              {...ext(d.href)}
-            >
-              <span>{d.label}</span>
-            </a>
-          ))}
-        </nav>
+        <div className="ksm-nfp-menu-panels">
+          <nav className="ksm-nfp-menu-grid ksm-nfp-menu-grid--projects" aria-label="Projects">
+            {KSM_HOME_PROJECTS.map((p) => (
+              <a
+                key={p.slug}
+                className={`v3-hub-tile ksm-nfp-menu-tile${p.menuSpan === 3 ? " ksm-nfp-menu-tile--full" : ""}`}
+                href={`/projects/${p.slug}`}
+                onClick={onClose}
+              >
+                <span>{p.menuLabel}</span>
+              </a>
+            ))}
+          </nav>
+          <nav className="ksm-nfp-menu-grid ksm-nfp-menu-grid--nav" aria-label="Site">
+            {KSM_HOME_NAV_LINKS.map((d) => (
+              <a
+                key={d.label}
+                className="v3-hub-tile ksm-nfp-menu-tile ksm-nfp-menu-tile--nav"
+                href={d.href}
+                onClick={onClose}
+                {...ext(d.href)}
+              >
+                <span>{d.label}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
       )}
     </div>
   );
