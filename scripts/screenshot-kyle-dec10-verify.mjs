@@ -25,12 +25,26 @@ async function shot(page, name) {
   console.log("saved", out);
 }
 
-async function prep(page) {
-  await page.evaluate(() => {
-    document.documentElement.dataset.theme = "dark";
-  });
+async function prep(page, theme = "dark") {
+  await page.evaluate((t) => {
+    document.documentElement.dataset.theme = t;
+  }, theme);
   await page.evaluate(() => document.fonts?.ready);
   await page.waitForTimeout(700);
+}
+
+const menuWidths = [390, 430, 1024, 1440];
+for (const theme of ["light", "dark"]) {
+  for (const w of menuWidths) {
+    const h = w >= 1024 ? 900 : w === 430 ? 932 : 844;
+    const page = await browser.newPage({ viewport: { width: w, height: h } });
+    await page.goto(`${base}/`, { waitUntil: "networkidle", timeout: 120000 });
+    await prep(page, theme);
+    await page.getByLabel("Open section menu").click();
+    await page.waitForTimeout(500);
+    await shot(page, `dec10-menu-${w}-${theme}.png`);
+    await page.close();
+  }
 }
 
 for (const vp of viewports) {
@@ -39,12 +53,6 @@ for (const vp of viewports) {
   await page.goto(`${base}/`, { waitUntil: "networkidle", timeout: 120000 });
   await prep(page);
   await shot(page, `dec10-home-${vp.w}.png`);
-
-  await page.getByLabel("Open section menu").click();
-  await page.waitForTimeout(400);
-  await shot(page, `dec10-menu-${vp.w}.png`);
-  await page.getByLabel("Close").click();
-  await page.waitForTimeout(250);
 
   await page.goto(`${base}/projects/rainfall-health`, { waitUntil: "networkidle", timeout: 120000 });
   await prep(page);

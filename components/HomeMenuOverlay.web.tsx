@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { Eraser, Search, X } from "lucide-react-native";
 import { byRecent, getCatalog } from "@/lib/catalog";
 import { RowList } from "@/components/V3";
+import { HomeMenuCard } from "@/components/HomeMenuCard.web";
+import { menuCardVariantForNav, menuCardVariantForProject } from "@/lib/menuCardVariants";
 import { KSM_HOME_NAV_LINKS, KSM_HOME_PROJECTS } from "@/lib/projectHubs";
 
 const ext = (href: string) =>
@@ -95,25 +97,25 @@ export function HomeMenuOverlay({ open, onClose }: Props) {
       ) : (
         <nav className="ksm-nfp-menu-grid ksm-nfp-menu-grid--all" aria-label="Projects and site">
           {KSM_HOME_PROJECTS.map((p) => (
-            <a
+            <HomeMenuCard
               key={p.slug}
-              className={`ksm-nfp-menu-tile${p.menuSpan === 3 ? " ksm-nfp-menu-tile--full" : ""}`}
               href={`/projects/${p.slug}`}
-              onClick={onClose}
-            >
-              <span className="ksm-nfp-menu-tile-label">{p.menuLabel}</span>
-            </a>
+              label={p.menuLabel}
+              variant={menuCardVariantForProject(p.slug)}
+              fullWidth={p.menuSpan === 3}
+              onNavigate={onClose}
+            />
           ))}
           {KSM_HOME_NAV_LINKS.map((d) => (
-            <a
+            <HomeMenuCard
               key={d.label}
-              className="ksm-nfp-menu-tile ksm-nfp-menu-tile--nav"
               href={d.href}
-              onClick={onClose}
-              {...ext(d.href)}
-            >
-              <span className="ksm-nfp-menu-tile-label">{d.label}</span>
-            </a>
+              label={d.label}
+              variant={menuCardVariantForNav(d.label)}
+              nav
+              onNavigate={onClose}
+              external={/^https?:/.test(d.href)}
+            />
           ))}
         </nav>
       )}
