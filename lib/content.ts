@@ -41,6 +41,17 @@ export function formatDateBar(now = new Date()) {
     month: "short",
     day: "numeric",
     year: "numeric",
+    timeZone: "America/Los_Angeles",
+  }).format(now);
+}
+
+/** ISO calendar day for the masthead in America/Los_Angeles (for `<time dateTime>`). */
+export function formatDateBarIso(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    timeZone: "America/Los_Angeles",
   }).format(now);
 }
 

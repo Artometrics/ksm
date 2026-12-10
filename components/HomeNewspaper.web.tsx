@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react-native";
-import { getBlogPost, formatDateBar } from "@/lib/content";
+import { getBlogPost, formatDateBar, formatDateBarIso } from "@/lib/content";
 import { siteFlags } from "@/lib/visibility";
 import { useTheme } from "@/lib/theme";
 import { getHomeHeroSlides } from "@/lib/homeHeroSlides";
@@ -67,11 +67,13 @@ function ProjectTileCard({ tile }: { tile: HomeProjectTile }) {
 export function HomeNewspaper() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dateBar, setDateBar] = useState(() => formatDateBar());
+  const [dateBarIso, setDateBarIso] = useState(() => formatDateBarIso());
   const featured = getBlogPost(siteFlags.featuredPost);
   const projectTiles = getHomeProjectTiles();
 
   useEffect(() => {
     setDateBar(formatDateBar());
+    setDateBarIso(formatDateBarIso());
   }, []);
 
   useEffect(() => {
@@ -99,7 +101,7 @@ export function HomeNewspaper() {
   return (
     <div className="ksm-nfp ksm-nfp--weekly">
       <div className="ksm-nfp-datebar">
-        <time dateTime={new Date().toISOString().slice(0, 10)}>{dateBar}</time>
+        <time dateTime={dateBarIso}>{dateBar}</time>
       </div>
 
       <header className="ksm-nfp-top">
