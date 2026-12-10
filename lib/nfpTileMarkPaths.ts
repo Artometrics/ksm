@@ -23,4 +23,5 @@ export const NFP_PANTHEON_P = {
 export const NFP_TILE_MARK_SRC = {
   cardinal: "/images/brand/nfp-marks/cardinal-c.svg",
   pantheon: "/images/brand/nfp-marks/pantheon-p.svg",
+  rainfall: "/images/brand/rainfall-r-white.svg",
 } as const;

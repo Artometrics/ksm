@@ -96,15 +96,17 @@ export function HomeNewspaper() {
           <ThemeToggle />
         </header>
 
-        <HomeHeroCarousel slides={heroSlides} />
+        <div className="ksm-nfp-home-body">
+          <HomeHeroCarousel slides={heroSlides} />
 
-        <section className="ksm-nfp-grid-section" aria-label="Projects">
-          <div className="ksm-nfp-tile-grid">
-            {projectTiles.map((tile) => (
-              <ProjectTileCard key={tile.key} tile={tile} />
-            ))}
-          </div>
-        </section>
+          <section className="ksm-nfp-grid-section" aria-label="Projects">
+            <div className="ksm-nfp-tile-grid">
+              {projectTiles.map((tile) => (
+                <ProjectTileCard key={tile.key} tile={tile} />
+              ))}
+            </div>
+          </section>
+        </div>
       </div>
 
       <HomeMenuOverlay open={menuOpen} onClose={() => setMenuOpen(false)} />

@@ -39,7 +39,7 @@ export type HomeProjectTile = {
   letterMark?: string;
   letterClass?: string;
   /** Inline SVG initial (no font fallback on the tile). */
-  markId?: "cardinal" | "pantheon";
+  markId?: "cardinal" | "pantheon" | "rainfall";
   markClass?: string;
 };
 
@@ -120,7 +120,7 @@ export function getHomeProjectTiles(): HomeProjectTile[] {
       title: "Rainfall Health",
       section: HOME_PROJECT_SECTION,
       href: "/projects/rainfall-health",
-      image: "/images/brand/rainfall-health-logo-primary.svg",
+      markId: "rainfall",
       markClass: "ksm-nfp-tile--rainfall",
     },
     {
