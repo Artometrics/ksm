@@ -49,6 +49,7 @@ export function HomeNewspaper() {
   const [menuOpen, setMenuOpen] = useState(false);
   const featured = getBlogPost(siteFlags.featuredPost);
   const projectTiles = getHomeProjectTiles();
+  const projectTileRows = [projectTiles.slice(0, 2), projectTiles.slice(2, 4)];
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -101,8 +102,12 @@ export function HomeNewspaper() {
 
           <section className="ksm-nfp-grid-section" aria-label="Projects">
             <div className="ksm-nfp-tile-grid">
-              {projectTiles.map((tile) => (
-                <ProjectTileCard key={tile.key} tile={tile} />
+              {projectTileRows.map((row, rowIndex) => (
+                <div key={rowIndex} className="ksm-nfp-tile-row">
+                  {row.map((tile) => (
+                    <ProjectTileCard key={tile.key} tile={tile} />
+                  ))}
+                </div>
               ))}
             </div>
           </section>
