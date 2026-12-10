@@ -1792,9 +1792,13 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
   letter-spacing: var(--menu-card-letter-spacing, 0.04em);
   text-transform: var(--menu-card-text-transform, uppercase);
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: clip;
+  white-space: normal;
   word-break: normal;
   hyphens: none;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   color: var(--menu-card-label, #fff) !important;
   -webkit-text-fill-color: var(--menu-card-label, #fff) !important;
   text-shadow: var(--menu-card-label-shadow, 0 1px 2px rgba(0, 0, 0, 0.65));
@@ -2358,12 +2362,16 @@ html[data-theme="dark"] .ksm-nfp-hub-enter {
   }
 
   .ksm-nfp--fit-screen .ksm-nfp-tile {
-    aspect-ratio: unset;
-    height: 100%;
+    aspect-ratio: unset !important;
+    height: 100% !important;
     width: 100%;
     min-height: 0;
     max-height: none;
     align-self: stretch;
+  }
+
+  .ksm-nfp--fit-screen .ksm-nfp-tile-grid {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
   }
 
   .ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose.ksm-prose {
