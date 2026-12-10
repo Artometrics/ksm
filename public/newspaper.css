@@ -1872,9 +1872,22 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
 
   .ksm-nfp-menu-card--pantheon .ksm-nfp-menu-card__label,
   .ksm-nfp-menu-card--ballpark .ksm-nfp-menu-card__label {
-    font-size: clamp(13px, 4.15vw, 17px) !important;
-    letter-spacing: 0.04em;
+    font-size: clamp(11px, 3.55vw, 16px) !important;
+    letter-spacing: 0.035em;
     line-height: 1.1;
+  }
+
+  .ksm-nfp-menu-card__label--split {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.02em;
+    line-height: 0.95;
+  }
+
+  .ksm-nfp-menu-card--artometrics .ksm-nfp-menu-card__label--split {
+    font-size: clamp(18px, 6.4vw, 28px) !important;
+    letter-spacing: 0.02em;
   }
 
   .ksm-nfp-menu-card--launcher .ksm-nfp-menu-card__label {
@@ -1882,10 +1895,6 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
     letter-spacing: 0.06em;
   }
 
-  .ksm-nfp-menu-card--artometrics .ksm-nfp-menu-card__label {
-    font-size: clamp(15px, 5.2vw, 22px) !important;
-    line-height: 1.06;
-  }
 
   .ksm-nfp-menu-card--rainfall .ksm-nfp-menu-card__label,
   .ksm-nfp-menu-card--dwts .ksm-nfp-menu-card__label {
