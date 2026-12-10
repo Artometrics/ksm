@@ -38,7 +38,7 @@ function PatternSvg({ children }: { children: ReactNode }) {
     <svg
       className="ksm-nfp-menu-card__svg"
       viewBox="0 0 200 280"
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio="xMidYMid meet"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden
     >

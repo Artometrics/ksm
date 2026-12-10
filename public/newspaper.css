@@ -1723,14 +1723,22 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
 .ksm-nfp-menu-card__pattern {
   position: absolute;
   inset: 0;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   pointer-events: none;
+  background: var(--menu-card-fill, var(--menu-card-base, #1a1a1a));
 }
 
 .ksm-nfp-menu-card__svg {
   display: block;
-  width: 100%;
+  flex: 0 0 auto;
   height: 100%;
+  width: auto;
+  max-width: 100%;
+  min-width: min(100%, calc(100% * 10 / 14));
+  aspect-ratio: 10 / 14;
 }
 
 .ksm-nfp-menu-card__inset {
@@ -1750,10 +1758,11 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  max-width: 94%;
-  padding: 0.28em 0.5em 0.32em;
-  border-radius: 7px;
+  gap: 0.12em;
+  width: min(80%, 100%);
+  max-width: 80%;
+  padding: 0.12em 0.22em 0.16em;
+  border-radius: 8px;
   background: var(--menu-card-plaque, rgba(8, 8, 12, 0.62));
   border: 1px solid var(--menu-card-plaque-edge, rgba(255, 255, 255, 0.28));
   box-shadow:
@@ -1763,19 +1772,20 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
 
 .ksm-nfp-menu-card__glyph {
   display: block;
-  width: clamp(22px, 18%, 36px);
+  width: min(42%, clamp(32px, 12vw, 52px));
   height: auto;
   object-fit: contain;
 }
 
 .ksm-nfp-menu-card__label {
   display: block;
+  width: 100%;
   max-width: 100%;
   font-family: var(--menu-card-font, var(--nfp-condensed, "Anton", sans-serif)) !important;
-  font-size: var(--menu-card-font-size, clamp(9px, 2.8vw, 12px));
+  font-size: var(--menu-card-font-size, clamp(28px, 8.2vw, 40px));
   font-weight: var(--menu-card-font-weight, 400);
-  line-height: 1.08;
-  letter-spacing: var(--menu-card-letter-spacing, 0.06em);
+  line-height: 0.92;
+  letter-spacing: var(--menu-card-letter-spacing, 0.04em);
   text-transform: var(--menu-card-text-transform, uppercase);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1791,12 +1801,13 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
 }
 
 .ksm-nfp-menu-card--full .ksm-nfp-menu-card__label {
-  font-size: clamp(11px, 3.2vw, 15px);
-  letter-spacing: 0.07em;
+  font-size: var(--menu-card-font-size-full, clamp(24px, 6.8vw, 36px));
+  letter-spacing: 0.05em;
+  line-height: 0.95;
 }
 
 .ksm-nfp-menu-card--nav .ksm-nfp-menu-card__label {
-  font-size: clamp(10px, 2.9vw, 13px);
+  font-size: var(--menu-card-font-size-nav, clamp(22px, 6.4vw, 34px));
 }
 
 html[data-theme="dark"] .ksm-nfp-menu-card {
@@ -1809,84 +1820,92 @@ html[data-theme="dark"] .ksm-nfp-menu-card--about {
 }
 
 .ksm-nfp-menu-card--cardinal {
+  --menu-card-fill: #6b0f18;
   --menu-card-border: #c9a227;
   --menu-card-shadow: #3a060c;
   --menu-card-font: "UnifrakturMaguntia", "UnifrakturCook", serif;
-  --menu-card-font-size: clamp(11px, 3.4vw, 16px);
+  --menu-card-font-size: clamp(30px, 8.5vw, 40px);
   --menu-card-text-transform: none;
   --menu-card-label: #f4e8d4;
-  --menu-card-plaque: rgba(28, 4, 8, 0.78);
+  --menu-card-plaque: rgba(28, 4, 8, 0.82);
 }
 
 .ksm-nfp-menu-card--pantheon {
+  --menu-card-fill: #ece8e0;
   --menu-card-border: #b8963a;
   --menu-card-shadow: #6e6248;
   --menu-card-font: "Cinzel", "Playfair Display", serif;
   --menu-card-font-weight: 700;
-  --menu-card-font-size: clamp(9px, 2.7vw, 13px);
+  --menu-card-font-size: clamp(26px, 7.2vw, 38px);
   --menu-card-label: #2a2418;
   --menu-card-label-shadow: none;
-  --menu-card-plaque: rgba(255, 252, 246, 0.88);
+  --menu-card-plaque: rgba(255, 252, 246, 0.9);
   --menu-card-plaque-edge: rgba(138, 122, 80, 0.55);
 }
 
 .ksm-nfp-menu-card--gotha {
+  --menu-card-fill: #0a0818;
   --menu-card-border: #c9a227;
   --menu-card-shadow: #1a1038;
   --menu-card-font: "Pirata One", "UnifrakturCook", serif;
-  --menu-card-font-size: clamp(12px, 3.8vw, 18px);
+  --menu-card-font-size: clamp(34px, 10vw, 44px);
   --menu-card-text-transform: none;
   --menu-card-label: #f0e2c0;
 }
 
 .ksm-nfp-menu-card--artometrics {
+  --menu-card-fill: #0a0408;
   --menu-card-border: #ff3d8a;
   --menu-card-shadow: #ff3d8a;
   --menu-card-font: "Chomsky", "UnifrakturCook", serif;
-  --menu-card-font-size: clamp(9px, 2.6vw, 12px);
+  --menu-card-font-size: clamp(22px, 6.2vw, 32px);
   --menu-card-text-transform: none;
   --menu-card-label: #ffe8f2;
 }
 
 .ksm-nfp-menu-card--ballpark {
+  --menu-card-fill: #f3e9d6;
   --menu-card-border: #8a2030;
   --menu-card-shadow: #5c1520;
   --menu-card-font: "Libre Baskerville", Georgia, serif;
   --menu-card-font-weight: 700;
-  --menu-card-font-size: clamp(8px, 2.4vw, 11px);
+  --menu-card-font-size: clamp(22px, 6vw, 32px);
   --menu-card-label: #4a1018;
   --menu-card-label-shadow: none;
-  --menu-card-plaque: rgba(255, 250, 242, 0.92);
+  --menu-card-plaque: rgba(255, 250, 242, 0.94);
   --menu-card-plaque-edge: rgba(138, 32, 48, 0.45);
 }
 
 .ksm-nfp-menu-card--tara {
+  --menu-card-fill: #e8f0e4;
   --menu-card-border: #6a9a72;
   --menu-card-shadow: #3d5e44;
   --menu-card-font: "GreatVibes", "Fraunces", cursive;
-  --menu-card-font-size: clamp(14px, 4.2vw, 20px);
+  --menu-card-font-size: clamp(32px, 9.5vw, 42px);
   --menu-card-text-transform: none;
   --menu-card-label: #2d4a32;
   --menu-card-label-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
-  --menu-card-plaque: rgba(255, 255, 252, 0.82);
+  --menu-card-plaque: rgba(255, 255, 252, 0.88);
   --menu-card-plaque-edge: rgba(106, 154, 114, 0.5);
 }
 
 .ksm-nfp-menu-card--rainfall {
+  --menu-card-fill: #2f4ea2;
   --menu-card-border: rgba(255, 255, 255, 0.45);
   --menu-card-shadow: #1e3268;
   --menu-card-font: var(--nfp-condensed, "Anton", sans-serif);
-  --menu-card-font-size: clamp(10px, 3vw, 14px);
+  --menu-card-font-size-full: clamp(22px, 5.8vw, 34px);
   --menu-card-label: #ffffff;
-  --menu-card-plaque: rgba(12, 22, 56, 0.55);
+  --menu-card-plaque: rgba(12, 22, 56, 0.72);
 }
 
 .ksm-nfp-menu-card--dwts {
+  --menu-card-fill: #0c1630;
   --menu-card-border: #6ec6ff;
   --menu-card-shadow: #0a1630;
   --menu-card-font: "Poiret One", "Josefin Sans", sans-serif;
-  --menu-card-font-size: clamp(9px, 2.6vw, 12px);
-  --menu-card-letter-spacing: 0.14em;
+  --menu-card-font-size-full: clamp(22px, 5.5vw, 32px);
+  --menu-card-letter-spacing: 0.12em;
   --menu-card-label: #f5e6a8;
 }
 
@@ -1902,11 +1921,12 @@ html[data-theme="dark"] .ksm-nfp-menu-card--about {
 }
 
 .ksm-nfp-menu-card--about {
+  --menu-card-fill: #efe8dc;
   --menu-card-base: #efe8dc;
   --menu-card-border: #2a2a2a;
   --menu-card-shadow: #2a2a2a;
   --menu-card-font: "Source Serif 4", Georgia, serif;
-  --menu-card-font-size: clamp(11px, 3.2vw, 14px);
+  --menu-card-font-size-nav: clamp(26px, 7vw, 36px);
   --menu-card-text-transform: none;
   --menu-card-label: #1a1a1a;
   --menu-card-label-shadow: none;
@@ -1924,16 +1944,58 @@ html[data-theme="dark"] .ksm-nfp-menu-card--about {
 }
 
 @media (min-width: 1024px) {
-  .ksm-nfp-menu-card--full .ksm-nfp-menu-card__label {
-    font-size: clamp(13px, 1.35vw, 17px);
+  .ksm-nfp-menu-grid--all {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ksm-nfp-menu-card--full {
+    grid-column: span 2;
   }
 
   .ksm-nfp-menu-card__label {
-    font-size: clamp(11px, 1.05vw, 14px);
+    font-size: clamp(40px, 4.2vw, 64px);
+  }
+
+  .ksm-nfp-menu-card--full .ksm-nfp-menu-card__label {
+    font-size: clamp(36px, 3.4vw, 56px);
+  }
+
+  .ksm-nfp-menu-card--nav .ksm-nfp-menu-card__label {
+    font-size: clamp(32px, 2.8vw, 48px);
   }
 
   .ksm-nfp-menu-card--gotha .ksm-nfp-menu-card__label {
-    font-size: clamp(14px, 1.4vw, 20px);
+    font-size: clamp(44px, 4.8vw, 64px);
+  }
+
+  .ksm-nfp-menu-card--cardinal .ksm-nfp-menu-card__label {
+    font-size: clamp(38px, 3.8vw, 58px);
+  }
+
+  .ksm-nfp-menu-card--tara .ksm-nfp-menu-card__label {
+    font-size: clamp(42px, 4.5vw, 62px);
+  }
+
+  .ksm-nfp-menu-card--artometrics .ksm-nfp-menu-card__label {
+    font-size: clamp(34px, 3.2vw, 52px);
+  }
+
+  .ksm-nfp-menu-card__plaque {
+    width: min(78%, 100%);
+    max-width: 78%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .ksm-nfp-menu-grid--all {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  .ksm-nfp-menu-card--full {
+    grid-column: span 3;
   }
 }
 
@@ -2273,7 +2335,7 @@ html[data-theme="dark"] .ksm-nfp-hub-enter {
     max-height: none;
     height: 100%;
     min-height: 0;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: unset;
   }
 
   .ksm-nfp--fit-screen .ksm-nfp-hero-copy {
@@ -2285,16 +2347,25 @@ html[data-theme="dark"] .ksm-nfp-hub-enter {
   .ksm-nfp--fit-screen .ksm-nfp-grid-section {
     margin-top: 0;
     min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
   }
 
   .ksm-nfp--fit-screen .ksm-nfp-tile-grid {
+    flex: 1 1 auto;
+    min-height: 0;
     height: 100%;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    align-content: stretch;
   }
 
   .ksm-nfp--fit-screen .ksm-nfp-tile {
-    aspect-ratio: 1;
-    height: auto;
-    max-height: 100%;
+    aspect-ratio: unset;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
   }
 
   .ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose.ksm-prose {
