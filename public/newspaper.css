@@ -1058,30 +1058,33 @@ html[data-theme="dark"] .ksm-nfp-tile--mark {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 56%;
-  height: 56%;
-  transform: translate(-50%, -52%);
+  width: 68%;
+  height: 68%;
+  transform: translate(-50%, -50%);
+  display: block;
   pointer-events: none;
   user-select: none;
 }
 
 .ksm-nfp-tile--cardinal .ksm-nfp-tile-mark-svg {
   color: #f4ece0;
-  width: 62%;
-  height: 62%;
+  width: 72%;
+  height: 72%;
 }
 
 .ksm-nfp-tile--pantheon .ksm-nfp-tile-mark-svg {
   color: #f0e2c8;
-  width: 54%;
-  height: 54%;
+  width: 66%;
+  height: 66%;
 }
 
-.ksm-nfp-hub-mark-svg {
-  width: 58%;
-  height: 58%;
-  max-width: 220px;
-  max-height: 220px;
+.ksm-nfp-hub-mark-wrap .ksm-nfp-hub-mark-svg {
+  position: relative;
+  width: min(58%, 200px);
+  height: min(58%, 200px);
+  max-width: 200px;
+  max-height: 200px;
+  flex: 0 0 auto;
   color: #f4ece0;
 }
 
