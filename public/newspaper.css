@@ -1840,33 +1840,39 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
   }
 
   .ksm-nfp-menu-card__label--fit-short {
-    font-size: min(42px, clamp(28px, 9vw, 42px), 26cqw) !important;
+    font-size: clamp(26px, 9vw, 42px) !important;
   }
 
   .ksm-nfp-menu-card__label--fit-mid {
-    font-size: min(34px, clamp(22px, 7.4vw, 34px), 21cqw) !important;
+    font-size: clamp(20px, 7.4vw, 34px) !important;
     letter-spacing: 0.02em;
   }
 
   .ksm-nfp-menu-card__label--fit-long {
-    font-size: min(28px, clamp(18px, 6.2vw, 28px), 17.5cqw) !important;
+    font-size: clamp(18px, 6.4vw, 28px) !important;
     letter-spacing: 0.018em;
     line-height: 1.08;
   }
 
   .ksm-nfp-menu-card__label--fit-xlong {
-    font-size: min(24px, clamp(14px, 5vw, 22px), 15cqw) !important;
-    letter-spacing: 0.04em;
+    font-size: clamp(15px, 5.6vw, 22px) !important;
+    letter-spacing: 0.035em;
     line-height: 1.1;
   }
 
   .ksm-nfp-menu-card--gotha .ksm-nfp-menu-card__label--fit-mid,
+  .ksm-nfp-menu-card--gotha .ksm-nfp-menu-card__label--fit-short,
   .ksm-nfp-menu-card--tara .ksm-nfp-menu-card__label--fit-short {
-    font-size: min(44px, clamp(30px, 9.2vw, 44px), 28cqw) !important;
+    font-size: clamp(28px, 9.2vw, 44px) !important;
   }
 
   .ksm-nfp-menu-card--cardinal .ksm-nfp-menu-card__label {
-    font-size: min(30px, clamp(20px, 6.6vw, 30px), 19cqw) !important;
+    font-size: clamp(19px, 6.6vw, 30px) !important;
+  }
+
+  .ksm-nfp-menu-card--artometrics .ksm-nfp-menu-card__label {
+    font-size: clamp(16px, 5.8vw, 24px) !important;
+    line-height: 1.06;
   }
 
   .ksm-nfp-menu-card--rainfall .ksm-nfp-menu-card__glyph {
