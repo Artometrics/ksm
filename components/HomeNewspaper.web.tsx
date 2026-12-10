@@ -7,7 +7,7 @@ import { getHomeHeroSlides } from "@/lib/homeHeroSlides";
 import { getHomeProjectTiles, type HomeProjectTile } from "@/lib/homepageFeed";
 import { HomeHeroCarousel } from "@/components/HomeHeroCarousel.web";
 import { HomeMenuOverlay } from "@/components/HomeMenuOverlay.web";
-import { NfpTileMark } from "@/components/NfpTileMarks.web";
+import { nfpTileMarkSrc } from "@/lib/nfpTileMarks";
 
 function ThemeToggle() {
   const { mode, toggle } = useTheme();
@@ -33,7 +33,7 @@ function ProjectTileCard({ tile }: { tile: HomeProjectTile }) {
     >
       <span className="ksm-nfp-tile-bg" aria-hidden />
       {tile.markId ? (
-        <NfpTileMark mark={tile.markId} className="ksm-nfp-tile-mark-svg" />
+        <img className="ksm-nfp-tile-mark" src={nfpTileMarkSrc(tile.markId)} alt="" />
       ) : tile.letterMark ? (
         <span className={`ksm-nfp-tile-letter ${tile.letterClass ?? ""}`} aria-hidden>
           {tile.letterMark}
