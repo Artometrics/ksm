@@ -28,7 +28,7 @@ export type ProjectHub = {
   copy: string;
   markClass: string;
   logoSrc?: string;
-  markId?: "cardinal" | "pantheon";
+  markId?: "cardinal" | "pantheon" | "rainfall";
   letterMark?: string;
   letterClass?: string;
   enter?: ProjectHubEnter;
@@ -115,7 +115,7 @@ export const KSM_HOME_PROJECTS: ProjectHub[] = [
     copy:
       "I work at Rainfall Health, where I run the website. That's where I built these skills, and I keep practicing them on my own projects and with the company.",
     markClass: "ksm-nfp-hub--rainfall",
-    logoSrc: "/images/brand/rainfall-health-logo-primary.svg",
+    markId: "rainfall",
     enter: { href: "https://rainfallhealth.com", external: true, label: "Enter" },
   },
   {
