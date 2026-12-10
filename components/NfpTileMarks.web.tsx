@@ -8,14 +8,11 @@ type MarkProps = {
 export function NfpCardinalMark({ className }: MarkProps) {
   const [x, y, w, h] = NFP_CARDINAL_C.viewBox;
   return (
-    <svg
-      className={className}
-      viewBox={`${x} ${y} ${w} ${h}`}
-      aria-hidden
-      focusable="false"
-    >
-      <path fill="currentColor" d={NFP_CARDINAL_C.d} />
-    </svg>
+    <span className={className} aria-hidden>
+      <svg viewBox={`${x} ${y} ${w} ${h}`} preserveAspectRatio="xMidYMid meet" focusable="false">
+        <path fill="currentColor" d={NFP_CARDINAL_C.d} />
+      </svg>
+    </span>
   );
 }
 
