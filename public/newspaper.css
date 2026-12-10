@@ -2025,6 +2025,12 @@ html[data-theme="dark"] .ksm-nfp-menu-card--about {
     font-size: clamp(36px, min(50px, 12cqw, 16cqh), 50px);
   }
 
+  .ksm-nfp-menu-card--pantheon .ksm-nfp-menu-card__label,
+  .ksm-nfp-menu-card--ballpark .ksm-nfp-menu-card__label {
+    font-size: clamp(30px, min(44px, 10cqw, 14cqh), 44px);
+    letter-spacing: 0.02em;
+  }
+
   .ksm-nfp-menu-card__plaque {
     width: min(84%, 100%);
     max-width: 84%;
@@ -2395,23 +2401,20 @@ html[data-theme="dark"] .ksm-nfp-hub-enter {
     align-items: stretch;
   }
 
+  .ksm-nfp--fit-screen .ksm-nfp-tile-grid {
+    grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+    place-items: stretch;
+    align-content: stretch;
+  }
+
   .ksm-nfp--fit-screen .ksm-nfp-tile {
     aspect-ratio: unset !important;
-    height: 100% !important;
     width: 100%;
     min-height: 0;
     max-height: none;
     align-self: stretch;
-  }
-
-  .ksm-nfp--fit-screen .ksm-nfp-tile-grid {
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    place-items: stretch;
-  }
-
-  .ksm-nfp--fit-screen .ksm-nfp-tile-grid > .ksm-nfp-tile {
-    aspect-ratio: auto !important;
-    min-height: 0;
+    justify-self: stretch;
+    height: auto;
   }
 
   .ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose.ksm-prose {
