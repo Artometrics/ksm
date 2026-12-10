@@ -1684,6 +1684,7 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
 }
 
 .ksm-nfp-menu-card {
+  container-type: size;
   position: relative;
   display: flex;
   align-items: center;
@@ -1759,8 +1760,8 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
   align-items: center;
   justify-content: center;
   gap: 0.12em;
-  width: min(80%, 100%);
-  max-width: 80%;
+  width: min(86%, 100%);
+  max-width: 86%;
   padding: 0.12em 0.22em 0.16em;
   border-radius: 8px;
   background: var(--menu-card-plaque, rgba(8, 8, 12, 0.62));
@@ -1782,15 +1783,18 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
   width: 100%;
   max-width: 100%;
   font-family: var(--menu-card-font, var(--nfp-condensed, "Anton", sans-serif)) !important;
-  font-size: var(--menu-card-font-size, clamp(28px, 8.2vw, 40px));
+  font-size: var(
+    --menu-card-font-size,
+    clamp(26px, min(40px, 22cqw, 11cqh), 40px)
+  );
   font-weight: var(--menu-card-font-weight, 400);
   line-height: 0.92;
   letter-spacing: var(--menu-card-letter-spacing, 0.04em);
   text-transform: var(--menu-card-text-transform, uppercase);
   overflow: hidden;
   text-overflow: ellipsis;
-  word-break: break-word;
-  hyphens: auto;
+  word-break: normal;
+  hyphens: none;
   color: var(--menu-card-label, #fff) !important;
   -webkit-text-fill-color: var(--menu-card-label, #fff) !important;
   text-shadow: var(--menu-card-label-shadow, 0 1px 2px rgba(0, 0, 0, 0.65));
@@ -1946,56 +1950,46 @@ html[data-theme="dark"] .ksm-nfp-menu-card--about {
 @media (min-width: 1024px) {
   .ksm-nfp-menu-grid--all {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
 
   .ksm-nfp-menu-card--full {
-    grid-column: span 2;
+    grid-column: span 1;
   }
 
   .ksm-nfp-menu-card__label {
-    font-size: clamp(40px, 4.2vw, 64px);
+    font-size: clamp(40px, min(64px, 14cqw, 20cqh), 64px);
   }
 
   .ksm-nfp-menu-card--full .ksm-nfp-menu-card__label {
-    font-size: clamp(36px, 3.4vw, 56px);
+    font-size: clamp(34px, min(52px, 11cqw, 17cqh), 52px);
+    line-height: 0.9;
   }
 
   .ksm-nfp-menu-card--nav .ksm-nfp-menu-card__label {
-    font-size: clamp(32px, 2.8vw, 48px);
+    font-size: clamp(36px, min(52px, 13cqw, 18cqh), 52px);
   }
 
   .ksm-nfp-menu-card--gotha .ksm-nfp-menu-card__label {
-    font-size: clamp(44px, 4.8vw, 64px);
+    font-size: clamp(48px, min(64px, 18cqw, 24cqh), 64px);
   }
 
   .ksm-nfp-menu-card--cardinal .ksm-nfp-menu-card__label {
-    font-size: clamp(38px, 3.8vw, 58px);
+    font-size: clamp(42px, min(60px, 16cqw, 22cqh), 60px);
   }
 
   .ksm-nfp-menu-card--tara .ksm-nfp-menu-card__label {
-    font-size: clamp(42px, 4.5vw, 62px);
+    font-size: clamp(44px, min(62px, 17cqw, 23cqh), 62px);
   }
 
   .ksm-nfp-menu-card--artometrics .ksm-nfp-menu-card__label {
-    font-size: clamp(34px, 3.2vw, 52px);
+    font-size: clamp(36px, min(50px, 12cqw, 16cqh), 50px);
   }
 
   .ksm-nfp-menu-card__plaque {
-    width: min(78%, 100%);
-    max-width: 78%;
-  }
-}
-
-@media (min-width: 1440px) {
-  .ksm-nfp-menu-grid--all {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-template-rows: repeat(3, minmax(0, 1fr));
-  }
-
-  .ksm-nfp-menu-card--full {
-    grid-column: span 3;
+    width: min(84%, 100%);
+    max-width: 84%;
   }
 }
 
@@ -2358,14 +2352,18 @@ html[data-theme="dark"] .ksm-nfp-hub-enter {
     height: 100%;
     grid-template-rows: 1fr 1fr;
     grid-template-columns: 1fr 1fr;
+    gap: 8px;
     align-content: stretch;
+    align-items: stretch;
   }
 
   .ksm-nfp--fit-screen .ksm-nfp-tile {
     aspect-ratio: unset;
     height: 100%;
+    width: 100%;
     min-height: 0;
     max-height: none;
+    align-self: stretch;
   }
 
   .ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose.ksm-prose {
