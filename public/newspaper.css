@@ -1760,10 +1760,12 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
   align-items: center;
   justify-content: center;
   gap: 0.12em;
-  width: min(86%, 100%);
-  max-width: 86%;
-  padding: 0.12em 0.22em 0.16em;
+  width: min(92%, 100%);
+  max-width: 92%;
+  padding: 0.38em 0.32em 0.42em;
   border-radius: 8px;
+  box-sizing: border-box;
+  overflow: visible;
   background: var(--menu-card-plaque, rgba(8, 8, 12, 0.62));
   border: 1px solid var(--menu-card-plaque-edge, rgba(255, 255, 255, 0.28));
   box-shadow:
@@ -1788,17 +1790,16 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
     clamp(26px, min(40px, 22cqw, 11cqh), 40px)
   );
   font-weight: var(--menu-card-font-weight, 400);
-  line-height: 0.92;
+  line-height: 1.06;
   letter-spacing: var(--menu-card-letter-spacing, 0.04em);
   text-transform: var(--menu-card-text-transform, uppercase);
-  overflow: hidden;
+  overflow: visible;
   text-overflow: clip;
   white-space: normal;
-  word-break: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
   hyphens: none;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  text-wrap: balance;
   color: var(--menu-card-label, #fff) !important;
   -webkit-text-fill-color: var(--menu-card-label, #fff) !important;
   text-shadow: var(--menu-card-label-shadow, 0 1px 2px rgba(0, 0, 0, 0.65));
@@ -1821,12 +1822,10 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
 @media (max-width: 767px) {
   .ksm-nfp-menu-card__label {
     font-size: clamp(22px, 7.2vw, 34px) !important;
-    -webkit-line-clamp: 3;
   }
 
   .ksm-nfp-menu-card--gotha .ksm-nfp-menu-card__label {
     font-size: clamp(28px, 9vw, 40px) !important;
-    -webkit-line-clamp: 1;
   }
 
   .ksm-nfp-menu-card--cardinal .ksm-nfp-menu-card__label,
@@ -1835,10 +1834,20 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
   }
 
   .ksm-nfp-menu-card--pantheon .ksm-nfp-menu-card__label,
-  .ksm-nfp-menu-card--ballpark .ksm-nfp-menu-card__label,
+  .ksm-nfp-menu-card--ballpark .ksm-nfp-menu-card__label {
+    font-size: min(26px, 6.8vw) !important;
+    letter-spacing: 0.012em;
+    line-height: 1.1;
+  }
+
   .ksm-nfp-menu-card--artometrics .ksm-nfp-menu-card__label {
-    font-size: clamp(17px, 5.2vw, 26px) !important;
+    font-size: min(22px, 5.8vw) !important;
     letter-spacing: 0.02em;
+  }
+
+  .ksm-nfp-menu-card--launcher .ksm-nfp-menu-card__label {
+    font-size: min(24px, 6.2vw) !important;
+    letter-spacing: 0.03em;
   }
 
   .ksm-nfp-menu-card--full .ksm-nfp-menu-card__label {
@@ -1846,9 +1855,9 @@ html[data-theme="dark"] .ksm-nfp-menu-search {
   }
 
   .ksm-nfp-menu-card__plaque {
-    width: min(90%, 100%);
-    max-width: 90%;
-    padding: 0.1em 0.18em 0.14em;
+    width: min(92%, 100%);
+    max-width: 92%;
+    padding: 0.34em 0.26em 0.38em;
   }
 }
 
@@ -2026,14 +2035,17 @@ html[data-theme="dark"] .ksm-nfp-menu-card--about {
   }
 
   .ksm-nfp-menu-card--pantheon .ksm-nfp-menu-card__label,
-  .ksm-nfp-menu-card--ballpark .ksm-nfp-menu-card__label {
-    font-size: clamp(30px, min(44px, 10cqw, 14cqh), 44px);
-    letter-spacing: 0.02em;
+  .ksm-nfp-menu-card--ballpark .ksm-nfp-menu-card__label,
+  .ksm-nfp-menu-card--launcher .ksm-nfp-menu-card__label {
+    font-size: min(38px, 8.25cqw, 11.5cqh);
+    letter-spacing: 0.015em;
+    line-height: 1.08;
   }
 
   .ksm-nfp-menu-card__plaque {
-    width: min(84%, 100%);
-    max-width: 84%;
+    width: min(90%, 100%);
+    max-width: 90%;
+    padding: 0.42em 0.34em 0.46em;
   }
 }
 
@@ -2340,8 +2352,11 @@ html[data-theme="dark"] .ksm-nfp-hub-enter {
 
 @media (min-width: 1024px) {
   .ksm-nfp--fit-screen .ksm-nfp-home-body {
+    flex: 1 1 0;
+    min-height: 0;
     display: grid;
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
     gap: 12px;
     align-items: stretch;
     margin-top: 6px;
@@ -2394,27 +2409,23 @@ html[data-theme="dark"] .ksm-nfp-hub-enter {
     flex: 1 1 auto;
     min-height: 0;
     height: 100%;
-    grid-template-rows: 1fr 1fr;
-    grid-template-columns: 1fr 1fr;
+    display: grid;
+    grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
     gap: 8px;
     align-content: stretch;
     align-items: stretch;
-  }
-
-  .ksm-nfp--fit-screen .ksm-nfp-tile-grid {
-    grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
     place-items: stretch;
-    align-content: stretch;
   }
 
-  .ksm-nfp--fit-screen .ksm-nfp-tile {
+  .ksm-page--newspaper .ksm-nfp--fit-screen .ksm-nfp-home-body .ksm-nfp-tile-grid > .ksm-nfp-tile,
+  .ksm-page--newspaper .ksm-nfp--fit-screen .ksm-nfp-home-body .ksm-nfp-tile-grid > a.ksm-nfp-tile {
     aspect-ratio: unset !important;
-    width: 100%;
-    min-height: 0;
-    max-height: none;
-    align-self: stretch;
-    justify-self: stretch;
-    height: auto;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    align-self: stretch !important;
+    justify-self: stretch !important;
   }
 
   .ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose.ksm-prose {
