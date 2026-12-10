@@ -29,6 +29,28 @@ export type HomeTile =
       comingLabel: string;
     };
 
+/** Four project tiles under “Weekend work” on the newspaper home. */
+export type HomeProjectTile =
+  | {
+      kind: "project-link";
+      key: string;
+      title: string;
+      section: string;
+      href: string;
+      image: string;
+      markClass?: string;
+    }
+  | {
+      kind: "project-soon";
+      key: string;
+      title: string;
+      section: string;
+      image: string;
+      markClass?: string;
+    };
+
+export const HOME_PROJECT_SECTION = "Weekend work";
+
 export type HomeStoryRow = {
   key: string;
   title: string;
@@ -97,6 +119,45 @@ export function getHomeSectionLabel(tiles: HomeTile[]): string {
   return best;
 }
 
+export function getHomeProjectTiles(): HomeProjectTile[] {
+  return [
+    {
+      kind: "project-link",
+      key: "rainfall-health",
+      title: "Rainfall Health",
+      section: HOME_PROJECT_SECTION,
+      href: "https://rainfallhealth.com",
+      image: "/images/brand/rainfall-health-logo-primary.svg",
+      markClass: "ksm-nfp-tile--rainfall",
+    },
+    {
+      kind: "project-link",
+      key: "artometrics",
+      title: "Artometrics",
+      section: HOME_PROJECT_SECTION,
+      href: "https://artometrics.com",
+      image: "/images/brand/artometrics-a-tile.svg",
+      markClass: "ksm-nfp-tile--artometrics",
+    },
+    {
+      kind: "project-soon",
+      key: "cardinal",
+      title: "Cardinal",
+      section: HOME_PROJECT_SECTION,
+      image: "/images/brand/cardinal-c-mark.svg",
+      markClass: "ksm-nfp-tile--cardinal",
+    },
+    {
+      kind: "project-soon",
+      key: "pantheon",
+      title: "Pantheon",
+      section: HOME_PROJECT_SECTION,
+      image: "/images/brand/pantheon-temple-mark.svg",
+      markClass: "ksm-nfp-tile--pantheon",
+    },
+  ];
+}
+
 export function getHomeTiles(now = new Date()): HomeTile[] {
   const lockedFromPosts = lockedTilesFromPosts(now);
   const slugSet = new Set(
@@ -125,14 +186,9 @@ export function getHomeTiles(now = new Date()): HomeTile[] {
 
 export function getHomeStoryRows(now = new Date()): HomeStoryRow[] {
   const featured = siteFlags.featuredPost;
-  const tileSlugs = new Set(
-    getHomeTiles(now)
-      .filter((t) => t.kind === "open")
-      .map((t) => t.href.replace("/blog/posts/", "")),
-  );
 
   return getBlogPosts()
-    .filter((p) => p.slug !== featured && !tileSlugs.has(p.slug))
+    .filter((p) => p.slug !== featured)
     .map((post) => ({
       key: post.slug,
       title: post.title,
