@@ -12,8 +12,7 @@ export type ProjectHub = {
   logoSrc?: string;
   letterMark?: string;
   letterClass?: string;
-  enter?: { href: string; external?: boolean; label?: string };
-  enterDisabled?: boolean;
+  enter: { href: string; external?: boolean; label?: string };
 };
 
 export const PROJECT_HUB_SLUGS: ProjectHubSlug[] = [
@@ -51,7 +50,7 @@ const HUBS: Record<ProjectHubSlug, ProjectHub> = {
     letterMark: "C",
     letterClass: "ksm-nfp-tile-letter--victorian",
     enter: {
-      href: "https://cardinal-510519.web.app",
+      href: "https://stanford.phd",
       external: true,
       label: "Enter",
     },

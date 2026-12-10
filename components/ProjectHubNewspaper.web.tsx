@@ -33,21 +33,13 @@ export function ProjectHubNewspaper({ hub }: Props) {
         <h1 className="ksm-nfp-hub-title">{hub.title}</h1>
         <p className="ksm-nfp-hub-copy">{hub.copy}</p>
 
-        {enter && !hub.enterDisabled ? (
-          <a
-            className="ksm-nfp-hub-enter"
-            href={enter.href}
-            {...(enter.external
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
-          >
-            {enter.label ?? "Enter"}
-          </a>
-        ) : (
-          <button type="button" className="ksm-nfp-hub-enter ksm-nfp-hub-enter--disabled" disabled>
-            Coming soon
-          </button>
-        )}
+        <a
+          className="ksm-nfp-hub-enter"
+          href={enter.href}
+          {...(enter.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {enter.label ?? "Enter"}
+        </a>
       </main>
     </div>
   );
