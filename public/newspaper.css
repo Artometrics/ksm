@@ -1050,13 +1050,9 @@ html[data-theme="dark"] .ksm-nfp-tile--mark {
 
 .ksm-nfp-tile--cardinal .ksm-nfp-tile-mark,
 .ksm-nfp-tile--pantheon .ksm-nfp-tile-mark {
-  top: 50%;
-  left: 50%;
   width: 68%;
-  height: 58%;
+  height: 68%;
   transform: translate(-50%, -56%);
-  object-fit: contain;
-  object-position: center;
 }
 
 .ksm-nfp-tile--rainfall .ksm-nfp-tile-mark {
