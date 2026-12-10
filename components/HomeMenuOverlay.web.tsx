@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Eraser, Search, X } from "lucide-react-native";
 import { byRecent, getCatalog } from "@/lib/catalog";
 import { RowList } from "@/components/V3";
@@ -15,7 +16,10 @@ type Props = {
 export function HomeMenuOverlay({ open, onClose }: Props) {
   const all = useMemo(() => getCatalog().sort(byRecent), []);
   const [q, setQ] = useState("");
+  const [mounted, setMounted] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!open) return;
@@ -37,19 +41,25 @@ export function HomeMenuOverlay({ open, onClose }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const hits = words.length ? all.filter((item) => words.every((w) => item.text.includes(w))) : [];
 
-  return (
-    <div className="ksm-nfp-menu-overlay" role="dialog" aria-modal="true" aria-label="Site menu">
-      <div className="v3-hub-bar ksm-nfp-menu-bar">
-        <button type="button" className="v3-hub-box" onClick={onClose} aria-label="Close">
+  const panel = (
+    <div
+      id="ksm-nfp-menu-overlay"
+      className="ksm-nfp-menu-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site menu"
+    >
+      <div className="ksm-nfp-menu-bar">
+        <button type="button" className="ksm-nfp-menu-box" onClick={onClose} aria-label="Close">
           <X size={18} color="currentColor" strokeWidth={1.6} />
           <span>Close</span>
         </button>
-        <label className="v3-hub-box v3-hub-field">
+        <label className="ksm-nfp-menu-box ksm-nfp-menu-search">
           <Search size={18} color="currentColor" strokeWidth={1.6} />
           <input
             ref={inputRef}
@@ -63,7 +73,7 @@ export function HomeMenuOverlay({ open, onClose }: Props) {
         </label>
         <button
           type="button"
-          className="v3-hub-box"
+          className="ksm-nfp-menu-box"
           aria-label="Clear search"
           onClick={() => {
             setQ("");
@@ -77,40 +87,38 @@ export function HomeMenuOverlay({ open, onClose }: Props) {
 
       {words.length ? (
         <div className="ksm-nfp-menu-results">
-          <p className="v3-hub-label" aria-live="polite">
+          <p className="ksm-nfp-menu-label" aria-live="polite">
             {hits.length} result{hits.length === 1 ? "" : "s"}
           </p>
           <RowList items={hits.slice(0, 24)} label="Results" />
         </div>
       ) : (
-        <div className="ksm-nfp-menu-panels">
-          <nav className="ksm-nfp-menu-grid ksm-nfp-menu-grid--projects" aria-label="Projects">
-            {KSM_HOME_PROJECTS.map((p) => (
-              <a
-                key={p.slug}
-                className={`v3-hub-tile ksm-nfp-menu-tile${p.menuSpan === 3 ? " ksm-nfp-menu-tile--full" : ""}`}
-                href={`/projects/${p.slug}`}
-                onClick={onClose}
-              >
-                <span>{p.menuLabel}</span>
-              </a>
-            ))}
-          </nav>
-          <nav className="ksm-nfp-menu-grid ksm-nfp-menu-grid--nav" aria-label="Site">
-            {KSM_HOME_NAV_LINKS.map((d) => (
-              <a
-                key={d.label}
-                className="v3-hub-tile ksm-nfp-menu-tile ksm-nfp-menu-tile--nav"
-                href={d.href}
-                onClick={onClose}
-                {...ext(d.href)}
-              >
-                <span>{d.label}</span>
-              </a>
-            ))}
-          </nav>
-        </div>
+        <nav className="ksm-nfp-menu-grid ksm-nfp-menu-grid--all" aria-label="Projects and site">
+          {KSM_HOME_PROJECTS.map((p) => (
+            <a
+              key={p.slug}
+              className={`ksm-nfp-menu-tile${p.menuSpan === 3 ? " ksm-nfp-menu-tile--full" : ""}`}
+              href={`/projects/${p.slug}`}
+              onClick={onClose}
+            >
+              <span className="ksm-nfp-menu-tile-label">{p.menuLabel}</span>
+            </a>
+          ))}
+          {KSM_HOME_NAV_LINKS.map((d) => (
+            <a
+              key={d.label}
+              className="ksm-nfp-menu-tile ksm-nfp-menu-tile--nav"
+              href={d.href}
+              onClick={onClose}
+              {...ext(d.href)}
+            >
+              <span className="ksm-nfp-menu-tile-label">{d.label}</span>
+            </a>
+          ))}
+        </nav>
       )}
     </div>
   );
+
+  return createPortal(panel, document.body);
 }

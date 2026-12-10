@@ -28,6 +28,7 @@ export type ProjectHub = {
   copy: string;
   markClass: string;
   logoSrc?: string;
+  markId?: "cardinal" | "pantheon";
   letterMark?: string;
   letterClass?: string;
   enter?: ProjectHubEnter;
@@ -42,8 +43,7 @@ export const KSM_HOME_PROJECTS: ProjectHub[] = [
     copy:
       "Cardinal is a philosophical odyssey across modern times, told through the history and the artistic lens of Stanford University, the birthplace of Silicon Valley and the institution that brought together so many people who made huge, influential change. It tells the story of the street names and places you probably grew up around but never knew the history of.",
     markClass: "ksm-nfp-hub--cardinal",
-    letterMark: "C",
-    letterClass: "ksm-nfp-tile-letter--victorian",
+    markId: "cardinal",
     enter: { href: "https://stanford.phd", external: true, label: "Enter" },
   },
   {
@@ -54,8 +54,7 @@ export const KSM_HOME_PROJECTS: ProjectHub[] = [
     copy:
       "Pantheon is a fighting game, in the spirit of Mortal Kombat and Street Fighter, built around historical figures. It's based on MIT's Pantheon, the list of the most-cited people on Wikipedia across languages. The goal is open-source access to models, stories and assets for important figures in history who may not be translated onto the internet yet, and a story that introduces them more honestly, with their real impact rather than the myth. Ironically, it does that through a critical myth of its own: them fighting, inspired by the YouTube series Death Battle.",
     markClass: "ksm-nfp-hub--pantheon",
-    letterMark: "P",
-    letterClass: "ksm-nfp-tile-letter--pantheon",
+    markId: "pantheon",
     enter: {
       href: "https://pantheon-game-ksm.web.app",
       external: true,

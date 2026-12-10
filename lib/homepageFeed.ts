@@ -38,6 +38,8 @@ export type HomeProjectTile = {
   image?: string;
   letterMark?: string;
   letterClass?: string;
+  /** Inline SVG initial (no font fallback on the tile). */
+  markId?: "cardinal" | "pantheon";
   markClass?: string;
 };
 
@@ -134,8 +136,7 @@ export function getHomeProjectTiles(): HomeProjectTile[] {
       title: "Cardinal",
       section: HOME_PROJECT_SECTION,
       href: "/projects/cardinal",
-      letterMark: "C",
-      letterClass: "ksm-nfp-tile-letter--victorian",
+      markId: "cardinal",
       markClass: "ksm-nfp-tile--cardinal",
     },
     {
@@ -143,8 +144,7 @@ export function getHomeProjectTiles(): HomeProjectTile[] {
       title: "Pantheon",
       section: HOME_PROJECT_SECTION,
       href: "/projects/pantheon",
-      letterMark: "P",
-      letterClass: "ksm-nfp-tile-letter--pantheon",
+      markId: "pantheon",
       markClass: "ksm-nfp-tile--pantheon",
     },
   ];
