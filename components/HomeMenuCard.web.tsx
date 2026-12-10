@@ -60,7 +60,16 @@ export function HomeMenuCard({
             height={42}
           />
         ) : null}
-        <span className={`ksm-nfp-menu-card__label ${menuLabelFitClass(label)}`}>{label}</span>
+        {variant === "artometrics" ? (
+          <span
+            className={`ksm-nfp-menu-card__label ksm-nfp-menu-card__label--split ${menuLabelFitClass(label)}`}
+          >
+            <span>Arto</span>
+            <span>metrics</span>
+          </span>
+        ) : (
+          <span className={`ksm-nfp-menu-card__label ${menuLabelFitClass(label)}`}>{label}</span>
+        )}
       </span>
     </a>
   );
