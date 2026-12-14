@@ -298,7 +298,19 @@ const UNIFORMS = {
 
 const pendingContextReleases = new WeakMap<HTMLCanvasElement, number>();
 
-export function ShaderBackground({ className }: { className?: string }) {
+type ShaderBackgroundProps = {
+  className?: string;
+  /** Override UNIFORMS.timeScale; pass 0 for a frozen frame (e.g. prefers-reduced-motion). */
+  timeScale?: number;
+  /** Scene time when timeScale is 0. */
+  staticTime?: number;
+};
+
+export function ShaderBackground({
+  className,
+  timeScale,
+  staticTime = 1.35,
+}: ShaderBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -400,7 +412,8 @@ export function ShaderBackground({ className }: { className?: string }) {
     let inView = true;
     let disposed = false;
     const start = performance.now();
-    const timeAnimated = Math.abs(UNIFORMS.timeScale) > 0.0001;
+    const effectiveTimeScale = timeScale ?? UNIFORMS.timeScale;
+    const timeAnimated = Math.abs(effectiveTimeScale) > 0.0001;
 
     const resizeCanvas = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -515,7 +528,7 @@ export function ShaderBackground({ className }: { className?: string }) {
         uni.scene,
         width,
         height,
-        ((now - start) / 1000) * UNIFORMS.timeScale,
+        timeAnimated ? ((now - start) / 1000) * effectiveTimeScale : staticTime,
         UNIFORMS.colorCount,
       );
       gl.uniform4f(
@@ -569,7 +582,7 @@ export function ShaderBackground({ className }: { className?: string }) {
       }, 0);
       pendingContextReleases.set(canvas, releaseTimer);
     };
-  }, []);
+  }, [timeScale, staticTime]);
 
   return (
     <canvas

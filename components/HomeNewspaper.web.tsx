@@ -76,7 +76,7 @@ export function HomeNewspaper() {
 
   return (
     <>
-      <div className="ksm-nfp ksm-nfp--weekly ksm-nfp--fit-screen">
+      <div className="ksm-nfp ksm-nfp--weekly ksm-nfp--fit-screen ksm-nfp--with-grain">
         <NfpGrainShaderAccent />
         <header className="ksm-nfp-top">
           <button

@@ -2,25 +2,34 @@ import { useEffect, useState } from "react";
 import { ShaderBackground } from "@/components/ui/grain-gradient-truchet";
 
 /**
- * Subtle one-screen newspaper background accent (21st Grain Gradient · Truchet).
- * Skips WebGL when prefers-reduced-motion is set.
+ * One-screen newspaper grain backdrop (21st Grain Gradient · Truchet).
+ * Always mounted on web; freezes to a static frame when prefers-reduced-motion is on.
  */
 export function NfpGrainShaderAccent() {
-  const [active, setActive] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => setActive(!mq.matches);
+    const apply = () => setReducedMotion(mq.matches);
     apply();
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
   }, []);
 
-  if (!active) return null;
-
   return (
-    <div className="ksm-nfp-grain-accent" aria-hidden>
-      <ShaderBackground className="absolute inset-0 h-full w-full" />
+    <div
+      className={
+        reducedMotion
+          ? "ksm-nfp-grain-accent ksm-nfp-grain-accent--static"
+          : "ksm-nfp-grain-accent"
+      }
+      aria-hidden
+    >
+      <ShaderBackground
+        className="absolute inset-0 h-full w-full"
+        timeScale={reducedMotion ? 0 : undefined}
+        staticTime={1.35}
+      />
     </div>
   );
 }

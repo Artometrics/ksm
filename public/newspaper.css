@@ -572,33 +572,50 @@ html:has(.ksm-nfp--fit-screen) body {
   font-size: clamp(2.35rem, 10vw, 4rem) !important;
 }
 
-/* 21st Grain Gradient · Truchet — subtle fit-screen backdrop (web only) */
+/* 21st Grain Gradient · Truchet — fit-screen / hub backdrop (web only) */
+.ksm-page--newspaper:has(.ksm-nfp--with-grain) .ksm-frame,
+.ksm-page--newspaper:has(.ksm-nfp--with-grain) .ksm-main {
+  background: transparent !important;
+}
+
+.ksm-page.ksm-page--newspaper .ksm-nfp--fit-screen.ksm-nfp--with-grain,
+html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp--fit-screen.ksm-nfp--with-grain {
+  background: transparent !important;
+}
+
 .ksm-nfp-grain-accent {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  opacity: 0.2;
-  filter: saturate(0.45) contrast(1.05);
+  opacity: 0.44;
+  filter: saturate(0.82) contrast(1.1);
   mix-blend-mode: soft-light;
 }
 
 html[data-theme="dark"] .ksm-nfp-grain-accent {
-  opacity: 0.14;
-  filter: saturate(0.35) contrast(1.08) brightness(0.92);
+  opacity: 0.38;
+  filter: saturate(0.78) contrast(1.12) brightness(1.02);
   mix-blend-mode: screen;
 }
 
-.ksm-nfp--fit-screen > :not(.ksm-nfp-grain-accent) {
+.ksm-nfp-grain-accent--static {
+  opacity: 0.42;
+}
+
+html[data-theme="dark"] .ksm-nfp-grain-accent--static {
+  opacity: 0.36;
+}
+
+.ksm-nfp--fit-screen.ksm-nfp--with-grain > :not(.ksm-nfp-grain-accent) {
   position: relative;
   z-index: 1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ksm-nfp-grain-accent {
-    display: none !important;
-  }
+.ksm-page--newspaper:has(.ksm-nfp--with-grain) .ksm-main {
+  position: relative;
+  z-index: 1;
 }
 
 .ksm-nfp--fit-screen .ksm-nfp-top {
