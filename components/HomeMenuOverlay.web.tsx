@@ -102,6 +102,7 @@ export function HomeMenuOverlay({ open, onClose }: Props) {
               href={`/projects/${p.slug}`}
               label={p.menuLabel}
               variant={menuCardVariantForProject(p.slug)}
+              peekSrc={p.menuArt}
               fullWidth={p.menuSpan === 3}
               onNavigate={onClose}
             />
@@ -113,6 +114,7 @@ export function HomeMenuOverlay({ open, onClose }: Props) {
               label={d.label}
               variant={menuCardVariantForNav(d.label)}
               nav
+              peekSrc={d.menuArt}
               onNavigate={onClose}
               external={/^https?:/.test(d.href)}
             />
