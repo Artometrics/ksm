@@ -554,6 +554,8 @@ html:has(.ksm-nfp--fit-screen) body {
 
 .ksm-nfp--fit-screen {
   --nfp-home-gap: 8px;
+  position: relative;
+  isolation: isolate;
   height: 100dvh;
   max-height: 100dvh;
   overflow: hidden;
@@ -568,6 +570,35 @@ html:has(.ksm-nfp--fit-screen) body {
 
 .ksm-nfp--fit-screen .ksm-nfp-wordmark {
   font-size: clamp(2.35rem, 10vw, 4rem) !important;
+}
+
+/* 21st Grain Gradient · Truchet — subtle fit-screen backdrop (web only) */
+.ksm-nfp-grain-accent {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.2;
+  filter: saturate(0.45) contrast(1.05);
+  mix-blend-mode: soft-light;
+}
+
+html[data-theme="dark"] .ksm-nfp-grain-accent {
+  opacity: 0.14;
+  filter: saturate(0.35) contrast(1.08) brightness(0.92);
+  mix-blend-mode: screen;
+}
+
+.ksm-nfp--fit-screen > :not(.ksm-nfp-grain-accent) {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ksm-nfp-grain-accent {
+    display: none !important;
+  }
 }
 
 .ksm-nfp--fit-screen .ksm-nfp-top {

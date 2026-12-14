@@ -1,4 +1,5 @@
 import type { ProjectHub } from "@/lib/projectHubs";
+import { NfpGrainShaderAccent } from "@/components/NfpGrainShaderAccent";
 import { nfpTileMarkSrc } from "@/lib/nfpTileMarks";
 
 type Props = {
@@ -10,6 +11,7 @@ export function ProjectHubNewspaper({ hub }: Props) {
 
   return (
     <div className={`ksm-nfp ksm-nfp--weekly ksm-nfp--fit-screen ksm-nfp--hub ${hub.markClass}`}>
+      <NfpGrainShaderAccent />
       <header className="ksm-nfp-top ksm-nfp-top--hub">
         <a href="/" className="ksm-nfp-icon-btn ksm-nfp-hub-back" aria-label="Back to home">
           ←

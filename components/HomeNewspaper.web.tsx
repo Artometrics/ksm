@@ -7,6 +7,7 @@ import { getHomeHeroSlides } from "@/lib/homeHeroSlides";
 import { getHomeProjectTiles, type HomeProjectTile } from "@/lib/homepageFeed";
 import { HomeHeroCarousel } from "@/components/HomeHeroCarousel.web";
 import { HomeMenuOverlay } from "@/components/HomeMenuOverlay.web";
+import { NfpGrainShaderAccent } from "@/components/NfpGrainShaderAccent";
 import { nfpTileMarkSrc } from "@/lib/nfpTileMarks";
 
 function ThemeToggle() {
@@ -76,6 +77,7 @@ export function HomeNewspaper() {
   return (
     <>
       <div className="ksm-nfp ksm-nfp--weekly ksm-nfp--fit-screen">
+        <NfpGrainShaderAccent />
         <header className="ksm-nfp-top">
           <button
             type="button"
