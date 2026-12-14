@@ -25,7 +25,7 @@ async function capture(browserType, viewport, name) {
   await page.goto(`${baseUrl}/`, { waitUntil: "networkidle", timeout: 120_000 });
   const menuBtn = page.locator('button[aria-controls="ksm-nfp-menu-overlay"]');
   await menuBtn.click();
-  await page.waitForSelector("#ksm-nfp-menu-overlay .ksm-nfp-menu-card--project", {
+  await page.waitForSelector("#ksm-nfp-menu-overlay .ksm-nfp-menu-card--folder", {
     timeout: 30_000,
   });
   await page.waitForTimeout(800);

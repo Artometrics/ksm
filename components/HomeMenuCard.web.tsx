@@ -8,7 +8,6 @@ type Props = {
   variant: MenuCardVariant;
   fullWidth?: boolean;
   nav?: boolean;
-  project?: boolean;
   peekSrc?: string;
   onNavigate?: () => void;
   external?: boolean;
@@ -23,24 +22,14 @@ function menuLabelFitClass(label: string): string {
   return "ksm-nfp-menu-card__label--fit-xlong";
 }
 
-function MenuLabel({ label, variant }: { label: string; variant: MenuCardVariant }) {
-  if (variant === "artometrics") {
+function MenuLabel({ label, variant, nav }: { label: string; variant: MenuCardVariant; nav?: boolean }) {
+  if (variant === "artometrics" && !nav) {
     return (
       <span
         className={`ksm-nfp-menu-card__label ksm-nfp-menu-card__label--split ${menuLabelFitClass(label)}`}
       >
         <span>Arto</span>
         <span>metrics</span>
-      </span>
-    );
-  }
-  if (label === "Launcher") {
-    return (
-      <span
-        className={`ksm-nfp-menu-card__label ksm-nfp-menu-card__label--split ksm-nfp-menu-card__label--fit-mid ksm-nfp-menu-card__label--launch`}
-      >
-        <span>Launch</span>
-        <span>er</span>
       </span>
     );
   }
@@ -53,15 +42,14 @@ export function HomeMenuCard({
   variant,
   fullWidth,
   nav,
-  project,
   peekSrc,
   onNavigate,
   external,
 }: Props) {
   const classes = [
     "ksm-nfp-menu-card",
+    "ksm-nfp-menu-card--folder",
     `ksm-nfp-menu-card--${variant}`,
-    project ? "ksm-nfp-menu-card--project" : "",
     fullWidth ? "ksm-nfp-menu-card--full" : "",
     nav ? "ksm-nfp-menu-card--nav" : "",
   ]
@@ -70,7 +58,7 @@ export function HomeMenuCard({
 
   const labelEl = (
     <span className="ksm-nfp-menu-card__plaque">
-      {variant === "rainfall" ? (
+      {variant === "rainfall" && !nav ? (
         <img
           className="ksm-nfp-menu-card__glyph"
           src={nfpTileMarkSrc("rainfall")}
@@ -79,36 +67,9 @@ export function HomeMenuCard({
           height={42}
         />
       ) : null}
-      <MenuLabel label={label} variant={variant} />
+      <MenuLabel label={label} variant={variant} nav={nav} />
     </span>
   );
-
-  if (project && peekSrc) {
-    return (
-      <a
-        className={classes}
-        href={href}
-        onClick={onNavigate}
-        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      >
-        <span className="ksm-nfp-menu-card__peek" aria-hidden>
-          <img src={peekSrc} alt="" loading="lazy" decoding="async" />
-          <span className="ksm-nfp-menu-card__peek-glitch" />
-        </span>
-        <span className="ksm-nfp-menu-card__folder">
-          <span className="ksm-nfp-menu-card__tab" aria-hidden />
-          <span className="ksm-nfp-menu-card__glass">
-            <span className="ksm-nfp-menu-card__pattern" aria-hidden>
-              <HomeMenuCardPattern variant={variant} />
-            </span>
-            <span className="ksm-nfp-menu-card__glitch-lines" aria-hidden />
-            <span className="ksm-nfp-menu-card__shine" aria-hidden />
-            {labelEl}
-          </span>
-        </span>
-      </a>
-    );
-  }
 
   return (
     <a
@@ -117,11 +78,30 @@ export function HomeMenuCard({
       onClick={onNavigate}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
-      <span className="ksm-nfp-menu-card__pattern" aria-hidden>
-        <HomeMenuCardPattern variant={variant} />
+      <span className="ksm-nfp-menu-card__shell">
+        <span className="ksm-nfp-menu-card__tab" aria-hidden />
+        <span className="ksm-nfp-menu-card__body">
+          <span className="ksm-nfp-menu-card__back" aria-hidden />
+          <span className="ksm-nfp-menu-card__peek" aria-hidden>
+            {peekSrc ? (
+              <img src={peekSrc} alt="" loading="lazy" decoding="async" />
+            ) : (
+              <span className="ksm-nfp-menu-card__peek-pattern">
+                <HomeMenuCardPattern variant={variant} />
+              </span>
+            )}
+            <span className="ksm-nfp-menu-card__peek-glitch" />
+          </span>
+          <span className="ksm-nfp-menu-card__front">
+            <span className="ksm-nfp-menu-card__pattern" aria-hidden>
+              <HomeMenuCardPattern variant={variant} />
+            </span>
+            <span className="ksm-nfp-menu-card__glitch-lines" aria-hidden />
+            <span className="ksm-nfp-menu-card__shine" aria-hidden />
+            {labelEl}
+          </span>
+        </span>
       </span>
-      <span className="ksm-nfp-menu-card__inset" aria-hidden />
-      {labelEl}
     </a>
   );
 }

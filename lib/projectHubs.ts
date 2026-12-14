@@ -143,9 +143,9 @@ export const KSM_HOME_PROJECTS: ProjectHub[] = [
 ];
 
 export const KSM_HOME_NAV_LINKS = [
-  { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
-  { label: "Launcher", href: "/launcher" },
+  { label: "Blog", href: "/blog", menuArt: "/images/menu/journal.jpg" },
+  { label: "About", href: "/about", menuArt: "/images/menu/about.jpg" },
+  { label: "Launcher", href: "/launcher", menuArt: "/images/menu/lab.jpg" },
 ] as const;
 
 export const PROJECT_HUB_SLUGS: ProjectHubSlug[] = KSM_HOME_PROJECTS.map((p) => p.slug);
