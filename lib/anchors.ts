@@ -61,7 +61,11 @@ export function prepareBody(html: string) {
     return `<div class="v3-linkgrid">${tiles.join("")}</div>`;
   });
   out = out.replace(/(<a [^>]*>)(https?:\/\/[^<]+)(<\/a>)/g, (_m, a: string, url: string, end: string) => `${a}${shortUrl(url)}${end}`);
-  out = out.replace(/(<figcaption>[\s\S]*?)(https?:\/\/[^\s<,]+)/g, (_m, pre: string, url: string) => `${pre}${shortUrl(url)}`);
+  // Stay inside the caption. A match that runs past </figcaption> rewrites the next
+  // video source and turns an absolute GitHub release URL into a relative path.
+  out = out.replace(/<figcaption\b[^>]*>[\s\S]*?<\/figcaption>/g, (caption) =>
+    caption.replace(/https?:\/\/[^\s<,]+/g, shortUrl),
+  );
   out = out.replace(/<code>([0-9a-f]{7,40})<\/code>/g, '<code class="v3-hash">$1</code>');
   return out;
 }
